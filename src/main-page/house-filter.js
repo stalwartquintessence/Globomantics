@@ -8,24 +8,32 @@ const HouseFilter = ({ allHouses }) => {
     ? Array.from(new Set(allHouses.map((h) => h.country)))
     : [];
 
-  countries.unshift("select country");
-
   const onSearchChange = (e) => {
     const country = e.target.value;
-    history.push(`/searchresults/${country}`);
+    if (!country) return;
+    history.push(`/searchresults/${encodeURIComponent(country)}`);
   };
 
   return (
     <div className="row mt-3">
       <div className="offset-md-2 col-md-4">
-        Look for your dream house in this country
+        <label htmlFor="country-filter">
+          Look for your dream house in this country
+        </label>
       </div>
       <div className="col-md-4 mb-3">
-        <select className="form-select" onChange={onSearchChange}>
+        <select
+          id="country-filter"
+          className="form-select"
+          defaultValue=""
+          onChange={onSearchChange}
+        >
+          <option value="" disabled>
+            Select country
+          </option>
           {countries.map((c) => (
             <option key={c} value={c}>
-              {" "}
-              {c}{" "}
+              {c}
             </option>
           ))}
         </select>
