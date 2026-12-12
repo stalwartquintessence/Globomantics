@@ -1,6 +1,10 @@
 import React from "react";
 import { useState } from "react";
-import emailjs from "emailjs-com";
+import emailjs from "@emailjs/browser";
+
+const EMAILJS_SERVICE_ID = process.env.REACT_APP_EMAILJS_SERVICE_ID;
+const EMAILJS_TEMPLATE_ID = process.env.REACT_APP_EMAILJS_TEMPLATE_ID;
+const EMAILJS_PUBLIC_KEY = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
 
 const Inquiry = () => {
   const [contactInfo, setContactInfo] = useState({
@@ -15,23 +19,15 @@ const Inquiry = () => {
 
   const onSubmit = (e) => {
     e.preventDefault();
-    console.log(contactInfo);
 
-    // serviceid, templateid,e.target, userid
     emailjs
-      .sendForm(
-        "service_juxg46p",
-        "template_cvsklga",
-        e.target,
-        "user_9tCeu7cZ3nWfE4CIyEKdu"
-      )
+      .sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, e.target, {
+        publicKey: EMAILJS_PUBLIC_KEY,
+      })
       .then(
-        (result) => {
-          //console.log(result.text);
-          console.log(result);
-        },
+        () => {},
         (error) => {
-          console.log(error.text);
+          console.error("Inquiry could not be sent", error);
         }
       );
 
