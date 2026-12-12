@@ -7,6 +7,9 @@ import HouseFilter from "./house-filter";
 import SearchResults from "../searchresults";
 import HouseFromQuery from "../house/HouseFromQuery";
 
+// Vite's BASE_URL ends with "/"; React Router wants it without.
+const routerBasename = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
+
 function App() {
   const [allHouses, setAllHouses] = useState([]);
   const [featuredHouse, setFeaturedHouse] = useState();
@@ -15,7 +18,7 @@ function App() {
     let cancelled = false;
     const fetchHouses = async () => {
       try {
-        const rsp = await fetch("/houses.json");
+        const rsp = await fetch(`${import.meta.env.BASE_URL}houses.json`);
         if (!rsp.ok) throw new Error(`Request failed: ${rsp.status}`);
         const houses = await rsp.json();
         if (cancelled) return;
@@ -35,7 +38,7 @@ function App() {
   }, []);
 
   return (
-    <Router>
+    <Router basename={routerBasename}>
       <div className="container">
         <Header subtitle="Providing houses all over the world" />
         <HouseFilter allHouses={allHouses} />
