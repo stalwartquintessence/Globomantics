@@ -1,4 +1,3 @@
-import React from "react";
 import { useNavigate } from "react-router-dom";
 import "./search-results.css";
 import { formatPrice } from "../format";

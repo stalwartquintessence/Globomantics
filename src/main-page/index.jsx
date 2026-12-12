@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import "./main-page.css";
 import Header from "./header";
@@ -9,6 +9,7 @@ import HouseFromQuery from "../house/HouseFromQuery";
 
 function App() {
   const [allHouses, setAllHouses] = useState([]);
+  const [featuredHouse, setFeaturedHouse] = useState();
 
   useEffect(() => {
     let cancelled = false;
@@ -17,7 +18,12 @@ function App() {
         const rsp = await fetch("/houses.json");
         if (!rsp.ok) throw new Error(`Request failed: ${rsp.status}`);
         const houses = await rsp.json();
-        if (!cancelled) setAllHouses(houses);
+        if (cancelled) return;
+        setAllHouses(houses);
+        // Pick one random featured house per data load.
+        if (houses.length) {
+          setFeaturedHouse(houses[Math.floor(Math.random() * houses.length)]);
+        }
       } catch (err) {
         console.error("Could not load houses", err);
       }
@@ -27,13 +33,6 @@ function App() {
       cancelled = true;
     };
   }, []);
-
-  // Pick one random house per data load, not on every render.
-  const featuredHouse = useMemo(() => {
-    if (!allHouses.length) return undefined;
-    const randomIndex = Math.floor(Math.random() * allHouses.length);
-    return allHouses[randomIndex];
-  }, [allHouses]);
 
   return (
     <Router>
