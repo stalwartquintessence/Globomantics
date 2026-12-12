@@ -20,7 +20,11 @@ const House = ({ house }) => {
       </div>
       <div className="row">
         <div className="col-md-7">
-          <img src={`/images/${house.photo}.jpeg`} alt={`House at ${house.address}`} />
+          <img
+            src={`/images/${house.photo}.jpeg`}
+            alt={`House at ${house.address}`}
+            className="img-fluid"
+          />
         </div>
         <div className="col-md-5">
           <p className="price">{formatPrice(house.price)}</p>
