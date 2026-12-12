@@ -8,30 +8,32 @@ import SearchResults from "../searchresults";
 import HouseFromQuery from "../house/HouseFromQuery";
 
 function App() {
-  //let allHouses = [];
   const [allHouses, setAllHouses] = useState([]);
 
   useEffect(() => {
+    let cancelled = false;
     const fetchHouses = async () => {
-      const rsp = await fetch("/houses.json");
-      const houses = await rsp.json();
-      setAllHouses(houses);
-      //console.log(houses);
+      try {
+        const rsp = await fetch("/houses.json");
+        if (!rsp.ok) throw new Error(`Request failed: ${rsp.status}`);
+        const houses = await rsp.json();
+        if (!cancelled) setAllHouses(houses);
+      } catch (err) {
+        console.error("Could not load houses", err);
+      }
     };
     fetchHouses();
+    return () => {
+      cancelled = true;
+    };
   }, []);
-  // eslint-disable-next-line
+
+  // Pick one random house per data load, not on every render.
   const featuredHouse = useMemo(() => {
-    // get the length of the houses array
-    // return a random index
-    if (allHouses.length) {
-      // console.log(Math.random());
-      const randomIndex = Math.floor(Math.random() * allHouses.length);
-      //console.log(randomIndex);
-      //console.log(allHouses[randomIndex]);
-      return allHouses[randomIndex];
-    }
-  });
+    if (!allHouses.length) return undefined;
+    const randomIndex = Math.floor(Math.random() * allHouses.length);
+    return allHouses[randomIndex];
+  }, [allHouses]);
 
   return (
     <Router>
