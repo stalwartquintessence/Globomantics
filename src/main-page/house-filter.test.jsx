@@ -1,20 +1,9 @@
-import { render, screen, fireEvent } from "@testing-library/react";
-import { MemoryRouter, Route } from "react-router-dom";
+import { screen, fireEvent } from "@testing-library/react";
 import HouseFilter from "./house-filter";
 import { houses } from "../test/fixtures";
+import { renderWithRouter } from "../test/renderWithRouter";
 
-const renderFilter = () =>
-  render(
-    <MemoryRouter initialEntries={["/"]}>
-      <HouseFilter allHouses={houses} />
-      <Route
-        path="*"
-        render={({ location }) => (
-          <div data-testid="location">{location.pathname}</div>
-        )}
-      />
-    </MemoryRouter>
-  );
+const renderFilter = () => renderWithRouter(<HouseFilter allHouses={houses} />);
 
 test("lists each country once, after a disabled placeholder", () => {
   renderFilter();
@@ -33,6 +22,6 @@ test("navigates to the results for the chosen country", () => {
     target: { value: "The Netherlands" },
   });
   expect(screen.getByTestId("location")).toHaveTextContent(
-    "/searchresults/The Netherlands"
+    "/searchresults/The%20Netherlands"
   );
 });

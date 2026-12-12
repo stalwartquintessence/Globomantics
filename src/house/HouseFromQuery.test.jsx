@@ -1,16 +1,13 @@
-import { render, screen } from "@testing-library/react";
-import { MemoryRouter, Route } from "react-router-dom";
+import { screen } from "@testing-library/react";
 import HouseFromQuery from "./HouseFromQuery";
 import { houses } from "../test/fixtures";
+import { renderWithRouter } from "../test/renderWithRouter";
 
-const renderAt = (path) =>
-  render(
-    <MemoryRouter initialEntries={[path]}>
-      <Route path="/house/:id">
-        <HouseFromQuery allHouses={houses} />
-      </Route>
-    </MemoryRouter>
-  );
+const renderAt = (url) =>
+  renderWithRouter(<HouseFromQuery allHouses={houses} />, {
+    path: "/house/:id",
+    url,
+  });
 
 test("shows the house matching the id in the URL", () => {
   renderAt("/house/2");

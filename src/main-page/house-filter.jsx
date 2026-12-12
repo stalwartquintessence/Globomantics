@@ -1,8 +1,8 @@
 import React from "react";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const HouseFilter = ({ allHouses }) => {
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const countries = allHouses
     ? Array.from(new Set(allHouses.map((h) => h.country)))
@@ -11,7 +11,7 @@ const HouseFilter = ({ allHouses }) => {
   const onSearchChange = (e) => {
     const country = e.target.value;
     if (!country) return;
-    history.push(`/searchresults/${encodeURIComponent(country)}`);
+    navigate(`/searchresults/${encodeURIComponent(country)}`);
   };
 
   return (

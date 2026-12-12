@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import "./main-page.css";
 import Header from "./header";
 import FeaturedHouse from "./featured-house";
@@ -40,17 +40,17 @@ function App() {
       <div className="container">
         <Header subtitle="Providing houses all over the world" />
         <HouseFilter allHouses={allHouses} />
-        <Switch>
-          <Route exact path="/">
-            <FeaturedHouse house={featuredHouse}></FeaturedHouse>
-          </Route>
-          <Route path="/searchresults/:country">
-            <SearchResults allHouses={allHouses} />
-          </Route>
-          <Route path="/house/:id">
-            <HouseFromQuery allHouses={allHouses} />
-          </Route>
-        </Switch>
+        <Routes>
+          <Route path="/" element={<FeaturedHouse house={featuredHouse} />} />
+          <Route
+            path="/searchresults/:country"
+            element={<SearchResults allHouses={allHouses} />}
+          />
+          <Route
+            path="/house/:id"
+            element={<HouseFromQuery allHouses={allHouses} />}
+          />
+        </Routes>
       </div>
     </Router>
   );

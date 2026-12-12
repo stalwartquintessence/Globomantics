@@ -1,12 +1,12 @@
 import React from "react";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import "./search-results.css";
 import { formatPrice } from "../format";
 
 const SearchResultsRow = ({ house }) => {
-  const history = useHistory();
+  const navigate = useNavigate();
   const setActive = () => {
-    history.push(`/house/${house.id}`);
+    navigate(`/house/${house.id}`);
   };
 
   return (
