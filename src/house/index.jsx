@@ -21,7 +21,7 @@ const House = ({ house }) => {
       <div className="row">
         <div className="col-md-7">
           <img
-            src={`/images/${house.photo}.jpeg`}
+            src={`${import.meta.env.BASE_URL}images/${house.photo}.jpeg`}
             alt={`House at ${house.address}`}
             className="img-fluid"
           />
