@@ -19,17 +19,20 @@ const House = ({ house }) => {
       </div>
       <div className="row">
         <div className="col-md-7">
-          <img src={`/images/${house.photo}.jpeg`} alt="House Here" />
+          <img src={`/images/${house.photo}.jpeg`} alt={`House at ${house.address}`} />
         </div>
         <div className="col-md-5">
           <p className="price"> ${house.price} </p>
           <p> {house.description}</p>
-          <img
-            src={emailIcon}
-            height="50"
-            alt="inquiry"
+          <button
+            type="button"
+            className="btn btn-link p-0"
             onClick={inquiryClick}
-          />
+            aria-expanded={inquiryShown}
+            aria-label={inquiryShown ? "Hide inquiry form" : "Ask about this house"}
+          >
+            <img src={emailIcon} height="50" alt="" />
+          </button>
 
           {inquiryShown && <Inquiry house={house} />}
         </div>
