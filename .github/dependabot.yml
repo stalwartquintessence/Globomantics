@@ -13,7 +13,14 @@ updates:
       default-days: 5
     open-pull-requests-limit: 5
     groups:
-      # All minor and patch bumps in one weekly PR.
+      # react and react-dom must move in lockstep (react-dom pins its
+      # react peer to the same version), so always update them together,
+      # majors included. Listed first: a dependency goes to the first
+      # group that matches it.
+      react:
+        applies-to: version-updates
+        patterns: ["react", "react-dom"]
+      # All other minor and patch bumps in one weekly PR.
       npm-minor-and-patch:
         applies-to: version-updates
         update-types: [minor, patch]
