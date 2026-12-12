@@ -1,0 +1,39 @@
+# Keeps dependencies current with a small number of grouped PRs.
+# Security updates still arrive as soon as an advisory is published.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    # Wait a few days before proposing a brand-new release, so a
+    # compromised or broken version is usually pulled before we pick it up.
+    cooldown:
+      default-days: 5
+    open-pull-requests-limit: 5
+    groups:
+      # All minor and patch bumps in one weekly PR.
+      npm-minor-and-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+      # Security fixes for several packages together in one PR.
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+    # Major versions still get their own PR each, since they may need
+    # code changes.
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(dev-deps)"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      github-actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"
