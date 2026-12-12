@@ -6,36 +6,34 @@ const EMAILJS_SERVICE_ID = process.env.REACT_APP_EMAILJS_SERVICE_ID;
 const EMAILJS_TEMPLATE_ID = process.env.REACT_APP_EMAILJS_TEMPLATE_ID;
 const EMAILJS_PUBLIC_KEY = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
 
-const Inquiry = () => {
-  const [contactInfo, setContactInfo] = useState({
-    name: "",
-    email: "",
-    remarks: "",
-  });
+const emptyContact = { name: "", email: "", remarks: "" };
+
+const Inquiry = ({ house }) => {
+  const [contactInfo, setContactInfo] = useState(emptyContact);
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
 
   const onChange = (e) => {
     setContactInfo({ ...contactInfo, [e.target.id]: e.target.value });
   };
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
-
-    emailjs
-      .sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, e.target, {
+    setStatus("sending");
+    try {
+      await emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, e.target, {
         publicKey: EMAILJS_PUBLIC_KEY,
-      })
-      .then(
-        () => {},
-        (error) => {
-          console.error("Inquiry could not be sent", error);
-        }
-      );
-
-    e.target.reset();
+      });
+      setContactInfo(emptyContact);
+      setStatus("sent");
+    } catch (error) {
+      console.error("Inquiry could not be sent", error);
+      setStatus("error");
+    }
   };
 
   return (
     <form className="mt-2" onSubmit={onSubmit}>
+      {house && <input type="hidden" name="house" value={house.address} />}
       <div className="form-group">
         <label htmlFor="name"> Name </label>
         <input
@@ -46,6 +44,7 @@ const Inquiry = () => {
           onChange={onChange}
           className="form-control"
           name="name"
+          required
         />
       </div>
       <div className="form-group">
@@ -58,6 +57,7 @@ const Inquiry = () => {
           className="form-control"
           name="email"
           onChange={onChange}
+          required
         />
       </div>
       <div className="form-group">
@@ -75,9 +75,21 @@ const Inquiry = () => {
       <input
         type="submit"
         className="btn btn-primary mt-2"
-        disabled={!contactInfo.name || !contactInfo.email}
-        value="Submit"
+        disabled={
+          !contactInfo.name || !contactInfo.email || status === "sending"
+        }
+        value={status === "sending" ? "Sending…" : "Submit"}
       />
+      <div role="status" aria-live="polite" className="mt-2">
+        {status === "sent" && (
+          <span className="text-success">Thanks! We'll be in touch.</span>
+        )}
+        {status === "error" && (
+          <span className="text-danger">
+            Sorry, your inquiry could not be sent. Please try again.
+          </span>
+        )}
+      </div>
     </form>
   );
 };
