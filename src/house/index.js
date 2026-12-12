@@ -2,6 +2,7 @@ import "./house.css";
 import { useState } from "react";
 import emailIcon from "./mail.png";
 import Inquiry from "./Inquiry";
+import { formatPrice } from "../format";
 
 const House = ({ house }) => {
   const [inquiryShown, setInquiryShown] = useState(false);
@@ -22,7 +23,7 @@ const House = ({ house }) => {
           <img src={`/images/${house.photo}.jpeg`} alt={`House at ${house.address}`} />
         </div>
         <div className="col-md-5">
-          <p className="price"> ${house.price} </p>
+          <p className="price">{formatPrice(house.price)}</p>
           <p> {house.description}</p>
           <button
             type="button"

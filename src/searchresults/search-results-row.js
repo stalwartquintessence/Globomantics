@@ -1,6 +1,7 @@
 import React from "react";
 import { useHistory } from "react-router-dom";
 import "./search-results.css";
+import { formatPrice } from "../format";
 
 const SearchResultsRow = ({ house }) => {
   const history = useHistory();
@@ -11,7 +12,7 @@ const SearchResultsRow = ({ house }) => {
   return (
     <tr onClick={setActive}>
       <td> {house.address}</td>
-      <td> {house.price}</td>
+      <td>{formatPrice(house.price)}</td>
       <td> {house.likes}</td>
     </tr>
   );
