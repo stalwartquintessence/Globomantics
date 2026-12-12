@@ -40,6 +40,14 @@ The inquiry form needs an EmailJS account. Set these in `.env.local` (never comm
 
 The template receives the fields `name`, `email`, `remarks` and `house` (the property's address). Without these settings the site still works, but sending an inquiry shows an error message.
 
+## Deployment
+
+Every push to `main` is built and published to GitHub Pages by `.github/workflows/deploy.yml`, at <https://stalwartquintessence.github.io/Globomantics/>. You can also run it by hand from the Actions tab.
+
+- In the repository settings, **Pages → Build and deployment → Source** must be **GitHub Actions**.
+- For the inquiry form to work on the live site, add the three `VITE_EMAILJS_*` values as repository **variables** (Settings → Secrets and variables → Actions → Variables). They are not secrets: EmailJS public keys end up in the browser bundle. In the EmailJS dashboard, limit your key to this site's domain.
+- The site lives under `/Globomantics/`. The workflow passes that to the build as `BASE_PATH`. To try a production build under the same path locally, run `BASE_PATH=/Globomantics/ npm run build`.
+
 ## Project layout
 
 ```
