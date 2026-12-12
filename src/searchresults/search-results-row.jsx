@@ -12,7 +12,6 @@ const SearchResultsRow = ({ house }) => {
     <tr onClick={setActive}>
       <td> {house.address}</td>
       <td>{formatPrice(house.price)}</td>
-      <td> {house.likes}</td>
     </tr>
   );
 };
