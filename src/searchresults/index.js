@@ -4,10 +4,8 @@ import SearchResultsRow from "./search-results-row";
 
 const SearchResults = ({ allHouses }) => {
   const { country } = useParams();
-  console.log("country is" + country);
   const filteredHouses = allHouses.filter((h) => h.country === country);
 
-  console.log(filteredHouses);
   return (
     <div className="mt-2">
       <h4> Results for {country} </h4>
