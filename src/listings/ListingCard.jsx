@@ -5,6 +5,8 @@ import {
   locationOf,
   photoSrcSet,
   photoUrl,
+  CARD_SIZES,
+  FEATURED_SIZES,
   summaryOf,
   PHOTO_HEIGHT,
   PHOTO_WIDTH,
@@ -13,12 +15,14 @@ import {
 // One house in a grid. The whole card is clickable through the heading
 // link (stretched with ::after), so there is a single link per card for
 // keyboard and screen-reader users.
-const ListingCard = ({ house, featured = false, priority = false }) => (
+const ListingCard = ({ house, featured = false, priority = false, headingLevel = 3 }) => {
+  const Heading = `h${headingLevel}`;
+  return (
   <article className={featured ? "listing-card listing-card--featured" : "listing-card"}>
     <img
       src={photoUrl(house, 512)}
       srcSet={photoSrcSet(house)}
-      sizes={featured ? "(min-width: 76rem) 640px, 100vw" : "(min-width: 40rem) 320px, 100vw"}
+      sizes={featured ? FEATURED_SIZES : CARD_SIZES}
       alt=""
       width={PHOTO_WIDTH}
       height={PHOTO_HEIGHT}
@@ -35,11 +39,11 @@ const ListingCard = ({ house, featured = false, priority = false }) => (
         </h2>
       </hgroup>
     ) : (
-      <h3>
+      <Heading>
         <Link className="card-link" to={houseUrl(house)}>
           {house.address}
         </Link>
-      </h3>
+      </Heading>
     )}
     <div>
       <p className="listing-location">{locationOf(house)}</p>
@@ -48,6 +52,7 @@ const ListingCard = ({ house, featured = false, priority = false }) => (
       <p className="listing-price">{formatPrice(house.price)}</p>
     </div>
   </article>
-);
+  );
+};
 
 export default ListingCard;

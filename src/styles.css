@@ -67,6 +67,9 @@
 html {
   /* Keep focused elements clear of the sticky header. */
   scroll-padding-top: calc(var(--header-height) + var(--space-4));
+  /* Reserve the scrollbar's space even on short pages, so content doesn't
+     shift sideways when a page grows long enough to scroll. */
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -325,10 +328,25 @@ a {
   initial-value: 0px;
 }
 
+/* The chips always get the same space whether 1 or 28 have loaded, so
+   the header never changes height and the page below doesn't jump:
+   their own full-width row on phones, the rest of the logo's row on
+   wider screens (scrolling sideways inside it). */
 .country-filter {
   position: relative;
+  flex: 1 0 100%;
   min-inline-size: 0;
   max-inline-size: 100%;
+}
+
+@media (width >= 40rem) {
+  .site-header__inner {
+    flex-wrap: nowrap;
+  }
+
+  .country-filter {
+    flex: 1 1 0;
+  }
 }
 
 .country-filter ul {
@@ -586,14 +604,15 @@ a {
 }
 
 @container featured (inline-size > 44rem) {
-  .listing-card--featured:has(> img) {
+  .listing-card--featured:has(> img, > .skeleton--photo) {
     grid-template-columns: 3fr 2fr;
     grid-template-rows: auto 1fr;
     column-gap: var(--space-6);
     padding: var(--space-5);
   }
 
-  .listing-card--featured > img {
+  .listing-card--featured > img,
+  .listing-card--featured > .skeleton--photo {
     grid-row: 1 / -1;
   }
 
@@ -627,6 +646,30 @@ a {
 
 .skeleton--short {
   inline-size: 40%;
+}
+
+.skeleton--title {
+  block-size: 1.75rem;
+  inline-size: 70%;
+}
+
+.house-skeleton .skeleton--title {
+  block-size: 2.25rem;
+  inline-size: min(28rem, 80%);
+}
+
+.house-skeleton .house-photo {
+  display: block;
+}
+
+.house-skeleton .contact-card {
+  min-block-size: 24rem;
+}
+
+.listing-card--featured > .skeleton-lines {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
 }
 
 @keyframes shimmer {
@@ -722,7 +765,8 @@ a {
   gap: var(--space-2);
   min-block-size: 3.25rem;
   padding-inline: var(--space-4) var(--space-2);
-  border: 1px solid var(--border);
+  /* A text field's edge needs 3:1 contrast to be seen as a field. */
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-pill);
   background: var(--surface);
   box-shadow: 0 3px 12px rgb(0 0 0 / 0.08);
@@ -1132,7 +1176,8 @@ a {
   appearance: none;
   inline-size: var(--thumb);
   block-size: var(--thumb);
-  border: 1px solid #b0b0b0;
+  /* 3.5:1 against white, so the handles stay visible (WCAG 1.4.11). */
+  border: 1px solid var(--border-strong);
   border-radius: 50%;
   background: var(--surface);
   box-shadow: 0 2px 6px rgb(0 0 0 / 0.18);
@@ -1144,7 +1189,8 @@ a {
 .price-slider__input::-moz-range-thumb {
   inline-size: var(--thumb);
   block-size: var(--thumb);
-  border: 1px solid #b0b0b0;
+  /* 3.5:1 against white, so the handles stay visible (WCAG 1.4.11). */
+  border: 1px solid var(--border-strong);
   border-radius: 50%;
   background: var(--surface);
   box-shadow: 0 2px 6px rgb(0 0 0 / 0.18);

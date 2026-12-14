@@ -54,7 +54,7 @@ const homes = (n) => `${n} ${n === 1 ? "home" : "homes"}`;
 // a bottom sheet (a native modal <dialog>).
 //
 // Results update as you go; active filters show as removable chips.
-const ListingFilters = ({ houses, resultCount }) => {
+const ListingFilters = ({ houses, resultCount, loading = false }) => {
   const { filters, update, clearAll } = useFilters();
   const [open, setOpen] = useState(null); // "price" | "beds" | "type"
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -288,8 +288,14 @@ const ListingFilters = ({ houses, resultCount }) => {
 
       <div className="filters__summary">
         <p role="status" aria-live="polite" className="filters__count">
-          <strong>{homes(resultCount)}</strong>
-          {hasActiveFilters(filters) && " match"}
+          {loading ? (
+            "Loading homes…"
+          ) : (
+            <>
+              <strong>{homes(resultCount)}</strong>
+              {hasActiveFilters(filters) && " match"}
+            </>
+          )}
         </p>
         {chips.length > 0 && (
           <ul className="filter-chips" role="list" aria-label="Active filters">

@@ -12,6 +12,9 @@
     />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
+    <!-- Start fetching the listings with the page, not after the script
+         runs: the first photo can then be found one round-trip sooner. -->
+    <link rel="preload" href="/houses.json" as="fetch" crossorigin />
     <title>Globomantics</title>
   </head>
   <body>

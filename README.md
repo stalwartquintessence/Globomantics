@@ -46,6 +46,7 @@ Every push to `main` is built and published to GitHub Pages by `.github/workflow
 
 - In the repository settings, **Pages → Build and deployment → Source** must be **GitHub Actions**.
 - For the inquiry form to work on the live site, add the three `VITE_EMAILJS_*` values as repository **variables** (Settings → Secrets and variables → Actions → Variables). They are not secrets: EmailJS public keys end up in the browser bundle. In the EmailJS dashboard, limit your key to this site's domain.
+- Every house and country page is written out as its own HTML file at build time (`scripts/static-routes.js`). GitHub Pages then serves them with a normal 200 status and their own title, description and preview image. There's also a `sitemap.xml`, and `404.html` is used only for pages that really don't exist.
 - The site lives under `/Globomantics/`. The workflow passes that to the build as `BASE_PATH`. To try a production build under the same path locally, run `BASE_PATH=/Globomantics/ npm run build`.
 
 ## Project layout

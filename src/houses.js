@@ -2,13 +2,19 @@
 
 const base = import.meta.env.BASE_URL;
 
-// Every photo exists at two widths: images/<photo>-512.webp for cards and
-// images/<photo>-1024.webp for the house page.
+// Every photo exists at three widths (512, 768 and 1024px), so each
+// screen can download the smallest one that still looks sharp.
 export const photoUrl = (house, size = 1024) =>
   `${base}images/${house.photo}-${size}.webp`;
 
 export const photoSrcSet = (house) =>
-  `${photoUrl(house, 512)} 512w, ${photoUrl(house, 1024)} 1024w`;
+  [512, 768, 1024].map((w) => `${photoUrl(house, w)} ${w}w`).join(", ");
+
+// How wide each kind of photo is drawn, for the browser's pick from
+// srcset. Cards: 3-4 per row on wide screens, 2 on tablets, 1 on phones.
+export const CARD_SIZES = "(min-width: 64rem) 300px, (min-width: 40rem) 45vw, 100vw";
+export const FEATURED_SIZES = "(min-width: 64rem) 640px, 100vw";
+export const HOUSE_SIZES = "(min-width: 56rem) 760px, 100vw";
 
 export const cityOf = (house) =>
   house.city ?? house.address.split(",").at(-1).trim();
