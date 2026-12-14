@@ -1,13 +1,18 @@
-import { useParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
+import ListingFilters from "../listings/ListingFilters";
 import ListingGrid, { ListingGridSkeleton } from "../listings/ListingGrid";
+import NoMatches from "../listings/NoMatches";
 import LoadError from "../main-page/load-error";
 import NotFound from "../main-page/not-found";
+import { applyFilters, readFilters, typesOf } from "../filters";
 import { usePageTitle } from "../usePageTitle";
 
 const SearchResults = ({ allHouses, status = "ready" }) => {
   const { country } = useParams();
-  const filteredHouses = allHouses.filter((h) => h.country === country);
-  const noResults = status === "ready" && filteredHouses.length === 0;
+  const [searchParams] = useSearchParams();
+  const inCountry = allHouses.filter((h) => h.country === country);
+  const matches = applyFilters(inCountry, readFilters(searchParams));
+  const noResults = status === "ready" && inCountry.length === 0;
   // Parent effects run after child effects, so set the same title the
   // empty state would, or this one would win.
   usePageTitle(noResults ? `No homes in ${country}` : `Homes in ${country}`);
@@ -23,17 +28,19 @@ const SearchResults = ({ allHouses, status = "ready" }) => {
 
   return (
     <div className="page stack-lg">
-      <hgroup className="page-heading">
-        <h1>Homes in {country}</h1>
-        {status === "ready" && (
-          <p>
-            {filteredHouses.length} {filteredHouses.length === 1 ? "home" : "homes"}
-          </p>
-        )}
-      </hgroup>
+      <h1>Homes in {country}</h1>
       {status === "error" && <LoadError />}
       {status === "loading" && <ListingGridSkeleton />}
-      {status === "ready" && <ListingGrid houses={filteredHouses} priorityCount={2} />}
+      {status === "ready" && (
+        <>
+          <ListingFilters types={typesOf(inCountry)} resultCount={matches.length} />
+          {matches.length ? (
+            <ListingGrid houses={matches} priorityCount={2} />
+          ) : (
+            <NoMatches />
+          )}
+        </>
+      )}
     </div>
   );
 };

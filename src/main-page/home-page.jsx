@@ -1,32 +1,54 @@
+import { useSearchParams } from "react-router-dom";
 import ListingCard from "../listings/ListingCard";
+import ListingFilters from "../listings/ListingFilters";
 import ListingGrid, { ListingGridSkeleton } from "../listings/ListingGrid";
+import { applyFilters, hasActiveFilters, readFilters, typesOf } from "../filters";
+import { countriesOf } from "../houses";
 import { usePageTitle } from "../usePageTitle";
 import LoadError from "./load-error";
+import NoMatches from "../listings/NoMatches";
 
 const HomePage = ({ allHouses, featuredHouse, status }) => {
   usePageTitle();
-  const others = allHouses.filter((h) => h !== featuredHouse);
+  const [searchParams] = useSearchParams();
+  const filters = readFilters(searchParams);
+  const filtering = hasActiveFilters(filters);
+  const matches = applyFilters(allHouses, filters);
+  const countryCount = countriesOf(allHouses).length;
 
   return (
     <div className="page stack-xl">
       <section className="hero">
         <h1>Find your dream home, anywhere in the world</h1>
-        <p>Hand-picked houses for sale across Europe.</p>
+        <p>
+          {status === "ready"
+            ? `${allHouses.length} hand-picked homes in ${countryCount} countries.`
+            : "Hand-picked homes all over the world."}
+        </p>
       </section>
 
       {status === "error" && <LoadError />}
       {status === "loading" && <ListingGridSkeleton />}
       {status === "ready" && (
         <>
-          {featuredHouse && (
-            <div className="featured-slot">
-              <ListingCard house={featuredHouse} featured priority />
-            </div>
+          <ListingFilters types={typesOf(allHouses)} resultCount={matches.length} />
+          {filtering ? (
+            <section aria-label="Search results" className="stack">
+              {matches.length ? <ListingGrid houses={matches} priorityCount={2} /> : <NoMatches />}
+            </section>
+          ) : (
+            <>
+              {featuredHouse && (
+                <div className="featured-slot">
+                  <ListingCard house={featuredHouse} featured priority />
+                </div>
+              )}
+              <section aria-labelledby="all-homes" className="stack">
+                <h2 id="all-homes">More homes</h2>
+                <ListingGrid houses={matches.filter((h) => h !== featuredHouse)} />
+              </section>
+            </>
           )}
-          <section aria-labelledby="all-homes" className="stack">
-            <h2 id="all-homes">More homes</h2>
-            <ListingGrid houses={others} />
-          </section>
         </>
       )}
     </div>
