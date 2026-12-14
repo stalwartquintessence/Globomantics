@@ -2,7 +2,7 @@
 
 A small React single-page app for browsing houses for sale around the world. Pick a country to see its listings, open a house for its details, and send an inquiry about it by email.
 
-Built with [React](https://react.dev/) 18, [React Router](https://reactrouter.com/) 7, [Bootstrap](https://getbootstrap.com/) 5 and [Vite](https://vite.dev/). The inquiry form sends email through [EmailJS](https://www.emailjs.com/).
+Built with [React](https://react.dev/) 19, [React Router](https://reactrouter.com/) 7 and [Vite](https://vite.dev/), with plain CSS (no UI framework). The inquiry form sends email through [EmailJS](https://www.emailjs.com/).
 
 ## Requirements
 
@@ -51,14 +51,17 @@ Every push to `main` is built and published to GitHub Pages by `.github/workflow
 ## Project layout
 
 ```
-public/          static files served as-is (houses.json, house photos, icons)
-src/main-page/   app shell: routes, header, country filter, featured house
-src/searchresults/  results table for one country
-src/house/       house details page and inquiry form
-src/test/        test fixtures and helpers
+public/              static files served as-is (houses.json, photos, icons)
+src/styles.css       design tokens and all styles (no CSS framework)
+src/brand/           logo component and the source SVG for the icons
+src/main-page/       app shell: routes, header, country chips, home page
+src/listings/        listing cards and grid
+src/searchresults/   homes in one country
+src/house/           house page and inquiry form
+src/test/            test fixtures and helpers
 ```
 
-House listings are read from `public/houses.json`; photos live in `public/images/<photo>.jpeg`.
+House listings are read from `public/houses.json`; photos live in `public/images/<photo>.jpeg`. The favicon and app icons in `public/` are rendered from `src/brand/mark.svg`.
 
 ## License
 
