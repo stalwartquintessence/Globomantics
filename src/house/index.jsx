@@ -7,6 +7,7 @@ import {
   locationOf,
   photoSrcSet,
   photoUrl,
+  HOUSE_SIZES,
   PHOTO_HEIGHT,
   PHOTO_WIDTH,
 } from "../houses";
@@ -40,7 +41,7 @@ const House = ({ house }) => {
               className="house-photo"
               src={photoUrl(house)}
               srcSet={photoSrcSet(house)}
-              sizes="(min-width: 56rem) 760px, 100vw"
+              sizes={HOUSE_SIZES}
               alt={`${house.type ?? "House"} at ${house.address}`}
               width={PHOTO_WIDTH}
               height={PHOTO_HEIGHT}
