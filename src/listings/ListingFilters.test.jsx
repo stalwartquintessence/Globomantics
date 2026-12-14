@@ -243,3 +243,61 @@ test("two changes before a re-render both survive", async () => {
   expect(screen.getByLabelText("Search")).toHaveValue("kyoto");
   expect(trigger("Bedrooms")).toHaveTextContent("2+ bedrooms");
 });
+
+// Regression: on the real page the filters sit inside <main tabindex="-1">.
+// Clicking an option's <label> (not focusable) moves focus to <main>, and
+// the panel used to treat that as "focus left" and close before the click
+// landed, so Bedrooms and Type options did nothing. Click the visible
+// labels, as a person does.
+describe("clicking options inside the real page layout", () => {
+  const renderInMain = (url = "/") =>
+    renderWithRouter(
+      <main tabIndex={-1}>
+        <ListingFilters houses={homes} resultCount={homes.length} />
+      </main>,
+      { url }
+    );
+
+  test("clicking a bedrooms option selects it", async () => {
+    const user = userEvent.setup();
+    const { container } = renderInMain();
+    await user.click(trigger("Bedrooms"));
+    await user.click(container.querySelector('label[for="panel-beds-3"]'));
+    expect(trigger("Bedrooms")).toHaveAccessibleName("Bedrooms 3+ bedrooms");
+    expect(trigger("Bedrooms")).toHaveAttribute("aria-expanded", "true");
+  });
+
+  test("clicking type cards selects several", async () => {
+    const user = userEvent.setup();
+    const { container } = renderInMain();
+    await user.click(trigger("Type"));
+    await user.click(container.querySelector('label[for="panel-type-Villa"]'));
+    await user.click(container.querySelector('label[for="panel-type-Cabin"]'));
+    expect(trigger("Type")).toHaveAccessibleName("Type Villa +1");
+    expect(screen.getByRole("checkbox", { name: /^Cabin/ })).toBeChecked();
+  });
+
+  test("clicking an empty part of the panel keeps it open", async () => {
+    const user = userEvent.setup();
+    const { container } = renderInMain();
+    await user.click(trigger("Type"));
+    await user.click(container.querySelector(".filter-section__title"));
+    expect(trigger("Type")).toHaveAttribute("aria-expanded", "true");
+  });
+
+  test("tabbing out of the panel still closes it", async () => {
+    const user = userEvent.setup();
+    renderWithRouter(
+      <main tabIndex={-1}>
+        <ListingFilters houses={homes} resultCount={homes.length} />
+        <a href="#after">After the filters</a>
+      </main>
+    );
+    await user.click(trigger("Bedrooms"));
+    // Tab through the panel's controls and out the other side.
+    for (let i = 0; i < 12 && document.activeElement?.textContent !== "After the filters"; i++) {
+      await user.tab();
+    }
+    expect(trigger("Bedrooms")).toHaveAttribute("aria-expanded", "false");
+  });
+});

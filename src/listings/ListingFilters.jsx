@@ -84,8 +84,19 @@ const ListingFilters = ({ houses, resultCount, loading = false }) => {
   }, [open]);
 
   // Tabbing out of a segment closes its panel.
+  //
+  // Only when focus moves to another control, though. Clicking an option's
+  // <label> (or any non-focusable part of the panel) makes the browser
+  // focus the nearest focusable ancestor, here <main tabindex="-1">. That
+  // isn't leaving the panel: closing then would remove the option before
+  // the click lands. So ignore focus moving to an ancestor or to nowhere;
+  // clicks outside the bar are handled by the pointerdown listener above.
   const closeIfFocusLeaves = (key) => (e) => {
-    if (open === key && !e.currentTarget.contains(e.relatedTarget)) setOpen(null);
+    const segment = e.currentTarget;
+    const to = e.relatedTarget;
+    if (open === key && to && !segment.contains(to) && !to.contains(segment)) {
+      setOpen(null);
+    }
   };
 
   // Each control counts homes with every *other* filter applied, so its
