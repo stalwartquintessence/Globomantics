@@ -3594,8 +3594,14 @@
     "type": "House",
     "bedrooms": 3,
     "price": 900000,
-    "description": "A superb detached Victorian property on one of the town's finest roads, within easy reach of the old town. The property has in excess of 6000 sq/ft of accommodation, a driveway and landscaped garden.",
-    "photo": "277667"
+    "description": "A superb detached period property on one of the town's finest roads, within easy reach of the old town. The property has in excess of 6000 sq/ft of accommodation, a driveway and landscaped garden.",
+    "photo": "ch-020",
+    "credit": {
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hofwiesstr._3_in_Hagenwil_b._Amriswil.jpg"
+    }
   },
   {
     "id": 2,
@@ -3605,19 +3611,31 @@
     "type": "House",
     "bedrooms": 5,
     "price": 500000,
-    "description": "This impressive family home, which dates back to approximately 1840, offers original period features throughout and is set back from the road with off street parking for up to six cars and an original Coach House, which has been incorporated into the main house to provide further accommodation. ",
-    "photo": "462358"
+    "description": "This impressive family home, which dates back to approximately 1840, offers original period features throughout and is set back from the road with off street parking for up to six cars and an original Coach House, which has been incorporated into the main house to provide further accommodation.",
+    "photo": "ch-023",
+    "credit": {
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kl%C3%B6sterli_1,_3_%26_5_in_Amlikon-Bissegg.jpg"
+    }
   },
   {
     "id": 3,
     "address": "Grote Hof 12, Amsterdam",
     "city": "Amsterdam",
     "country": "The Netherlands",
-    "type": "House",
+    "type": "Townhouse",
     "bedrooms": 4,
     "price": 200500,
     "description": "This house has been designed and built to an impeccable standard offering luxurious and elegant living. The accommodation is arranged over four floors comprising a large entrance hall, living room with tall sash windows, dining room, study and WC on the ground floor.",
-    "photo": "259600"
+    "photo": "nl-007",
+    "credit": {
+      "author": "Renée Kools",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Breda_Ginnekenweg_74%E2%80%9376_2024-08-06.jpg"
+    }
   },
   {
     "id": 4,
@@ -3628,17 +3646,29 @@
     "bedrooms": 4,
     "price": 259500,
     "description": "Discreetly situated a unique two storey period home enviably located on the corner of Krom Road and Recht Road offering seclusion and privacy. The house features a magnificent double height reception room with doors leading directly out onto a charming courtyard garden.",
-    "photo": "534182"
+    "photo": "nl-008",
+    "credit": {
+      "author": "Renée Kools",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Breda_Nieuwe_Prinsenkade_9%E2%80%9310_2024-08-05-2.jpg"
+    }
   },
   {
     "id": 5,
     "address": "Oude Gracht 32, Utrecht",
     "city": "Utrecht",
     "country": "The Netherlands",
-    "type": "House",
+    "type": "Apartment",
     "bedrooms": 3,
     "price": 400500,
     "description": "This luxurious three bedroom flat is contemporary in style and benefits from the use of a gymnasium and a reserved underground parking space.",
-    "photo": "164558"
+    "photo": "nl-012",
+    "credit": {
+      "author": "Dominicus Johannes Bergsma",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Diemen_(d.j.b.)_08.jpg"
+    }
   }
 ]
