@@ -5,10 +5,12 @@ import {
   cityOf,
   countryUrl,
   locationOf,
+  photoSrcSet,
   photoUrl,
   PHOTO_HEIGHT,
   PHOTO_WIDTH,
 } from "../houses";
+import PhotoCredit from "./PhotoCredit";
 import { usePageTitle } from "../usePageTitle";
 
 const House = ({ house }) => {
@@ -33,14 +35,19 @@ const House = ({ house }) => {
 
       <div className="house-layout">
         <div className="house-main stack-lg">
-          <img
-            className="house-photo"
-            src={photoUrl(house)}
-            alt={`House at ${house.address}`}
-            width={PHOTO_WIDTH}
-            height={PHOTO_HEIGHT}
-            fetchPriority="high"
-          />
+          <figure className="house-figure">
+            <img
+              className="house-photo"
+              src={photoUrl(house)}
+              srcSet={photoSrcSet(house)}
+              sizes="(min-width: 56rem) 760px, 100vw"
+              alt={`${house.type ?? "House"} at ${house.address}`}
+              width={PHOTO_WIDTH}
+              height={PHOTO_HEIGHT}
+              fetchPriority="high"
+            />
+            {house.credit && <PhotoCredit credit={house.credit} />}
+          </figure>
           <section aria-labelledby="about-home" className="stack">
             <h2 id="about-home">About this home</h2>
             <p className="house-description">{house.description}</p>
@@ -50,6 +57,18 @@ const House = ({ house }) => {
               <dt>Asking price</dt>
               <dd>{formatPrice(house.price)}</dd>
             </div>
+            {house.type && (
+              <div>
+                <dt>Type</dt>
+                <dd>{house.type}</dd>
+              </div>
+            )}
+            {house.bedrooms && (
+              <div>
+                <dt>Bedrooms</dt>
+                <dd>{house.bedrooms}</dd>
+              </div>
+            )}
             <div>
               <dt>City</dt>
               <dd>{cityOf(house)}</dd>

@@ -1,42 +1,3644 @@
 [
-    {
-        "id": 1,
-        "address": "12 Valley of Kings, Geneva",
-        "country": "Switzerland",
-        "description": "A superb detached Victorian property on one of the town's finest roads, within easy reach of Barnes Village. The property has in excess of 6000 sq/ft of accommodation, a driveway and landscaped garden.",
-        "price": 900000,
-        "photo": "277667"
-    },
-    {
-        "id": 2,
-        "address": "89 Road of Forks, Bern",
-        "country": "Switzerland",
-        "description": "This impressive family home, which dates back to approximately 1840, offers original period features throughout and is set back from the road with off street parking for up to six cars and an original Coach House, which has been incorporated into the main house to provide further accommodation. ",
-        "price": 500000,
-        "photo": "462358"
-    },
-    {
-        "id": 3,
-        "address": "Grote Hof 12, Amsterdam",
-        "country": "The Netherlands",
-        "description": "This house has been designed and built to an impeccable standard offering luxurious and elegant living. The accommodation is arranged over four floors comprising a large entrance hall, living room with tall sash windows, dining room, study and WC on the ground floor.",
-        "price": 200500,
-        "photo": "259600"
-    },
-    {
-        "id": 4,
-        "address": "Meel Kade 321, The Hague",
-        "country": "The Netherlands",
-        "description": "Discreetly situated a unique two storey period home enviably located on the corner of Krom Road and Recht Road offering seclusion and privacy. The house features a magnificent double height reception room with doors leading directly out onto a charming courtyard garden.",
-        "price": 259500,
-        "photo": "534182"
-    },
-    {
-        "id": 5,
-        "address": "Oude Gracht 32, Utrecht",
-        "country": "The Netherlands",
-        "description": "This luxurious three bedroom flat is contemporary in style and benefits from the use of a gymnasium and a reserved underground parking space.",
-        "price": 400500,
-        "photo": "164558"
+  {
+    "id": 6,
+    "address": "39 Sorrel Gardens, Kalamata",
+    "city": "Kalamata",
+    "country": "Greece",
+    "type": "Villa",
+    "bedrooms": 6,
+    "price": 1275000,
+    "description": "An impressive villa set in its own grounds, moments from the centre of Kalamata. There are six bedrooms, a recently updated bathroom and a kitchen with room for a big table. It's a rare opportunity to settle in one of the most charming places in Greece.",
+    "photo": "gr-030",
+    "credit": {
+      "author": "C messier",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%CE%A7%CE%B1%CE%BB%CE%AD%CF%80%CE%B1_8766.jpg"
     }
+  },
+  {
+    "id": 7,
+    "address": "67 Thistle Green, Hallstatt",
+    "city": "Hallstatt",
+    "country": "Austria",
+    "type": "Chalet",
+    "bedrooms": 3,
+    "price": 945000,
+    "description": "This chalet is perfect for ski winters and long hiking summers alike. There are three bedrooms, a recently updated bathroom and a kitchen with room for a big table. The garden catches the evening sun. It's a rare opportunity to settle in one of the most charming places in Austria.",
+    "photo": "at-015",
+    "credit": {
+      "author": "Johann Jaritz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:P%C3%B6rtschach_Hauptstra%C3%9Fe_106_Villa_Edelwei%C3%9F_SW-Ansicht_28052024_5052.jpg"
+    }
+  },
+  {
+    "id": 8,
+    "address": "118 Bramble Row, Ouro Preto",
+    "city": "Ouro Preto",
+    "country": "Brazil",
+    "type": "Villa",
+    "bedrooms": 3,
+    "price": 700000,
+    "description": "A distinguished villa in one of the most sought-after neighbourhoods of Ouro Preto. Downstairs is open and sociable; upstairs you'll find three bedrooms. Parking is available nearby. The centre of Ouro Preto is an easy stroll away.",
+    "photo": "br-017",
+    "credit": {
+      "author": "Wilfredo Rodríguez (Wilfredor)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:House_of_Petropolis.jpg"
+    }
+  },
+  {
+    "id": 9,
+    "address": "68 Thistle Court, Telč",
+    "city": "Telč",
+    "country": "Czechia",
+    "type": "House",
+    "bedrooms": 2,
+    "price": 345000,
+    "description": "This handsome detached house has been lovingly cared for by the same family for decades. With two bedrooms and flexible living space, it suits families and home workers alike. The centre of Telč is an easy stroll away.",
+    "photo": "cz-019",
+    "credit": {
+      "author": "Tadeáš Bednarz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pod_po%C5%A1tou,_Ludge%C5%99ovice_2025-06-13_(3).jpg"
+    }
+  },
+  {
+    "id": 10,
+    "address": "112 Heron Hill, Český Krumlov",
+    "city": "Český Krumlov",
+    "country": "Czechia",
+    "type": "Manor",
+    "bedrooms": 8,
+    "price": 2825000,
+    "description": "This manor house is one of the most distinguished homes to come to market in Czechia. The layout offers eight bedrooms, a separate dining room and plenty of storage. Period details such as the staircase and fireplaces have been carefully kept. The centre of Český Krumlov is an easy stroll away.",
+    "photo": "cz-015",
+    "credit": {
+      "author": "Michal Klajban",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Letohr%C3%A1dek_Mitrovsk%C3%BDch_v_Brn%C4%9B.JPG"
+    }
+  },
+  {
+    "id": 11,
+    "address": "23 Hazel Yard, Liberec",
+    "city": "Liberec",
+    "country": "Czechia",
+    "type": "Villa",
+    "bedrooms": 6,
+    "price": 1250000,
+    "description": "Sweeping rooms and fine original features make this villa a truly special home. Inside there are six bedrooms, a welcoming living room and a well-equipped kitchen. Thick walls keep it cool in summer and warm in winter. Walking trails and open countryside start just beyond the front door.",
+    "photo": "cz-021",
+    "credit": {
+      "author": "JiriMatejicek",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Praha_Kobylisy_Akatova_12_c.jpg"
+    }
+  },
+  {
+    "id": 12,
+    "address": "12 Lark Gardens, Pamplona",
+    "city": "Pamplona",
+    "country": "Spain",
+    "type": "Manor",
+    "bedrooms": 6,
+    "price": 2450000,
+    "description": "A landmark manor with formal rooms for entertaining and extensive private grounds. Accommodation comprises six bedrooms, a light-filled sitting room and a practical utility area. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "es-020",
+    "credit": {
+      "author": "Basotxerri",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mirafuentes_-_Casas_01.jpg"
+    }
+  },
+  {
+    "id": 13,
+    "address": "21 Kestrel Rise, Vienna",
+    "city": "Vienna",
+    "country": "Austria",
+    "type": "Villa",
+    "bedrooms": 3,
+    "price": 1725000,
+    "description": "An impressive villa set in its own grounds, moments from the centre of Vienna. Accommodation comprises three bedrooms, a light-filled sitting room and a practical utility area. It's a rare opportunity to settle in one of the most charming places in Austria.",
+    "photo": "at-013",
+    "credit": {
+      "author": "Johann Jaritz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Maria_Woerth_Teixlbucht_Sueduferstrasse_197_Villa_Fichteneck_NW-Ansicht_19042017_7776.jpg"
+    }
+  },
+  {
+    "id": 14,
+    "address": "38 Silverbirch Court, Coimbra",
+    "city": "Coimbra",
+    "country": "Portugal",
+    "type": "Townhouse",
+    "bedrooms": 4,
+    "price": 505000,
+    "description": "An elegant townhouse in the historic heart of Coimbra. Downstairs is open and sociable; upstairs you'll find four bedrooms. It is offered with no onward chain. Coimbra is known for its friendly community and beautiful surroundings.",
+    "photo": "pt-021",
+    "credit": {
+      "author": "Alvesgaspar",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Porto_Covo_May_2009-1a.jpg"
+    }
+  },
+  {
+    "id": 15,
+    "address": "93 Bramble Hollow, Olomouc",
+    "city": "Olomouc",
+    "country": "Czechia",
+    "type": "Chalet",
+    "bedrooms": 2,
+    "price": 685000,
+    "description": "This chalet is perfect for ski winters and long hiking summers alike. It has two bedrooms, original wooden floors and lots of natural light throughout. The garden catches the evening sun. Walking trails and open countryside start just beyond the front door.",
+    "photo": "cz-009",
+    "credit": {
+      "author": "Pudelek (Marcin Szala)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chata_Ropi%C4%8Dka_(by_Pudelek).JPG"
+    }
+  },
+  {
+    "id": 16,
+    "address": "9 Juniper Green, Wrocław",
+    "city": "Wrocław",
+    "country": "Poland",
+    "type": "Villa",
+    "bedrooms": 4,
+    "price": 855000,
+    "description": "This villa combines turn-of-the-century elegance with a thoughtful modern renovation. There are four bedrooms, a recently updated bathroom and a kitchen with room for a big table. Shops, schools and transport links are all close by.",
+    "photo": "pl-001",
+    "credit": {
+      "author": "Jacek Halicki",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2015_Villa_Elise_w_Stroniu_%C5%9Al%C4%85skim_02.JPG"
+    }
+  },
+  {
+    "id": 17,
+    "address": "16 Orchard Path, Hobart",
+    "city": "Hobart",
+    "country": "Australia",
+    "type": "House",
+    "bedrooms": 3,
+    "price": 615000,
+    "description": "A characterful house with generous proportions, a short walk from the centre of Hobart. Downstairs is open and sociable; upstairs you'll find three bedrooms. A cellar offers excellent extra storage. Shops, schools and transport links are all close by.",
+    "photo": "au-001",
+    "credit": {
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Darwin_(AU),_Government_House_--_2019_--_4353.jpg"
+    }
+  },
+  {
+    "id": 18,
+    "address": "77 Lark Green, Halifax",
+    "city": "Halifax",
+    "country": "Canada",
+    "type": "Villa",
+    "bedrooms": 5,
+    "price": 2150000,
+    "description": "An impressive villa set in its own grounds, moments from the centre of Halifax. With five bedrooms and flexible living space, it suits families and home workers alike. Thick walls keep it cool in summer and warm in winter. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "ca-022",
+    "credit": {
+      "author": "Maksim Sokolov (Maxergon)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Spadina_House,_Toronto.jpg"
+    }
+  },
+  {
+    "id": 19,
+    "address": "105 Kestrel Row, Nafplio",
+    "city": "Nafplio",
+    "country": "Greece",
+    "type": "Cottage",
+    "bedrooms": 2,
+    "price": 195000,
+    "description": "Simple, peaceful and full of charm, this cottage sits in a quiet corner near Nafplio. Inside there are two bedrooms, a welcoming living room and a well-equipped kitchen. A small garden and terrace provide space to relax outdoors. Walking trails and open countryside start just beyond the front door.",
+    "photo": "gr-018",
+    "credit": {
+      "author": "C messier",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%CE%9C%CF%85%CF%83%CF%84%CF%81%CE%AC%CE%BA%CE%B9_%CE%9C%CE%B5%CF%83%CF%83%CE%B7%CE%BD%CE%AF%CE%B1%CF%82_1523.jpg"
+    }
+  },
+  {
+    "id": 20,
+    "address": "41 Lantern Gardens, Honfleur",
+    "city": "Honfleur",
+    "country": "France",
+    "type": "Farmhouse",
+    "bedrooms": 5,
+    "price": 820000,
+    "description": "Solid, spacious and steeped in history, this farmhouse is the heart of a rural idyll. Accommodation comprises five bedrooms, a light-filled sitting room and a practical utility area. The garden catches the evening sun. Honfleur is known for its friendly community and beautiful surroundings.",
+    "photo": "fr-007",
+    "credit": {
+      "author": "Velvet",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Camphin_104_rue_du_moulin.jpg"
+    }
+  },
+  {
+    "id": 21,
+    "address": "17 Hollyhock Path, Verona",
+    "city": "Verona",
+    "country": "Italy",
+    "type": "Townhouse",
+    "bedrooms": 2,
+    "price": 530000,
+    "description": "A beautifully preserved townhouse with plenty of space spread over several floors. With two bedrooms and flexible living space, it suits families and home workers alike. Walking trails and open countryside start just beyond the front door.",
+    "photo": "it-025",
+    "credit": {
+      "author": "Wolfgang Moroder",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rio_de_San_Zan_Degola_Canal_Grande.jpg"
+    }
+  },
+  {
+    "id": 22,
+    "address": "46 Quince Hill, San Francisco",
+    "city": "San Francisco",
+    "country": "United States",
+    "type": "Manor",
+    "bedrooms": 8,
+    "price": 6525000,
+    "description": "A landmark manor with formal rooms for entertaining and extensive private grounds. The layout offers eight bedrooms, a separate dining room and plenty of storage. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "us-027",
+    "credit": {
+      "author": "Frank Schulenburg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rhine_House,_Beringer_Vineyards.jpg"
+    }
+  },
+  {
+    "id": 23,
+    "address": "4 Bluebell Hill, Sintra",
+    "city": "Sintra",
+    "country": "Portugal",
+    "type": "Cottage",
+    "bedrooms": 1,
+    "price": 195000,
+    "description": "A cosy cottage that makes an ideal first home, weekend retreat or holiday let. Downstairs is open and sociable; upstairs you'll find one bedroom. A wood-burning stove makes the winters snug. Shops, schools and transport links are all close by.",
+    "photo": "pt-020",
+    "credit": {
+      "author": "Joaquim Alves Gaspar",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:PortoCovoJan07-5.jpg"
+    }
+  },
+  {
+    "id": 24,
+    "address": "41 Linden Way, Chania",
+    "city": "Chania",
+    "country": "Greece",
+    "type": "Villa",
+    "bedrooms": 6,
+    "price": 1325000,
+    "description": "A grand villa with ornate detailing, elegant reception rooms and a sense of occasion. Accommodation comprises six bedrooms, a light-filled sitting room and a practical utility area. Thick walls keep it cool in summer and warm in winter. Walking trails and open countryside start just beyond the front door.",
+    "photo": "gr-000",
+    "credit": {
+      "author": "C messier",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:20210713_%CE%9F%CE%B9%CE%BA%CE%AF%CE%B1_%CE%9C%CE%B1%CE%B3%CE%BA%CE%AC%CE%BA%CE%B7-%CE%91%CE%B1%CF%81%CF%8E%CE%BD_6735.jpg"
+    }
+  },
+  {
+    "id": 25,
+    "address": "108 Juniper Close, Kanazawa",
+    "city": "Kanazawa",
+    "country": "Japan",
+    "type": "House",
+    "bedrooms": 4,
+    "price": 470000,
+    "description": "Bright, solid and full of period details, this house is ready to move straight into. Inside there are four bedrooms, a welcoming living room and a well-equipped kitchen. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "jp-001",
+    "credit": {
+      "author": "663highland",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:131116_Expo_Commemoration_Park_Suita_Osaka_pref_Japan36o.jpg"
+    }
+  },
+  {
+    "id": 26,
+    "address": "116 Wren Path, Syros",
+    "city": "Syros",
+    "country": "Greece",
+    "type": "Cottage",
+    "bedrooms": 1,
+    "price": 235000,
+    "description": "Low ceilings, thick walls and a warm welcome: a cottage straight out of a storybook. Accommodation comprises one bedroom, a light-filled sitting room and a practical utility area. Walking trails and open countryside start just beyond the front door.",
+    "photo": "gr-031",
+    "credit": {
+      "author": "C messier",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%CE%A7%CE%B1%CE%BD%CE%B4%CF%81%CE%AC%CF%82_0373_rt.jpg"
+    }
+  },
+  {
+    "id": 27,
+    "address": "59 Lark Yard, Östersund",
+    "city": "Östersund",
+    "country": "Sweden",
+    "type": "Manor",
+    "bedrooms": 6,
+    "price": 3400000,
+    "description": "Commanding and graceful, this manor pairs historic character with modern comfort. It has six bedrooms, original wooden floors and lots of natural light throughout. It is offered with no onward chain. Östersund is known for its friendly community and beautiful surroundings.",
+    "photo": "se-027",
+    "credit": {
+      "author": "Pudelek",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Skansen,_Stockholm_(by_Pudelek)_2.JPG"
+    }
+  },
+  {
+    "id": 28,
+    "address": "105 Hollyhock Green, Namur",
+    "city": "Namur",
+    "country": "Belgium",
+    "type": "Townhouse",
+    "bedrooms": 2,
+    "price": 695000,
+    "description": "An elegant townhouse in the historic heart of Namur. With two bedrooms and flexible living space, it suits families and home workers alike. Period details such as the staircase and fireplaces have been carefully kept. Walking trails and open countryside start just beyond the front door.",
+    "photo": "be-018",
+    "credit": {
+      "author": "JackyM59",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Maison_en_gr%C3%A8s_et_calcaire_-_place_de_la_Pierre_%C3%A0_W%C3%A9ris.jpg"
+    }
+  },
+  {
+    "id": 29,
+    "address": "95 Orchard Lane, Bad Ischl",
+    "city": "Bad Ischl",
+    "country": "Austria",
+    "type": "Manor",
+    "bedrooms": 7,
+    "price": 3675000,
+    "description": "Commanding and graceful, this manor pairs historic character with modern comfort. The layout offers seven bedrooms, a separate dining room and plenty of storage. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "at-017",
+    "credit": {
+      "author": "Johann Jaritz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:P%C3%B6rtschach_Johannaweg_5_Villa_W%C3%B6rth_S%C3%BCd-Ansicht_25062017_9858.jpg"
+    }
+  },
+  {
+    "id": 30,
+    "address": "51 Marigold Walk, Rovaniemi",
+    "city": "Rovaniemi",
+    "country": "Finland",
+    "type": "House",
+    "bedrooms": 4,
+    "price": 600000,
+    "description": "A classic Finland house that balances original character with everyday comfort. Inside there are four bedrooms, a welcoming living room and a well-equipped kitchen. It is offered with no onward chain. Walking trails and open countryside start just beyond the front door.",
+    "photo": "fi-015",
+    "credit": {
+      "author": "Estormiz",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Koulukatu_14_Raahe_20190705.jpg"
+    }
+  },
+  {
+    "id": 31,
+    "address": "76 Saffron Walk, Rovinj",
+    "city": "Rovinj",
+    "country": "Croatia",
+    "type": "Villa",
+    "bedrooms": 5,
+    "price": 1150000,
+    "description": "This villa combines turn-of-the-century elegance with a thoughtful modern renovation. It has five bedrooms, original wooden floors and lots of natural light throughout. A small garden and terrace provide space to relax outdoors. Rovinj is known for its friendly community and beautiful surroundings.",
+    "photo": "hr-003",
+    "credit": {
+      "author": "Berthold Werner",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Croatia_BW_2014-10-08_14-50-30.jpg"
+    }
+  },
+  {
+    "id": 32,
+    "address": "81 Juniper Yard, Salzburg",
+    "city": "Salzburg",
+    "country": "Austria",
+    "type": "Villa",
+    "bedrooms": 4,
+    "price": 2400000,
+    "description": "Sweeping rooms and fine original features make this villa a truly special home. It has four bedrooms, original wooden floors and lots of natural light throughout. It's a rare opportunity to settle in one of the most charming places in Austria.",
+    "photo": "at-027",
+    "credit": {
+      "author": "Peter Haas",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Stadtgartendirektion-DSC_3602w.jpg"
+    }
+  },
+  {
+    "id": 33,
+    "address": "70 Harbour Walk, Brno",
+    "city": "Brno",
+    "country": "Czechia",
+    "type": "House",
+    "bedrooms": 2,
+    "price": 355000,
+    "description": "A well-kept family house on a quiet residential street in Brno. Inside there are two bedrooms, a welcoming living room and a well-equipped kitchen. A wood-burning stove makes the winters snug. Walking trails and open countryside start just beyond the front door.",
+    "photo": "cz-010",
+    "credit": {
+      "author": "Tadeáš Bednarz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:House_in_Pavlov_2020_01.jpg"
+    }
+  },
+  {
+    "id": 34,
+    "address": "69 Harbour Close, Kraków",
+    "city": "Kraków",
+    "country": "Poland",
+    "type": "House",
+    "bedrooms": 4,
+    "price": 355000,
+    "description": "This handsome detached house has been lovingly cared for by the same family for decades. Inside there are four bedrooms, a welcoming living room and a well-equipped kitchen. The centre of Kraków is an easy stroll away.",
+    "photo": "pl-002",
+    "credit": {
+      "author": "Jacek Halicki",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2016_Dom_ogrodnika_w_Bukowcu_2.jpg"
+    }
+  },
+  {
+    "id": 35,
+    "address": "34 Cedar Hollow, Corfu",
+    "city": "Corfu",
+    "country": "Greece",
+    "type": "Townhouse",
+    "bedrooms": 4,
+    "price": 415000,
+    "description": "A rare chance to own a period townhouse on one of Corfu's most attractive streets. There are four bedrooms, a recently updated bathroom and a kitchen with room for a big table. Shops, schools and transport links are all close by.",
+    "photo": "gr-032",
+    "credit": {
+      "author": "Nikolai Bulykin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%90%D1%81%D0%B2%D0%B5%D1%81%D1%82%D0%BE%D1%85%D0%BE%D1%80%D0%B8,_%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%BE%D0%BC%D0%B0%D1%85%D0%BE%D0%BD_32.jpg"
+    }
+  },
+  {
+    "id": 36,
+    "address": "46 Lark Path, Ludlow",
+    "city": "Ludlow",
+    "country": "United Kingdom",
+    "type": "Cottage",
+    "bedrooms": 3,
+    "price": 420000,
+    "description": "A charming cottage with bags of character, tucked away on the edge of Ludlow. Inside there are three bedrooms, a welcoming living room and a well-equipped kitchen. Shops, schools and transport links are all close by.",
+    "photo": "gb-026",
+    "credit": {
+      "author": "Rodhullandemu",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lydiate_Lodge.jpg"
+    }
+  },
+  {
+    "id": 37,
+    "address": "34 Fern Walk, Lunenburg",
+    "city": "Lunenburg",
+    "country": "Canada",
+    "type": "Cottage",
+    "bedrooms": 2,
+    "price": 390000,
+    "description": "A cosy cottage that makes an ideal first home, weekend retreat or holiday let. There are two bedrooms, a recently updated bathroom and a kitchen with room for a big table. A small garden and terrace provide space to relax outdoors. Walking trails and open countryside start just beyond the front door.",
+    "photo": "ca-017",
+    "credit": {
+      "author": "Wilfredo Rodríguez (Wilfredor)",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:House_in_Charlesbourg,_Quebec_City_01.jpg"
+    }
+  },
+  {
+    "id": 38,
+    "address": "23 Saffron Mews, Berkeley",
+    "city": "Berkeley",
+    "country": "United States",
+    "type": "House",
+    "bedrooms": 5,
+    "price": 1125000,
+    "description": "This handsome detached house has been lovingly cared for by the same family for decades. Downstairs is open and sociable; upstairs you'll find five bedrooms. A small garden and terrace provide space to relax outdoors. Walking trails and open countryside start just beyond the front door.",
+    "photo": "us-040",
+    "credit": {
+      "author": "Frank Schulenburg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Victorian_home_in_Red_Bluff.jpg"
+    }
+  },
+  {
+    "id": 39,
+    "address": "57 Linden Green, Innsbruck",
+    "city": "Innsbruck",
+    "country": "Austria",
+    "type": "House",
+    "bedrooms": 5,
+    "price": 760000,
+    "description": "A characterful house with generous proportions, a short walk from the centre of Innsbruck. It has five bedrooms, original wooden floors and lots of natural light throughout. Walking trails and open countryside start just beyond the front door.",
+    "photo": "at-021",
+    "credit": {
+      "author": "Johann Jaritz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:P%C3%B6rtschach_Winklern_Fronweg_34_Wohnhaus_W-Ansicht_23012024_0465.jpg"
+    }
+  },
+  {
+    "id": 40,
+    "address": "70 Silverbirch Close, Delft",
+    "city": "Delft",
+    "country": "The Netherlands",
+    "type": "Manor",
+    "bedrooms": 8,
+    "price": 4150000,
+    "description": "This manor house is one of the most distinguished homes to come to market in The Netherlands. The layout offers eight bedrooms, a separate dining room and plenty of storage. The garden catches the evening sun. Walking trails and open countryside start just beyond the front door.",
+    "photo": "nl-016",
+    "credit": {
+      "author": "Agnes Monkelbaan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hattem,_Het_Hooge_Huis._13-09-2021._(actm.)_01.jpg"
+    }
+  },
+  {
+    "id": 41,
+    "address": "52 Lantern Gardens, Bordeaux",
+    "city": "Bordeaux",
+    "country": "France",
+    "type": "House",
+    "bedrooms": 5,
+    "price": 885000,
+    "description": "Bright, solid and full of period details, this house is ready to move straight into. It has five bedrooms, original wooden floors and lots of natural light throughout. The attic offers potential for further rooms, subject to permits. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "fr-027",
+    "credit": {
+      "author": "Velvet",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Marcq_20_av_docteur_calmette.jpg"
+    }
+  },
+  {
+    "id": 42,
+    "address": "83 Rowan Row, Leiden",
+    "city": "Leiden",
+    "country": "The Netherlands",
+    "type": "Cabin",
+    "bedrooms": 1,
+    "price": 175000,
+    "description": "Rustic, remote and wonderfully quiet, this cabin is a retreat like no other. With one bedroom and flexible living space, it suits families and home workers alike. Period details such as the staircase and fireplaces have been carefully kept. It's a rare opportunity to settle in one of the most charming places in The Netherlands.",
+    "photo": "nl-026",
+    "credit": {
+      "author": "Agnes Monkelbaan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Natuurgebied_Petgatten_De_Feanhoop._19-10-2020._(actm.)_06.jpg"
+    }
+  },
+  {
+    "id": 43,
+    "address": "75 Quince Yard, Stavanger",
+    "city": "Stavanger",
+    "country": "Norway",
+    "type": "Villa",
+    "bedrooms": 5,
+    "price": 2000000,
+    "description": "Sweeping rooms and fine original features make this villa a truly special home. It has five bedrooms, original wooden floors and lots of natural light throughout. Parking is available nearby. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "no-017",
+    "credit": {
+      "author": "Arild Vågen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Husby_kungsg%C3%A5rd_May_2015_01.jpg"
+    }
+  },
+  {
+    "id": 44,
+    "address": "100 Thistle Mews, Wanaka",
+    "city": "Wanaka",
+    "country": "New Zealand",
+    "type": "House",
+    "bedrooms": 4,
+    "price": 660000,
+    "description": "A classic New Zealand house that balances original character with everyday comfort. It has four bedrooms, original wooden floors and lots of natural light throughout. A small garden and terrace provide space to relax outdoors. Shops, schools and transport links are all close by.",
+    "photo": "nz-012",
+    "credit": {
+      "author": "Michal Klajban",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:House_in_Lake_Clearwater,_Canterbury,_New_Zealand_18.jpg"
+    }
+  },
+  {
+    "id": 45,
+    "address": "99 Juniper Hollow, Groningen",
+    "city": "Groningen",
+    "country": "The Netherlands",
+    "type": "Townhouse",
+    "bedrooms": 4,
+    "price": 735000,
+    "description": "Tall windows, high ceilings and a striking street frontage define this townhouse. It has four bedrooms, original wooden floors and lots of natural light throughout. The centre of Groningen is an easy stroll away.",
+    "photo": "nl-015",
+    "credit": {
+      "author": "Agnes Monkelbaan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hattem,_Dijkpoort_2._13-09-2021._(actm.)_01.jpg"
+    }
+  },
+  {
+    "id": 46,
+    "address": "91 Cedar Way, Bamberg",
+    "city": "Bamberg",
+    "country": "Germany",
+    "type": "Townhouse",
+    "bedrooms": 4,
+    "price": 840000,
+    "description": "A beautifully preserved townhouse with plenty of space spread over several floors. There are four bedrooms, a recently updated bathroom and a kitchen with room for a big table. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "de-013",
+    "credit": {
+      "author": "Steffen Schmitz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Regensburg,_Unter_den_Schwibb%C3%B6gen_2,_2017-06_CN-01.jpg"
+    }
+  },
+  {
+    "id": 47,
+    "address": "35 Quince Row, Graz",
+    "city": "Graz",
+    "country": "Austria",
+    "type": "Farmhouse",
+    "bedrooms": 4,
+    "price": 590000,
+    "description": "Solid, spacious and steeped in history, this farmhouse is the heart of a rural idyll. Accommodation comprises four bedrooms, a light-filled sitting room and a practical utility area. Graz is known for its friendly community and beautiful surroundings.",
+    "photo": "at-004",
+    "credit": {
+      "author": "Johann Jaritz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Frauenstein_Kraig_Landesstra%C3%9Fe_5_ehem._Propsteihof_N-Ansicht_17092018_4750.jpg"
+    }
+  },
+  {
+    "id": 48,
+    "address": "41 Primrose Crescent, Stockholm",
+    "city": "Stockholm",
+    "country": "Sweden",
+    "type": "Villa",
+    "bedrooms": 5,
+    "price": 1750000,
+    "description": "Sweeping rooms and fine original features make this villa a truly special home. It has five bedrooms, original wooden floors and lots of natural light throughout. Shops, schools and transport links are all close by.",
+    "photo": "se-040",
+    "credit": {
+      "author": "Arild Vågen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Villa_Folkvang_August_2018_01.jpg"
+    }
+  },
+  {
+    "id": 49,
+    "address": "62 Foxglove Crescent, Sacramento",
+    "city": "Sacramento",
+    "country": "United States",
+    "type": "Cottage",
+    "bedrooms": 2,
+    "price": 410000,
+    "description": "Simple, peaceful and full of charm, this cottage sits in a quiet corner near Sacramento. The layout offers two bedrooms, a separate dining room and plenty of storage. Thick walls keep it cool in summer and warm in winter. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "us-039",
+    "credit": {
+      "author": "Frank Schulenburg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sid_Groshon_House,_Point_Arena.jpg"
+    }
+  },
+  {
+    "id": 50,
+    "address": "7 Quince Way, Opatija",
+    "city": "Opatija",
+    "country": "Croatia",
+    "type": "Villa",
+    "bedrooms": 5,
+    "price": 1275000,
+    "description": "A distinguished villa in one of the most sought-after neighbourhoods of Opatija. With five bedrooms and flexible living space, it suits families and home workers alike. Period details such as the staircase and fireplaces have been carefully kept. The centre of Opatija is an easy stroll away.",
+    "photo": "hr-004",
+    "credit": {
+      "author": "Berthold Werner",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Croatia_BW_2014-10-10_14-30-05.jpg"
+    }
+  },
+  {
+    "id": 51,
+    "address": "67 Hazel Yard, Klagenfurt",
+    "city": "Klagenfurt",
+    "country": "Austria",
+    "type": "Cabin",
+    "bedrooms": 1,
+    "price": 210000,
+    "description": "A compact cabin with a wood stove, perfect as a base for hiking and fishing. With one bedroom and flexible living space, it suits families and home workers alike. Recent work includes new windows and an upgraded heating system. Shops, schools and transport links are all close by.",
+    "photo": "at-033",
+    "credit": {
+      "author": "Johann Jaritz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Villacher_Alpe_Rosstratte_Almhuetten_13022015_9828.jpg"
+    }
+  },
+  {
+    "id": 52,
+    "address": "112 Hollyhock Hill, Annecy",
+    "city": "Annecy",
+    "country": "France",
+    "type": "Cottage",
+    "bedrooms": 2,
+    "price": 420000,
+    "description": "A charming cottage with bags of character, tucked away on the edge of Annecy. Accommodation comprises two bedrooms, a light-filled sitting room and a practical utility area. Shops, schools and transport links are all close by.",
+    "photo": "fr-010",
+    "credit": {
+      "author": "Jebulon",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Chaumi%C3%A8re_Saint-Philbert2.jpg"
+    }
+  },
+  {
+    "id": 53,
+    "address": "66 Hollyhock Court, Giethoorn",
+    "city": "Giethoorn",
+    "country": "The Netherlands",
+    "type": "House",
+    "bedrooms": 3,
+    "price": 655000,
+    "description": "A classic The Netherlands house that balances original character with everyday comfort. The layout offers three bedrooms, a separate dining room and plenty of storage. Walking trails and open countryside start just beyond the front door.",
+    "photo": "nl-004",
+    "credit": {
+      "author": "Agnes Monkelbaan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bolsward,_13-05-2025._(actm.)_18.jpg"
+    }
+  },
+  {
+    "id": 54,
+    "address": "87 Hazel Path, Amsterdam",
+    "city": "Amsterdam",
+    "country": "The Netherlands",
+    "type": "House",
+    "bedrooms": 5,
+    "price": 730000,
+    "description": "Bright, solid and full of period details, this house is ready to move straight into. Accommodation comprises five bedrooms, a light-filled sitting room and a practical utility area. Thick walls keep it cool in summer and warm in winter. Amsterdam is known for its friendly community and beautiful surroundings.",
+    "photo": "nl-005",
+    "credit": {
+      "author": "Agnes Monkelbaan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bolsward,_Julianapark._13-05-2025._(actm.)_16.jpg"
+    }
+  },
+  {
+    "id": 55,
+    "address": "17 Copper Row, Hallstatt",
+    "city": "Hallstatt",
+    "country": "Austria",
+    "type": "Villa",
+    "bedrooms": 4,
+    "price": 2175000,
+    "description": "This villa combines turn-of-the-century elegance with a thoughtful modern renovation. Downstairs is open and sociable; upstairs you'll find four bedrooms. Recent work includes new windows and an upgraded heating system. Hallstatt is known for its friendly community and beautiful surroundings.",
+    "photo": "at-001",
+    "credit": {
+      "author": "Andreas Stiasny",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Baden_Villa_Epstein_2019.jpg"
+    }
+  },
+  {
+    "id": 56,
+    "address": "22 Bramble Row, Vienna",
+    "city": "Vienna",
+    "country": "Austria",
+    "type": "Chalet",
+    "bedrooms": 4,
+    "price": 1000000,
+    "description": "Carved balconies, a deep roof and a warm wooden interior: a classic alpine chalet. With four bedrooms and flexible living space, it suits families and home workers alike. A cellar offers excellent extra storage. The centre of Vienna is an easy stroll away.",
+    "photo": "at-022",
+    "credit": {
+      "author": "Johann Jaritz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:P%C3%B6rtschach_Winklern_Gaisr%C3%BCckenstra%C3%9Fe_67_Wohnhaus_05012020_7919.jpg"
+    }
+  },
+  {
+    "id": 57,
+    "address": "66 Foxglove Way, Oulu",
+    "city": "Oulu",
+    "country": "Finland",
+    "type": "Cabin",
+    "bedrooms": 1,
+    "price": 120000,
+    "description": "Rustic, remote and wonderfully quiet, this cabin is a retreat like no other. With one bedroom and flexible living space, it suits families and home workers alike. Oulu is known for its friendly community and beautiful surroundings.",
+    "photo": "fi-014",
+    "credit": {
+      "author": "Markus Säynevirta",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kivalon_j%C3%A4%C3%A4k%C3%A4rik%C3%A4mpp%C3%A4,_Keminmaa_(August_2019,_1).jpg"
+    }
+  },
+  {
+    "id": 58,
+    "address": "6 Primrose Lane, Karlovy Vary",
+    "city": "Karlovy Vary",
+    "country": "Czechia",
+    "type": "House",
+    "bedrooms": 3,
+    "price": 490000,
+    "description": "A well-kept family house on a quiet residential street in Karlovy Vary. Inside there are three bedrooms, a welcoming living room and a well-equipped kitchen. Period details such as the staircase and fireplaces have been carefully kept. Walking trails and open countryside start just beyond the front door.",
+    "photo": "cz-025",
+    "credit": {
+      "author": "Tadeáš Bednarz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Vrablovec,_Ludge%C5%99ovice_2025-05_(3).jpg"
+    }
+  },
+  {
+    "id": 59,
+    "address": "112 Heron Green, Matsue",
+    "city": "Matsue",
+    "country": "Japan",
+    "type": "House",
+    "bedrooms": 3,
+    "price": 540000,
+    "description": "Bright, solid and full of period details, this house is ready to move straight into. The layout offers three bedrooms, a separate dining room and plenty of storage. Matsue is known for its friendly community and beautiful surroundings.",
+    "photo": "jp-032",
+    "credit": {
+      "author": "Ermell",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sapporo_Botanic_Garden-20091014-RM-111329.jpg"
+    }
+  },
+  {
+    "id": 60,
+    "address": "64 Thistle Path, Logroño",
+    "city": "Logroño",
+    "country": "Spain",
+    "type": "Townhouse",
+    "bedrooms": 2,
+    "price": 525000,
+    "description": "Tall windows, high ceilings and a striking street frontage define this townhouse. Accommodation comprises two bedrooms, a light-filled sitting room and a practical utility area. The centre of Logroño is an easy stroll away.",
+    "photo": "es-017",
+    "credit": {
+      "author": "Basotxerri",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lez%C3%A1un_03.jpg"
+    }
+  },
+  {
+    "id": 61,
+    "address": "47 Thistle Terrace, Stein am Rhein",
+    "city": "Stein am Rhein",
+    "country": "Switzerland",
+    "type": "Townhouse",
+    "bedrooms": 3,
+    "price": 1175000,
+    "description": "This townhouse puts cafés, markets and the old town right on your doorstep. Accommodation comprises three bedrooms, a light-filled sitting room and a practical utility area. The garden catches the evening sun. Stein am Rhein is known for its friendly community and beautiful surroundings.",
+    "photo": "ch-019",
+    "credit": {
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Grosses_Haus-Kehlhof_in_Berlingen_TG.jpg"
+    }
+  },
+  {
+    "id": 62,
+    "address": "46 Larch Hollow, Nara",
+    "city": "Nara",
+    "country": "Japan",
+    "type": "House",
+    "bedrooms": 2,
+    "price": 550000,
+    "description": "This handsome detached house has been lovingly cared for by the same family for decades. The layout offers two bedrooms, a separate dining room and plenty of storage. Parking is available nearby. The centre of Nara is an easy stroll away.",
+    "photo": "jp-011",
+    "credit": {
+      "author": "663highland",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Izutsuya_Ikuno_Asago_Hyogo01n4272.jpg"
+    }
+  },
+  {
+    "id": 63,
+    "address": "117 Silverbirch Terrace, Takayama",
+    "city": "Takayama",
+    "country": "Japan",
+    "type": "Farmhouse",
+    "bedrooms": 4,
+    "price": 545000,
+    "description": "A working farmhouse sympathetically updated for modern family life. There are four bedrooms, a recently updated bathroom and a kitchen with room for a big table. Thick walls keep it cool in summer and warm in winter. The centre of Takayama is an easy stroll away.",
+    "photo": "jp-005",
+    "credit": {
+      "author": "663highland",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:194michinoku_folk_village3872.jpg"
+    }
+  },
+  {
+    "id": 64,
+    "address": "18 Orchard Court, York",
+    "city": "York",
+    "country": "United Kingdom",
+    "type": "Cottage",
+    "bedrooms": 2,
+    "price": 430000,
+    "description": "This restored cottage keeps its traditional look while adding modern comforts inside. The layout offers two bedrooms, a separate dining room and plenty of storage. The centre of York is an easy stroll away.",
+    "photo": "gb-025",
+    "credit": {
+      "author": "DeFacto",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lengthsman%27s_Cottage,_Lowsonford.jpg"
+    }
+  },
+  {
+    "id": 65,
+    "address": "7 Tamarind Gardens, Savonlinna",
+    "city": "Savonlinna",
+    "country": "Finland",
+    "type": "Cottage",
+    "bedrooms": 3,
+    "price": 300000,
+    "description": "A cosy cottage that makes an ideal first home, weekend retreat or holiday let. With three bedrooms and flexible living space, it suits families and home workers alike. The attic offers potential for further rooms, subject to permits. Walking trails and open countryside start just beyond the front door.",
+    "photo": "fi-035",
+    "credit": {
+      "author": "Ximonic (Simo Räsänen)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Uukuniemen_pit%C3%A4j%C3%A4ntupa_in_Uukuniemen_kirkonkyl%C3%A4,_Parikkala,_Finland,_2022_June_-_3.jpg"
+    }
+  },
+  {
+    "id": 66,
+    "address": "11 Willow Way, Adelaide",
+    "city": "Adelaide",
+    "country": "Australia",
+    "type": "Farmhouse",
+    "bedrooms": 5,
+    "price": 725000,
+    "description": "A rare rural property whose farmhouse has been at the centre of local life for generations. There are five bedrooms, a recently updated bathroom and a kitchen with room for a big table. It is offered with no onward chain. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "au-009",
+    "credit": {
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rawlinna_(AU),_Trans_Access_Road,_Haus_--_2019_--_0586.jpg"
+    }
+  },
+  {
+    "id": 67,
+    "address": "70 Lantern Court, Utrecht",
+    "city": "Utrecht",
+    "country": "The Netherlands",
+    "type": "Farmhouse",
+    "bedrooms": 6,
+    "price": 860000,
+    "description": "A working farmhouse sympathetically updated for modern family life. The layout offers six bedrooms, a separate dining room and plenty of storage. It is offered with no onward chain. Shops, schools and transport links are all close by.",
+    "photo": "nl-017",
+    "credit": {
+      "author": "Dominicus Johannes Bergsma",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Karakteristieke_boerderij,_Aldlansdyk_in_Cornjum_02.jpg"
+    }
+  },
+  {
+    "id": 68,
+    "address": "6 Amber Hollow, Bergen",
+    "city": "Bergen",
+    "country": "Norway",
+    "type": "House",
+    "bedrooms": 4,
+    "price": 715000,
+    "description": "A characterful house with generous proportions, a short walk from the centre of Bergen. With four bedrooms and flexible living space, it suits families and home workers alike. The attic offers potential for further rooms, subject to permits. Bergen is known for its friendly community and beautiful surroundings.",
+    "photo": "no-003",
+    "credit": {
+      "author": "Peulle",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Austad_g%C3%A5rd_vest_mars_2018.jpg"
+    }
+  },
+  {
+    "id": 69,
+    "address": "89 Clover Hill, Rouen",
+    "city": "Rouen",
+    "country": "France",
+    "type": "Cottage",
+    "bedrooms": 3,
+    "price": 445000,
+    "description": "Low ceilings, thick walls and a warm welcome: a cottage straight out of a storybook. Accommodation comprises three bedrooms, a light-filled sitting room and a practical utility area. Walking trails and open countryside start just beyond the front door.",
+    "photo": "fr-004",
+    "credit": {
+      "author": "JLPC",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Aubeterre_16_V%C3%A9ry_2012.jpg"
+    }
+  },
+  {
+    "id": 70,
+    "address": "77 Bramble Mews, Antwerp",
+    "city": "Antwerp",
+    "country": "Belgium",
+    "type": "Manor",
+    "bedrooms": 5,
+    "price": 3050000,
+    "description": "An exceptional manor offering rare scale, privacy and heritage near Antwerp. Downstairs is open and sociable; upstairs you'll find five bedrooms. The attic offers potential for further rooms, subject to permits. It's a rare opportunity to settle in one of the most charming places in Belgium.",
+    "photo": "be-012",
+    "credit": {
+      "author": "JackyM59",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Modave_-_Vue_sud-est.jpg"
+    }
+  },
+  {
+    "id": 71,
+    "address": "64 Thistle Hill, Telč",
+    "city": "Telč",
+    "country": "Czechia",
+    "type": "Cottage",
+    "bedrooms": 2,
+    "price": 220000,
+    "description": "A charming cottage with bags of character, tucked away on the edge of Telč. Accommodation comprises two bedrooms, a light-filled sitting room and a practical utility area. Recent work includes new windows and an upgraded heating system. Walking trails and open countryside start just beyond the front door.",
+    "photo": "cz-027",
+    "credit": {
+      "author": "Tadeáš Bednarz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%C5%A0t%C3%A1blovice,_%C4%8Dp._41_2025_(1).jpg"
+    }
+  },
+  {
+    "id": 72,
+    "address": "99 Alder Lane, Petrópolis",
+    "city": "Petrópolis",
+    "country": "Brazil",
+    "type": "Townhouse",
+    "bedrooms": 4,
+    "price": 345000,
+    "description": "A rare chance to own a period townhouse on one of Petrópolis's most attractive streets. Accommodation comprises four bedrooms, a light-filled sitting room and a practical utility area. Petrópolis is known for its friendly community and beautiful surroundings.",
+    "photo": "br-011",
+    "credit": {
+      "author": "Paul R. Burley",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Casa_de_Azulejo_Sa%C3%BAde_Salvador_Bahia_2021-8415.jpg"
+    }
+  },
+  {
+    "id": 73,
+    "address": "104 Thistle Way, Visby",
+    "city": "Visby",
+    "country": "Sweden",
+    "type": "Manor",
+    "bedrooms": 5,
+    "price": 3475000,
+    "description": "Commanding and graceful, this manor pairs historic character with modern comfort. The layout offers five bedrooms, a separate dining room and plenty of storage. The garden catches the evening sun. Shops, schools and transport links are all close by.",
+    "photo": "se-018",
+    "credit": {
+      "author": "Arild Vågen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hemmet_September_2015_01.jpg"
+    }
+  },
+  {
+    "id": 74,
+    "address": "32 Saffron Row, Český Krumlov",
+    "city": "Český Krumlov",
+    "country": "Czechia",
+    "type": "Farmhouse",
+    "bedrooms": 6,
+    "price": 595000,
+    "description": "A working farmhouse sympathetically updated for modern family life. Downstairs is open and sociable; upstairs you'll find six bedrooms. It's a rare opportunity to settle in one of the most charming places in Czechia.",
+    "photo": "cz-017",
+    "credit": {
+      "author": "Tadeáš Bednarz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mikolajice,_d%C5%AFm_2025_(2).jpg"
+    }
+  },
+  {
+    "id": 75,
+    "address": "22 Willow Rise, Kalmar",
+    "city": "Kalmar",
+    "country": "Sweden",
+    "type": "House",
+    "bedrooms": 4,
+    "price": 580000,
+    "description": "A classic Sweden house that balances original character with everyday comfort. Inside there are four bedrooms, a welcoming living room and a well-equipped kitchen. It's a rare opportunity to settle in one of the most charming places in Sweden.",
+    "photo": "se-019",
+    "credit": {
+      "author": "W.carter",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:House_in_Loddebo.jpg"
+    }
+  },
+  {
+    "id": 76,
+    "address": "89 Lark Row, Bath",
+    "city": "Bath",
+    "country": "United Kingdom",
+    "type": "Cottage",
+    "bedrooms": 2,
+    "price": 520000,
+    "description": "Low ceilings, thick walls and a warm welcome: a cottage straight out of a storybook. With two bedrooms and flexible living space, it suits families and home workers alike. The attic offers potential for further rooms, subject to permits. Shops, schools and transport links are all close by.",
+    "photo": "gb-010",
+    "credit": {
+      "author": "DeFacto",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Brockhampton_Estate_-_gatehouse_and_manor_house_2.jpg"
+    }
+  },
+  {
+    "id": 77,
+    "address": "9 Silverbirch Rise, Bad Ischl",
+    "city": "Bad Ischl",
+    "country": "Austria",
+    "type": "Farmhouse",
+    "bedrooms": 3,
+    "price": 565000,
+    "description": "A traditional farmhouse with open views across the surrounding countryside. It has three bedrooms, original wooden floors and lots of natural light throughout. A wood-burning stove makes the winters snug. The centre of Bad Ischl is an easy stroll away.",
+    "photo": "at-002",
+    "credit": {
+      "author": "Johann Jaritz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Br%C3%BCckl_Sankt-Johanner-Stra%C3%9Fe_22_Pfarrhof_S%C3%BCd-Ansicht_19062017_9616.jpg"
+    }
+  },
+  {
+    "id": 78,
+    "address": "94 Bluebell Walk, Segovia",
+    "city": "Segovia",
+    "country": "Spain",
+    "type": "Cottage",
+    "bedrooms": 1,
+    "price": 260000,
+    "description": "This restored cottage keeps its traditional look while adding modern comforts inside. With one bedroom and flexible living space, it suits families and home workers alike. Thick walls keep it cool in summer and warm in winter. Segovia is known for its friendly community and beautiful surroundings.",
+    "photo": "es-000",
+    "credit": {
+      "author": "Luis Miguel Bugallo Sánchez",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2026._Casa._Ruta_do_Berce_do_Sar._Santiago_de_Compostela.jpg"
+    }
+  },
+  {
+    "id": 79,
+    "address": "30 Bluebell Hill, Skagen",
+    "city": "Skagen",
+    "country": "Denmark",
+    "type": "Townhouse",
+    "bedrooms": 2,
+    "price": 765000,
+    "description": "This townhouse puts cafés, markets and the old town right on your doorstep. Inside there are two bedrooms, a welcoming living room and a well-equipped kitchen. A wood-burning stove makes the winters snug. The centre of Skagen is an easy stroll away.",
+    "photo": "dk-003",
+    "credit": {
+      "author": "Jakub Hałun",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Domy_w_Roskilde,_20220617_1159_6739.jpg"
+    }
+  },
+  {
+    "id": 80,
+    "address": "80 Bramble Walk, Uppsala",
+    "city": "Uppsala",
+    "country": "Sweden",
+    "type": "Farmhouse",
+    "bedrooms": 3,
+    "price": 565000,
+    "description": "Solid, spacious and steeped in history, this farmhouse is the heart of a rural idyll. The layout offers three bedrooms, a separate dining room and plenty of storage. Thick walls keep it cool in summer and warm in winter. Walking trails and open countryside start just beyond the front door.",
+    "photo": "se-000",
+    "credit": {
+      "author": "Arild Vågen",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Borgarhuset_May_2014_02.jpg"
+    }
+  },
+  {
+    "id": 81,
+    "address": "84 Larch Mews, Ystad",
+    "city": "Ystad",
+    "country": "Sweden",
+    "type": "Cottage",
+    "bedrooms": 2,
+    "price": 385000,
+    "description": "A charming cottage with bags of character, tucked away on the edge of Ystad. Inside there are two bedrooms, a welcoming living room and a well-equipped kitchen. Recent work includes new windows and an upgraded heating system. It's a rare opportunity to settle in one of the most charming places in Sweden.",
+    "photo": "se-036",
+    "credit": {
+      "author": "Arild Vågen",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ut%C3%B6_January_2013_04.jpg"
+    }
+  },
+  {
+    "id": 82,
+    "address": "61 Harbour Gardens, Arthur's Pass",
+    "city": "Arthur's Pass",
+    "country": "New Zealand",
+    "type": "Cabin",
+    "bedrooms": 1,
+    "price": 180000,
+    "description": "Off-grid charm: this cabin is a true escape into the wild landscape around Arthur's Pass. There are one bedroom, a recently updated bathroom and a kitchen with room for a big table. Recent work includes new windows and an upgraded heating system. Shops, schools and transport links are all close by.",
+    "photo": "nz-023",
+    "credit": {
+      "author": "Michal Klajban",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pinchgut_Hut_with_Pinchgut_Stream,_Mount_Thomas_Forest_Conservation_Area,_New_Zealand.jpg"
+    }
+  },
+  {
+    "id": 83,
+    "address": "90 Elderberry Green, Gothenburg",
+    "city": "Gothenburg",
+    "country": "Sweden",
+    "type": "Villa",
+    "bedrooms": 6,
+    "price": 1650000,
+    "description": "A distinguished villa in one of the most sought-after neighbourhoods of Gothenburg. It has six bedrooms, original wooden floors and lots of natural light throughout. A small garden and terrace provide space to relax outdoors. Shops, schools and transport links are all close by.",
+    "photo": "se-041",
+    "credit": {
+      "author": "ArildV",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Villa_Folkvang_June_2025_02.jpg"
+    }
+  },
+  {
+    "id": 84,
+    "address": "31 Meadow Hill, Helsingør",
+    "city": "Helsingør",
+    "country": "Denmark",
+    "type": "Farmhouse",
+    "bedrooms": 3,
+    "price": 730000,
+    "description": "Solid, spacious and steeped in history, this farmhouse is the heart of a rural idyll. It has three bedrooms, original wooden floors and lots of natural light throughout. A cellar offers excellent extra storage. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "dk-008",
+    "credit": {
+      "author": "Villy Fink Isaksen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:H%C3%B8jris-4.jpg"
+    }
+  },
+  {
+    "id": 85,
+    "address": "69 Juniper Lane, Trondheim",
+    "city": "Trondheim",
+    "country": "Norway",
+    "type": "Manor",
+    "bedrooms": 6,
+    "price": 4200000,
+    "description": "This manor house is one of the most distinguished homes to come to market in Norway. With six bedrooms and flexible living space, it suits families and home workers alike. The attic offers potential for further rooms, subject to permits. It's a rare opportunity to settle in one of the most charming places in Norway.",
+    "photo": "no-035",
+    "credit": {
+      "author": "Peulle",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Smithestr%C3%B8m_g%C3%A5rd_05.26._(1).jpg"
+    }
+  },
+  {
+    "id": 86,
+    "address": "97 Larch Yard, Zermatt",
+    "city": "Zermatt",
+    "country": "Switzerland",
+    "type": "Farmhouse",
+    "bedrooms": 4,
+    "price": 1150000,
+    "description": "A traditional farmhouse with open views across the surrounding countryside. Inside there are four bedrooms, a welcoming living room and a well-equipped kitchen. A cellar offers excellent extra storage. It's a rare opportunity to settle in one of the most charming places in Switzerland.",
+    "photo": "ch-033",
+    "credit": {
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Riegelhausgruppe_H%C3%B6ggershard_in_Berg_TG_(2025).jpg"
+    }
+  },
+  {
+    "id": 87,
+    "address": "33 Lantern Mews, Ottawa",
+    "city": "Ottawa",
+    "country": "Canada",
+    "type": "Townhouse",
+    "bedrooms": 2,
+    "price": 665000,
+    "description": "A beautifully preserved townhouse with plenty of space spread over several floors. It has two bedrooms, original wooden floors and lots of natural light throughout. The centre of Ottawa is an easy stroll away.",
+    "photo": "ca-030",
+    "credit": {
+      "author": "Ryan Sharpe",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Zwicker_House_%E2%80%93_Lunenburg,_NS_%E2%80%93_(2018-08-29).jpg"
+    }
+  },
+  {
+    "id": 88,
+    "address": "16 Orchard Close, Östersund",
+    "city": "Östersund",
+    "country": "Sweden",
+    "type": "House",
+    "bedrooms": 2,
+    "price": 590000,
+    "description": "A characterful house with generous proportions, a short walk from the centre of Östersund. There are two bedrooms, a recently updated bathroom and a kitchen with room for a big table. The centre of Östersund is an easy stroll away.",
+    "photo": "se-037",
+    "credit": {
+      "author": "Arild Vågen",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ut%C3%B6_september_2012_01.jpg"
+    }
+  },
+  {
+    "id": 89,
+    "address": "94 Cedar Crescent, Kinsale",
+    "city": "Kinsale",
+    "country": "Ireland",
+    "type": "Cottage",
+    "bedrooms": 2,
+    "price": 370000,
+    "description": "Simple, peaceful and full of charm, this cottage sits in a quiet corner near Kinsale. With two bedrooms and flexible living space, it suits families and home workers alike. The attic offers potential for further rooms, subject to permits. Walking trails and open countryside start just beyond the front door.",
+    "photo": "ie-002",
+    "credit": {
+      "author": "Timothy A. Gonsalves",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Farmhouse_Wide_Allihies_Cork_Ireland_Jun08_DSC00356.jpg"
+    }
+  },
+  {
+    "id": 90,
+    "address": "14 Tamarind Lane, Stockholm",
+    "city": "Stockholm",
+    "country": "Sweden",
+    "type": "Villa",
+    "bedrooms": 5,
+    "price": 2150000,
+    "description": "A grand villa with ornate detailing, elegant reception rooms and a sense of occasion. The layout offers five bedrooms, a separate dining room and plenty of storage. Walking trails and open countryside start just beyond the front door.",
+    "photo": "se-047",
+    "credit": {
+      "author": "Arild Vågen",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Zorng%C3%A5rden_Mars_2013.jpg"
+    }
+  },
+  {
+    "id": 91,
+    "address": "86 Hazel Walk, Venice",
+    "city": "Venice",
+    "country": "Italy",
+    "type": "Farmhouse",
+    "bedrooms": 4,
+    "price": 730000,
+    "description": "A traditional farmhouse with open views across the surrounding countryside. The layout offers four bedrooms, a separate dining room and plenty of storage. A cellar offers excellent extra storage. Walking trails and open countryside start just beyond the front door.",
+    "photo": "it-024",
+    "credit": {
+      "author": "Wolfgang Moroder",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pardell_Villanders_Holzh%C3%BCtte.JPG"
+    }
+  },
+  {
+    "id": 92,
+    "address": "71 Cedar Hill, Porvoo",
+    "city": "Porvoo",
+    "country": "Finland",
+    "type": "Villa",
+    "bedrooms": 6,
+    "price": 1425000,
+    "description": "This villa combines turn-of-the-century elegance with a thoughtful modern renovation. It has six bedrooms, original wooden floors and lots of natural light throughout. The centre of Porvoo is an easy stroll away.",
+    "photo": "fi-004",
+    "credit": {
+      "author": "Arild Vågen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Doktorsvillan_May_2016_01.jpg"
+    }
+  },
+  {
+    "id": 93,
+    "address": "5 Saffron Terrace, Turku",
+    "city": "Turku",
+    "country": "Finland",
+    "type": "Villa",
+    "bedrooms": 4,
+    "price": 1425000,
+    "description": "A grand villa with ornate detailing, elegant reception rooms and a sense of occasion. Downstairs is open and sociable; upstairs you'll find four bedrooms. A cellar offers excellent extra storage. Turku is known for its friendly community and beautiful surroundings.",
+    "photo": "fi-009",
+    "credit": {
+      "author": "Makele-90",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Huhkon_kartano,_Raisio,_18.4.2010_(2).JPG"
+    }
+  },
+  {
+    "id": 94,
+    "address": "88 Copper Terrace, Ribe",
+    "city": "Ribe",
+    "country": "Denmark",
+    "type": "Townhouse",
+    "bedrooms": 3,
+    "price": 865000,
+    "description": "An elegant townhouse in the historic heart of Ribe. Downstairs is open and sociable; upstairs you'll find three bedrooms. A small garden and terrace provide space to relax outdoors. It's a rare opportunity to settle in one of the most charming places in Denmark.",
+    "photo": "dk-021",
+    "credit": {
+      "author": "Jebulon",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Yellow_timber_frammed_house_Roskilde_cathedral_square_Denmark.jpg"
+    }
+  },
+  {
+    "id": 95,
+    "address": "89 Bluebell Terrace, Visby",
+    "city": "Visby",
+    "country": "Sweden",
+    "type": "Manor",
+    "bedrooms": 8,
+    "price": 3575000,
+    "description": "Commanding and graceful, this manor pairs historic character with modern comfort. Accommodation comprises eight bedrooms, a light-filled sitting room and a practical utility area. A small garden and terrace provide space to relax outdoors. The centre of Visby is an easy stroll away.",
+    "photo": "se-012",
+    "credit": {
+      "author": "Calle Eklund/Vivo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Haffnerska_villan_2017-02-19_03.jpg"
+    }
+  },
+  {
+    "id": 96,
+    "address": "68 Alder Hill, Lübeck",
+    "city": "Lübeck",
+    "country": "Germany",
+    "type": "House",
+    "bedrooms": 3,
+    "price": 540000,
+    "description": "A classic Germany house that balances original character with everyday comfort. It has three bedrooms, original wooden floors and lots of natural light throughout. Lübeck is known for its friendly community and beautiful surroundings.",
+    "photo": "de-011",
+    "credit": {
+      "author": "Photographer: Mosbatho",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Radebeul-Serkowitz_-_Landhaus_Weintraubenstra%C3%9Fe_9.jpg"
+    }
+  },
+  {
+    "id": 97,
+    "address": "96 Lantern Hollow, Ålesund",
+    "city": "Ålesund",
+    "country": "Norway",
+    "type": "Cabin",
+    "bedrooms": 2,
+    "price": 210000,
+    "description": "Off-grid charm: this cabin is a true escape into the wild landscape around Ålesund. The layout offers two bedrooms, a separate dining room and plenty of storage. A cellar offers excellent extra storage. The centre of Ålesund is an easy stroll away.",
+    "photo": "no-045",
+    "credit": {
+      "author": "Peulle",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Stue_Telemark_1738_NFM.jpg"
+    }
+  },
+  {
+    "id": 98,
+    "address": "25 Foxglove Lane, Merano",
+    "city": "Merano",
+    "country": "Italy",
+    "type": "Townhouse",
+    "bedrooms": 2,
+    "price": 620000,
+    "description": "A beautifully preserved townhouse with plenty of space spread over several floors. Inside there are two bedrooms, a welcoming living room and a well-equipped kitchen. Shops, schools and transport links are all close by.",
+    "photo": "it-020",
+    "credit": {
+      "author": "Wolfgang Moroder",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Palazzo_Unicredit_Dorsoduro_Canale_Giudecca_Venezia.jpg"
+    }
+  },
+  {
+    "id": 99,
+    "address": "77 Kestrel Hollow, Liberec",
+    "city": "Liberec",
+    "country": "Czechia",
+    "type": "House",
+    "bedrooms": 5,
+    "price": 435000,
+    "description": "Bright, solid and full of period details, this house is ready to move straight into. The layout offers five bedrooms, a separate dining room and plenty of storage. A wood-burning stove makes the winters snug. Shops, schools and transport links are all close by.",
+    "photo": "cz-016",
+    "credit": {
+      "author": "Tadeáš Bednarz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ludge%C5%99ovice_05-2025,_R%C5%AF%C5%BEov%C3%A1_(1).jpg"
+    }
+  },
+  {
+    "id": 100,
+    "address": "59 Quince Hollow, Rauma",
+    "city": "Rauma",
+    "country": "Finland",
+    "type": "Manor",
+    "bedrooms": 7,
+    "price": 3350000,
+    "description": "A stately manor house with a long history and grand, light-filled rooms. Downstairs is open and sociable; upstairs you'll find seven bedrooms. It's a rare opportunity to settle in one of the most charming places in Finland.",
+    "photo": "fi-003",
+    "credit": {
+      "author": "Markus Koljonen (Dilaudid) with thanks to Jontts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Brinkhallin_kartano.jpg"
+    }
+  },
+  {
+    "id": 101,
+    "address": "16 Heron Path, Évora",
+    "city": "Évora",
+    "country": "Portugal",
+    "type": "House",
+    "bedrooms": 4,
+    "price": 575000,
+    "description": "This handsome detached house has been lovingly cared for by the same family for decades. The layout offers four bedrooms, a separate dining room and plenty of storage. The garden catches the evening sun. It's a rare opportunity to settle in one of the most charming places in Portugal.",
+    "photo": "pt-005",
+    "credit": {
+      "author": "Ввласенко",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:House_measure_Machico_Joao_Teixeira_de_Aguiar._Madeira,_Portugal.jpg"
+    }
+  },
+  {
+    "id": 102,
+    "address": "88 Lark Green, Nelson",
+    "city": "Nelson",
+    "country": "New Zealand",
+    "type": "Cabin",
+    "bedrooms": 1,
+    "price": 130000,
+    "description": "A simple, peaceful cabin far from the crowds, made for nature lovers. There are one bedroom, a recently updated bathroom and a kitchen with room for a big table. The attic offers potential for further rooms, subject to permits. The centre of Nelson is an easy stroll away.",
+    "photo": "nz-027",
+    "credit": {
+      "author": "Michal Klajban",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Speargrass_Hut,_Nelson_Lakes_National_Park,_New_Zealand_03.jpg"
+    }
+  },
+  {
+    "id": 103,
+    "address": "53 Bramble Green, Arles",
+    "city": "Arles",
+    "country": "France",
+    "type": "House",
+    "bedrooms": 2,
+    "price": 805000,
+    "description": "A well-kept family house on a quiet residential street in Arles. It has two bedrooms, original wooden floors and lots of natural light throughout. It's a rare opportunity to settle in one of the most charming places in France.",
+    "photo": "fr-006",
+    "credit": {
+      "author": "JLPC",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Brant%C3%B4me_24_Maison_%C3%A0_galerie_XVIIIe_2014.jpg"
+    }
+  },
+  {
+    "id": 104,
+    "address": "22 Juniper Court, Lille",
+    "city": "Lille",
+    "country": "France",
+    "type": "Farmhouse",
+    "bedrooms": 6,
+    "price": 650000,
+    "description": "A rare rural property whose farmhouse has been at the centre of local life for generations. Accommodation comprises six bedrooms, a light-filled sitting room and a practical utility area. Walking trails and open countryside start just beyond the front door.",
+    "photo": "fr-026",
+    "credit": {
+      "author": "Gzen92",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Maison_foresti%C3%A8re_(Mackenheim).jpg"
+    }
+  },
+  {
+    "id": 105,
+    "address": "89 Fern Path, Kalmar",
+    "city": "Kalmar",
+    "country": "Sweden",
+    "type": "Cottage",
+    "bedrooms": 2,
+    "price": 360000,
+    "description": "A charming cottage with bags of character, tucked away on the edge of Kalmar. There are two bedrooms, a recently updated bathroom and a kitchen with room for a big table. Shops, schools and transport links are all close by.",
+    "photo": "se-042",
+    "credit": {
+      "author": "Arild Vågen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Villa_Fridhem_September_2021_03.jpg"
+    }
+  },
+  {
+    "id": 106,
+    "address": "79 Cedar Close, Melbourne",
+    "city": "Melbourne",
+    "country": "Australia",
+    "type": "House",
+    "bedrooms": 4,
+    "price": 815000,
+    "description": "A classic Australia house that balances original character with everyday comfort. Accommodation comprises four bedrooms, a light-filled sitting room and a practical utility area. It is offered with no onward chain. Walking trails and open countryside start just beyond the front door.",
+    "photo": "au-005",
+    "credit": {
+      "author": "Diego Delso",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Launceston-Tasmania-Australia07.JPG"
+    }
+  },
+  {
+    "id": 107,
+    "address": "38 Quince Crescent, Buenos Aires",
+    "city": "Buenos Aires",
+    "country": "Argentina",
+    "type": "House",
+    "bedrooms": 4,
+    "price": 295000,
+    "description": "This handsome detached house has been lovingly cared for by the same family for decades. With four bedrooms and flexible living space, it suits families and home workers alike. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "ar-001",
+    "credit": {
+      "author": "Ezarate",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:CasaBarrioLosTroncosMDPArg.jpg"
+    }
+  },
+  {
+    "id": 108,
+    "address": "105 Hollyhock Terrace, Toronto",
+    "city": "Toronto",
+    "country": "Canada",
+    "type": "Townhouse",
+    "bedrooms": 3,
+    "price": 645000,
+    "description": "A rare chance to own a period townhouse on one of Toronto's most attractive streets. It has three bedrooms, original wooden floors and lots of natural light throughout. A cellar offers excellent extra storage. Toronto is known for its friendly community and beautiful surroundings.",
+    "photo": "ca-015",
+    "credit": {
+      "author": "Dillan Payne",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Homes_on_Strathmore_Blvd_in_Toronto,_September_19_2026_(02).jpg"
+    }
+  },
+  {
+    "id": 109,
+    "address": "44 Hazel Hollow, Quebec City",
+    "city": "Quebec City",
+    "country": "Canada",
+    "type": "Villa",
+    "bedrooms": 4,
+    "price": 2000000,
+    "description": "This villa combines turn-of-the-century elegance with a thoughtful modern renovation. There are four bedrooms, a recently updated bathroom and a kitchen with room for a big table. A cellar offers excellent extra storage. The centre of Quebec City is an easy stroll away.",
+    "photo": "ca-021",
+    "credit": {
+      "author": "Selbymay",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Riviere-du-Loup_-_Maison_Louis-Philippe-Lizotte_(3).jpg"
+    }
+  },
+  {
+    "id": 110,
+    "address": "48 Alder Mews, Haarlem",
+    "city": "Haarlem",
+    "country": "The Netherlands",
+    "type": "Villa",
+    "bedrooms": 6,
+    "price": 2450000,
+    "description": "A distinguished villa in one of the most sought-after neighbourhoods of Haarlem. It has six bedrooms, original wooden floors and lots of natural light throughout. A small garden and terrace provide space to relax outdoors. Shops, schools and transport links are all close by.",
+    "photo": "nl-009",
+    "credit": {
+      "author": "Renée Kools",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Breda_Sophiastraat_42_voorkant_2024-08-05.jpg"
+    }
+  },
+  {
+    "id": 111,
+    "address": "102 Starling Yard, Odense",
+    "city": "Odense",
+    "country": "Denmark",
+    "type": "Farmhouse",
+    "bedrooms": 6,
+    "price": 940000,
+    "description": "A traditional farmhouse with open views across the surrounding countryside. It has six bedrooms, original wooden floors and lots of natural light throughout. A wood-burning stove makes the winters snug. It's a rare opportunity to settle in one of the most charming places in Denmark.",
+    "photo": "dk-007",
+    "credit": {
+      "author": "Villy Fink Isaksen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:H%C3%B8jris-3.jpg"
+    }
+  },
+  {
+    "id": 112,
+    "address": "70 Copper Hollow, San Miguel de Allende",
+    "city": "San Miguel de Allende",
+    "country": "Mexico",
+    "type": "Townhouse",
+    "bedrooms": 4,
+    "price": 370000,
+    "description": "A rare chance to own a period townhouse on one of San Miguel de Allende's most attractive streets. There are four bedrooms, a recently updated bathroom and a kitchen with room for a big table. Period details such as the staircase and fireplaces have been carefully kept. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "mx-006",
+    "credit": {
+      "author": "Diego Delso",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Casa_en_Real_del_Monte,_Hidalgo,_M%C3%A9xico,_2013-10-10,_DD_03.JPG"
+    }
+  },
+  {
+    "id": 113,
+    "address": "8 Amber Close, Westport",
+    "city": "Westport",
+    "country": "Ireland",
+    "type": "Cottage",
+    "bedrooms": 1,
+    "price": 265000,
+    "description": "Low ceilings, thick walls and a warm welcome: a cottage straight out of a storybook. Inside there are one bedroom, a welcoming living room and a well-equipped kitchen. It's a rare opportunity to settle in one of the most charming places in Ireland.",
+    "photo": "ie-015",
+    "credit": {
+      "author": "Berthold Werner",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Leenaun_BW_2025-09-10_12-03-18.jpg"
+    }
+  },
+  {
+    "id": 114,
+    "address": "79 Bluebell Row, Delft",
+    "city": "Delft",
+    "country": "The Netherlands",
+    "type": "Cottage",
+    "bedrooms": 2,
+    "price": 300000,
+    "description": "A cosy cottage that makes an ideal first home, weekend retreat or holiday let. The layout offers two bedrooms, a separate dining room and plenty of storage. It is offered with no onward chain. Delft is known for its friendly community and beautiful surroundings.",
+    "photo": "nl-019",
+    "credit": {
+      "author": "Agnes Monkelbaan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Moddergat_(Noardeast-Frysl%C3%A2n),_17-09-2024._(actm.)_02.jpg"
+    }
+  },
+  {
+    "id": 115,
+    "address": "117 Orchard Way, Canterbury",
+    "city": "Canterbury",
+    "country": "United Kingdom",
+    "type": "Townhouse",
+    "bedrooms": 4,
+    "price": 1250000,
+    "description": "A beautifully preserved townhouse with plenty of space spread over several floors. Downstairs is open and sociable; upstairs you'll find four bedrooms. The centre of Canterbury is an easy stroll away.",
+    "photo": "gb-035",
+    "credit": {
+      "author": "Mike Peel",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Wilson_House,_London_2016_002.jpg"
+    }
+  },
+  {
+    "id": 116,
+    "address": "107 Tamarind Lane, Appenzell",
+    "city": "Appenzell",
+    "country": "Switzerland",
+    "type": "Chalet",
+    "bedrooms": 3,
+    "price": 1650000,
+    "description": "This chalet is perfect for ski winters and long hiking summers alike. There are three bedrooms, a recently updated bathroom and a kitchen with room for a big table. It's a rare opportunity to settle in one of the most charming places in Switzerland.",
+    "photo": "ch-014",
+    "credit": {
+      "author": "Agnes Monkelbaan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bergtocht_van_Val_Sinestra_via_Vn%C3%A0_naar_Zuort._16-09-2019._(actm.)_29.jpg"
+    }
+  },
+  {
+    "id": 117,
+    "address": "54 Cedar Court, Strasbourg",
+    "city": "Strasbourg",
+    "country": "France",
+    "type": "House",
+    "bedrooms": 3,
+    "price": 855000,
+    "description": "A characterful house with generous proportions, a short walk from the centre of Strasbourg. With three bedrooms and flexible living space, it suits families and home workers alike. It's a rare opportunity to settle in one of the most charming places in France.",
+    "photo": "fr-025",
+    "credit": {
+      "author": "William Crochot (Medium69)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Maison_-_20150810_15h22_(11060).jpg"
+    }
+  },
+  {
+    "id": 118,
+    "address": "9 Lark Green, Napa",
+    "city": "Napa",
+    "country": "United States",
+    "type": "House",
+    "bedrooms": 5,
+    "price": 1300000,
+    "description": "Bright, solid and full of period details, this house is ready to move straight into. There are five bedrooms, a recently updated bathroom and a kitchen with room for a big table. Recent work includes new windows and an upgraded heating system. Shops, schools and transport links are all close by.",
+    "photo": "us-007",
+    "credit": {
+      "author": "Bernard Gagnon",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Egan_House,_San_Juan_Capistrano.jpg"
+    }
+  },
+  {
+    "id": 119,
+    "address": "56 Saffron Crescent, Tampere",
+    "city": "Tampere",
+    "country": "Finland",
+    "type": "House",
+    "bedrooms": 2,
+    "price": 560000,
+    "description": "Bright, solid and full of period details, this house is ready to move straight into. Accommodation comprises two bedrooms, a light-filled sitting room and a practical utility area. Parking is available nearby. Walking trails and open countryside start just beyond the front door.",
+    "photo": "fi-018",
+    "credit": {
+      "author": "Arild Vågen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mariehamn_2016_10.jpg"
+    }
+  },
+  {
+    "id": 120,
+    "address": "14 Saffron Mews, Montreal",
+    "city": "Montreal",
+    "country": "Canada",
+    "type": "House",
+    "bedrooms": 4,
+    "price": 615000,
+    "description": "Bright, solid and full of period details, this house is ready to move straight into. Inside there are four bedrooms, a welcoming living room and a well-equipped kitchen. The garden catches the evening sun. Shops, schools and transport links are all close by.",
+    "photo": "ca-028",
+    "credit": {
+      "author": "Wilfredo Rodríguez (Wilfredor)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:White_house_with_black_shutters_and_a_double_garage,_Beauport,_Quebec_City.jpg"
+    }
+  },
+  {
+    "id": 121,
+    "address": "29 Saffron Gardens, Heidelberg",
+    "city": "Heidelberg",
+    "country": "Germany",
+    "type": "House",
+    "bedrooms": 2,
+    "price": 570000,
+    "description": "A characterful house with generous proportions, a short walk from the centre of Heidelberg. Inside there are two bedrooms, a welcoming living room and a well-equipped kitchen. Thick walls keep it cool in summer and warm in winter. Shops, schools and transport links are all close by.",
+    "photo": "de-004",
+    "credit": {
+      "author": "kaʁstn – Steffen Schmitz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Duisburg,_Duissern,_Parkstra%C3%9Fe_9,_2015-07_CN-02.jpg"
+    }
+  },
+  {
+    "id": 122,
+    "address": "60 Tamarind Path, Olomouc",
+    "city": "Olomouc",
+    "country": "Czechia",
+    "type": "Villa",
+    "bedrooms": 3,
+    "price": 1200000,
+    "description": "A grand villa with ornate detailing, elegant reception rooms and a sense of occasion. The layout offers three bedrooms, a separate dining room and plenty of storage. Thick walls keep it cool in summer and warm in winter. Walking trails and open countryside start just beyond the front door.",
+    "photo": "cz-026",
+    "credit": {
+      "author": "Hons084",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Willa_Lorenczyk%C3%B3w_w_Jab%C5%82onkowie_1.JPG"
+    }
+  },
+  {
+    "id": 123,
+    "address": "76 Primrose Path, Rovaniemi",
+    "city": "Rovaniemi",
+    "country": "Finland",
+    "type": "Villa",
+    "bedrooms": 3,
+    "price": 1250000,
+    "description": "A grand villa with ornate detailing, elegant reception rooms and a sense of occasion. The layout offers three bedrooms, a separate dining room and plenty of storage. Walking trails and open countryside start just beyond the front door.",
+    "photo": "fi-021",
+    "credit": {
+      "author": "Tuomas Vitikainen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Olkkolan_kartano_2017_02.jpg"
+    }
+  },
+  {
+    "id": 124,
+    "address": "77 Linden Terrace, Victoria",
+    "city": "Victoria",
+    "country": "Canada",
+    "type": "House",
+    "bedrooms": 2,
+    "price": 780000,
+    "description": "A classic Canada house that balances original character with everyday comfort. Inside there are two bedrooms, a welcoming living room and a well-equipped kitchen. Walking trails and open countryside start just beyond the front door.",
+    "photo": "ca-013",
+    "credit": {
+      "author": "Chris Woodrich",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Dr._Freeman_Brockenshire_House,_Windsor,_Ontario,_2025-07-01_01.jpg"
+    }
+  },
+  {
+    "id": 125,
+    "address": "61 Willow Terrace, Oulu",
+    "city": "Oulu",
+    "country": "Finland",
+    "type": "Townhouse",
+    "bedrooms": 2,
+    "price": 570000,
+    "description": "Tall windows, high ceilings and a striking street frontage define this townhouse. It has two bedrooms, original wooden floors and lots of natural light throughout. The garden catches the evening sun. Oulu is known for its friendly community and beautiful surroundings.",
+    "photo": "fi-017",
+    "credit": {
+      "author": "Arild Vågen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mariehamn_2016_03.jpg"
+    }
+  },
+  {
+    "id": 126,
+    "address": "87 Quince Way, Uppsala",
+    "city": "Uppsala",
+    "country": "Sweden",
+    "type": "Cottage",
+    "bedrooms": 1,
+    "price": 260000,
+    "description": "Simple, peaceful and full of charm, this cottage sits in a quiet corner near Uppsala. It has one bedroom, original wooden floors and lots of natural light throughout. Recent work includes new windows and an upgraded heating system. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "se-002",
+    "credit": {
+      "author": "Arild Vågen",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:B%C3%A4ckevallen_2012.jpg"
+    }
+  },
+  {
+    "id": 127,
+    "address": "38 Alder Way, St. Gallen",
+    "city": "St. Gallen",
+    "country": "Switzerland",
+    "type": "House",
+    "bedrooms": 2,
+    "price": 1250000,
+    "description": "This handsome detached house has been lovingly cared for by the same family for decades. With two bedrooms and flexible living space, it suits families and home workers alike. Thick walls keep it cool in summer and warm in winter. Shops, schools and transport links are all close by.",
+    "photo": "ch-004",
+    "credit": {
+      "author": "Agnes Monkelbaan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bergtocht_van_Guarda_via_Ardez_en_Ftan_naar_Scuol._20-09-2019._(actm.)_04.jpg"
+    }
+  },
+  {
+    "id": 128,
+    "address": "81 Hazel Hollow, Savonlinna",
+    "city": "Savonlinna",
+    "country": "Finland",
+    "type": "Farmhouse",
+    "bedrooms": 5,
+    "price": 480000,
+    "description": "A working farmhouse sympathetically updated for modern family life. There are five bedrooms, a recently updated bathroom and a kitchen with room for a big table. The centre of Savonlinna is an easy stroll away.",
+    "photo": "fi-000",
+    "credit": {
+      "author": "Estormiz",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Akola_Manor_Ii_20230616_03.jpg"
+    }
+  },
+  {
+    "id": 129,
+    "address": "79 Fern Row, Münster",
+    "city": "Münster",
+    "country": "Germany",
+    "type": "Manor",
+    "bedrooms": 7,
+    "price": 4075000,
+    "description": "This manor house is one of the most distinguished homes to come to market in Germany. Downstairs is open and sociable; upstairs you'll find seven bedrooms. The attic offers potential for further rooms, subject to permits. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "de-006",
+    "credit": {
+      "author": "Steffen Schmitz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Krefeld,_Haus_Neuhofs,_2018-02_CN-02.jpg"
+    }
+  },
+  {
+    "id": 130,
+    "address": "81 Rowan Path, Pasadena",
+    "city": "Pasadena",
+    "country": "United States",
+    "type": "Townhouse",
+    "bedrooms": 4,
+    "price": 1125000,
+    "description": "Tall windows, high ceilings and a striking street frontage define this townhouse. Accommodation comprises four bedrooms, a light-filled sitting room and a practical utility area. It's a rare opportunity to settle in one of the most charming places in United States.",
+    "photo": "us-031",
+    "credit": {
+      "author": "Tobias Kleinlercher / Wikipedia",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Row_of_Victorian_houses_in_San_Francisco.JPG"
+    }
+  },
+  {
+    "id": 131,
+    "address": "69 Heron Lane, Lucerne",
+    "city": "Lucerne",
+    "country": "Switzerland",
+    "type": "Villa",
+    "bedrooms": 5,
+    "price": 3675000,
+    "description": "Sweeping rooms and fine original features make this villa a truly special home. There are five bedrooms, a recently updated bathroom and a kitchen with room for a big table. Shops, schools and transport links are all close by.",
+    "photo": "ch-036",
+    "credit": {
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Villa_Nannette_in_Kreuzlingen.jpg"
+    }
+  },
+  {
+    "id": 132,
+    "address": "112 Primrose Hill, Scuol",
+    "city": "Scuol",
+    "country": "Switzerland",
+    "type": "House",
+    "bedrooms": 2,
+    "price": 1025000,
+    "description": "A well-kept family house on a quiet residential street in Scuol. With two bedrooms and flexible living space, it suits families and home workers alike. Walking trails and open countryside start just beyond the front door.",
+    "photo": "ch-022",
+    "credit": {
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kleinstes_Haus_in_Winterthur.jpg"
+    }
+  },
+  {
+    "id": 133,
+    "address": "55 Fern Rise, Halifax",
+    "city": "Halifax",
+    "country": "Canada",
+    "type": "Manor",
+    "bedrooms": 7,
+    "price": 3475000,
+    "description": "This manor house is one of the most distinguished homes to come to market in Canada. The layout offers seven bedrooms, a separate dining room and plenty of storage. A wood-burning stove makes the winters snug. Shops, schools and transport links are all close by.",
+    "photo": "ca-012",
+    "credit": {
+      "author": "Chris Woodrich",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Devonshire_Lodge_(Low-Martin_House),_Windsor,_Ontario,_2025-08-31_01.jpg"
+    }
+  },
+  {
+    "id": 134,
+    "address": "51 Linden Rise, Aarhus",
+    "city": "Aarhus",
+    "country": "Denmark",
+    "type": "Villa",
+    "bedrooms": 6,
+    "price": 2225000,
+    "description": "A distinguished villa in one of the most sought-after neighbourhoods of Aarhus. It has six bedrooms, original wooden floors and lots of natural light throughout. It is offered with no onward chain. Walking trails and open countryside start just beyond the front door.",
+    "photo": "dk-020",
+    "credit": {
+      "author": "Villy Fink Isaksen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Villa_Kampen_set_fra_Strandvejen.jpg"
+    }
+  },
+  {
+    "id": 135,
+    "address": "26 Heron Hill, Queenstown",
+    "city": "Queenstown",
+    "country": "New Zealand",
+    "type": "Cabin",
+    "bedrooms": 2,
+    "price": 180000,
+    "description": "Rustic, remote and wonderfully quiet, this cabin is a retreat like no other. Downstairs is open and sociable; upstairs you'll find two bedrooms. Parking is available nearby. It's a rare opportunity to settle in one of the most charming places in New Zealand.",
+    "photo": "nz-025",
+    "credit": {
+      "author": "Michal Klajban",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sabine_Hut,_Nelson_Lakes_National_Park,_New_Zealand.jpg"
+    }
+  },
+  {
+    "id": 136,
+    "address": "41 Clover Gardens, Ystad",
+    "city": "Ystad",
+    "country": "Sweden",
+    "type": "Cabin",
+    "bedrooms": 2,
+    "price": 155000,
+    "description": "A simple, peaceful cabin far from the crowds, made for nature lovers. Downstairs is open and sociable; upstairs you'll find two bedrooms. Period details such as the staircase and fireplaces have been carefully kept. Ystad is known for its friendly community and beautiful surroundings.",
+    "photo": "se-022",
+    "credit": {
+      "author": "Arild Vågen",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ljungris_July_2013.jpg"
+    }
+  },
+  {
+    "id": 137,
+    "address": "93 Fern Terrace, Dunedin",
+    "city": "Dunedin",
+    "country": "New Zealand",
+    "type": "Cabin",
+    "bedrooms": 2,
+    "price": 150000,
+    "description": "Rustic, remote and wonderfully quiet, this cabin is a retreat like no other. There are two bedrooms, a recently updated bathroom and a kitchen with room for a big table. Shops, schools and transport links are all close by.",
+    "photo": "nz-018",
+    "credit": {
+      "author": "Michal Klajban",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mt_Fyffe_Hut,_Kaikoura_Ranges,_New_Zealand.jpg"
+    }
+  },
+  {
+    "id": 138,
+    "address": "81 Willow Crescent, Bolzano",
+    "city": "Bolzano",
+    "country": "Italy",
+    "type": "Villa",
+    "bedrooms": 5,
+    "price": 2050000,
+    "description": "Sweeping rooms and fine original features make this villa a truly special home. It has five bedrooms, original wooden floors and lots of natural light throughout. The garden catches the evening sun. The centre of Bolzano is an easy stroll away.",
+    "photo": "it-029",
+    "credit": {
+      "author": "Wolfgang Moroder",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Villa_Baldauf_Dreikirchen_01.JPG"
+    }
+  },
+  {
+    "id": 139,
+    "address": "41 Quince Way, Santa Barbara",
+    "city": "Santa Barbara",
+    "country": "United States",
+    "type": "Townhouse",
+    "bedrooms": 4,
+    "price": 1125000,
+    "description": "An elegant townhouse in the historic heart of Santa Barbara. With four bedrooms and flexible living space, it suits families and home workers alike. The garden catches the evening sun. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "us-022",
+    "credit": {
+      "author": "Bernard Gagnon",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Painted_Ladies,_Alamo_Square.jpg"
+    }
+  },
+  {
+    "id": 140,
+    "address": "42 Hazel Close, Tromsø",
+    "city": "Tromsø",
+    "country": "Norway",
+    "type": "Villa",
+    "bedrooms": 4,
+    "price": 1975000,
+    "description": "This villa combines turn-of-the-century elegance with a thoughtful modern renovation. Accommodation comprises four bedrooms, a light-filled sitting room and a practical utility area. A wood-burning stove makes the winters snug. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "no-020",
+    "credit": {
+      "author": "Aqwis",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kronstad_Hovedg%C3%A5rd.jpg"
+    }
+  },
+  {
+    "id": 141,
+    "address": "36 Primrose Crescent, Salzburg",
+    "city": "Salzburg",
+    "country": "Austria",
+    "type": "Villa",
+    "bedrooms": 4,
+    "price": 2050000,
+    "description": "Sweeping rooms and fine original features make this villa a truly special home. Accommodation comprises four bedrooms, a light-filled sitting room and a practical utility area. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "at-016",
+    "credit": {
+      "author": "Johann Jaritz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:P%C3%B6rtschach_Hauptstra%C3%9Fe_120_Villa_Hoyos_SW-Ansicht_17122021_1920.jpg"
+    }
+  },
+  {
+    "id": 142,
+    "address": "35 Wren Lane, Lunenburg",
+    "city": "Lunenburg",
+    "country": "Canada",
+    "type": "House",
+    "bedrooms": 3,
+    "price": 645000,
+    "description": "This handsome detached house has been lovingly cared for by the same family for decades. There are three bedrooms, a recently updated bathroom and a kitchen with room for a big table. It's a rare opportunity to settle in one of the most charming places in Canada.",
+    "photo": "ca-014",
+    "credit": {
+      "author": "Markus Gregory",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Green_Gables_House_backyard.jpg"
+    }
+  },
+  {
+    "id": 143,
+    "address": "89 Juniper Lane, San Francisco",
+    "city": "San Francisco",
+    "country": "United States",
+    "type": "Villa",
+    "bedrooms": 6,
+    "price": 3450000,
+    "description": "An impressive villa set in its own grounds, moments from the centre of San Francisco. Inside there are six bedrooms, a welcoming living room and a well-equipped kitchen. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "us-021",
+    "credit": {
+      "author": "Frank Schulenburg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mason-Barnard_House,_Chico,_March_2021.jpg"
+    }
+  },
+  {
+    "id": 144,
+    "address": "3 Lantern Yard, Berkeley",
+    "city": "Berkeley",
+    "country": "United States",
+    "type": "House",
+    "bedrooms": 4,
+    "price": 1175000,
+    "description": "A well-kept family house on a quiet residential street in Berkeley. Downstairs is open and sociable; upstairs you'll find four bedrooms. The garden catches the evening sun. The centre of Berkeley is an easy stroll away.",
+    "photo": "us-006",
+    "credit": {
+      "author": "Frank Schulenburg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Deer_Creek_Inn,_Grass_Valley-4091.jpg"
+    }
+  },
+  {
+    "id": 145,
+    "address": "77 Harbour Yard, Lillehammer",
+    "city": "Lillehammer",
+    "country": "Norway",
+    "type": "House",
+    "bedrooms": 3,
+    "price": 930000,
+    "description": "This handsome detached house has been lovingly cared for by the same family for decades. The layout offers three bedrooms, a separate dining room and plenty of storage. The attic offers potential for further rooms, subject to permits. Shops, schools and transport links are all close by.",
+    "photo": "no-019",
+    "credit": {
+      "author": "Peulle",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kj%C3%B8rbo_g%C3%A5rd_2.jpg"
+    }
+  },
+  {
+    "id": 146,
+    "address": "65 Primrose Mews, Bern",
+    "city": "Bern",
+    "country": "Switzerland",
+    "type": "Farmhouse",
+    "bedrooms": 3,
+    "price": 920000,
+    "description": "A rare rural property whose farmhouse has been at the centre of local life for generations. With three bedrooms and flexible living space, it suits families and home workers alike. The centre of Bern is an easy stroll away.",
+    "photo": "ch-000",
+    "credit": {
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%22Oberm%C3%BChle%22_in_Sch%C3%B6nenberg_an_der_Thur.jpg"
+    }
+  },
+  {
+    "id": 147,
+    "address": "40 Wren Close, Wanaka",
+    "city": "Wanaka",
+    "country": "New Zealand",
+    "type": "Cottage",
+    "bedrooms": 1,
+    "price": 340000,
+    "description": "A cosy cottage that makes an ideal first home, weekend retreat or holiday let. Inside there are one bedroom, a welcoming living room and a well-equipped kitchen. Recent work includes new windows and an upgraded heating system. Shops, schools and transport links are all close by.",
+    "photo": "nz-024",
+    "credit": {
+      "author": "Michal Klajban",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:SH_73_in_Arthur%27s_Pass,_Arthur%27s_Pass_National_Park,_New_Zealand_09.jpg"
+    }
+  },
+  {
+    "id": 148,
+    "address": "7 Cedar Lane, Sacramento",
+    "city": "Sacramento",
+    "country": "United States",
+    "type": "House",
+    "bedrooms": 3,
+    "price": 1225000,
+    "description": "This handsome detached house has been lovingly cared for by the same family for decades. Inside there are three bedrooms, a welcoming living room and a well-equipped kitchen. Walking trails and open countryside start just beyond the front door.",
+    "photo": "us-000",
+    "credit": {
+      "author": "Frank Schulenburg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:A._H._Chapman_House,_Chico_(2025)-L1007055.jpg"
+    }
+  },
+  {
+    "id": 149,
+    "address": "57 Heron Green, Porvoo",
+    "city": "Porvoo",
+    "country": "Finland",
+    "type": "House",
+    "bedrooms": 5,
+    "price": 545000,
+    "description": "Bright, solid and full of period details, this house is ready to move straight into. Inside there are five bedrooms, a welcoming living room and a well-equipped kitchen. A small garden and terrace provide space to relax outdoors. Porvoo is known for its friendly community and beautiful surroundings.",
+    "photo": "fi-010",
+    "credit": {
+      "author": "Antti Yrjönen / Vantaa City Museum",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:H%C3%A5kansb%C3%B6le_manor_in_Vantaa_in_2018.jpg"
+    }
+  },
+  {
+    "id": 150,
+    "address": "11 Linden Green, Stavanger",
+    "city": "Stavanger",
+    "country": "Norway",
+    "type": "Farmhouse",
+    "bedrooms": 4,
+    "price": 945000,
+    "description": "This farmhouse offers room to breathe, space to grow and peace and quiet near Stavanger. Inside there are four bedrooms, a welcoming living room and a well-equipped kitchen. The garden catches the evening sun. Stavanger is known for its friendly community and beautiful surroundings.",
+    "photo": "no-024",
+    "credit": {
+      "author": "Reinhold Möller Ermell",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Norwegen_Bekkarfjord_Haus-20140714-RM-171823.jpg"
+    }
+  },
+  {
+    "id": 151,
+    "address": "111 Rowan Yard, Stein am Rhein",
+    "city": "Stein am Rhein",
+    "country": "Switzerland",
+    "type": "House",
+    "bedrooms": 5,
+    "price": 1300000,
+    "description": "A classic Switzerland house that balances original character with everyday comfort. With five bedrooms and flexible living space, it suits families and home workers alike. A cellar offers excellent extra storage. Stein am Rhein is known for its friendly community and beautiful surroundings.",
+    "photo": "ch-016",
+    "credit": {
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ehemaliges_Bauernhaus_in_der_Gasse_2_in_Unterstammheim_TG_(2020).jpg"
+    }
+  },
+  {
+    "id": 152,
+    "address": "9 Saffron Rise, Zermatt",
+    "city": "Zermatt",
+    "country": "Switzerland",
+    "type": "Townhouse",
+    "bedrooms": 4,
+    "price": 1500000,
+    "description": "This townhouse puts cafés, markets and the old town right on your doorstep. Inside there are four bedrooms, a welcoming living room and a well-equipped kitchen. The centre of Zermatt is an easy stroll away.",
+    "photo": "ch-035",
+    "credit": {
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Steckborn_-_Haus_%22zum_Schwanen%22.jpg"
+    }
+  },
+  {
+    "id": 153,
+    "address": "16 Foxglove Hollow, Bergen",
+    "city": "Bergen",
+    "country": "Norway",
+    "type": "Manor",
+    "bedrooms": 5,
+    "price": 4325000,
+    "description": "An exceptional manor offering rare scale, privacy and heritage near Bergen. Downstairs is open and sociable; upstairs you'll find five bedrooms. A cellar offers excellent extra storage. It's a rare opportunity to settle in one of the most charming places in Norway.",
+    "photo": "no-014",
+    "credit": {
+      "author": "Petter Ulleland",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gulskogen_g%C3%A5rd_juli_2017.jpg"
+    }
+  },
+  {
+    "id": 154,
+    "address": "119 Lantern Hill, Gothenburg",
+    "city": "Gothenburg",
+    "country": "Sweden",
+    "type": "Villa",
+    "bedrooms": 5,
+    "price": 2275000,
+    "description": "Sweeping rooms and fine original features make this villa a truly special home. Downstairs is open and sociable; upstairs you'll find five bedrooms. Period details such as the staircase and fireplaces have been carefully kept. It's a rare opportunity to settle in one of the most charming places in Sweden.",
+    "photo": "se-001",
+    "credit": {
+      "author": "ArildV",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Br%C3%A4nn%C3%B6_July_2025_01.jpg"
+    }
+  },
+  {
+    "id": 155,
+    "address": "30 Rowan Hollow, Ottawa",
+    "city": "Ottawa",
+    "country": "Canada",
+    "type": "House",
+    "bedrooms": 2,
+    "price": 640000,
+    "description": "Bright, solid and full of period details, this house is ready to move straight into. There are two bedrooms, a recently updated bathroom and a kitchen with room for a big table. Thick walls keep it cool in summer and warm in winter. Ottawa is known for its friendly community and beautiful surroundings.",
+    "photo": "ca-004",
+    "credit": {
+      "author": "Chris Woodrich",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Abner_F._Nash_House,_Windsor,_Ontario,_2025-07-01_01.jpg"
+    }
+  },
+  {
+    "id": 156,
+    "address": "33 Tamarind Way, Trondheim",
+    "city": "Trondheim",
+    "country": "Norway",
+    "type": "Cottage",
+    "bedrooms": 3,
+    "price": 435000,
+    "description": "Low ceilings, thick walls and a warm welcome: a cottage straight out of a storybook. It has three bedrooms, original wooden floors and lots of natural light throughout. Recent work includes new windows and an upgraded heating system. The centre of Trondheim is an easy stroll away.",
+    "photo": "no-007",
+    "credit": {
+      "author": "Peulle",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cappelenstua.jpg"
+    }
+  },
+  {
+    "id": 157,
+    "address": "96 Quince Hill, Jelenia Góra",
+    "city": "Jelenia Góra",
+    "country": "Poland",
+    "type": "Villa",
+    "bedrooms": 4,
+    "price": 1075000,
+    "description": "A grand villa with ornate detailing, elegant reception rooms and a sense of occasion. Accommodation comprises four bedrooms, a light-filled sitting room and a practical utility area. It's a rare opportunity to settle in one of the most charming places in Poland.",
+    "photo": "pl-016",
+    "credit": {
+      "author": "Adrian Tync",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Toru%C5%84_Bydgoska_5_2019.jpg"
+    }
+  },
+  {
+    "id": 158,
+    "address": "23 Juniper Court, Cuenca",
+    "city": "Cuenca",
+    "country": "Spain",
+    "type": "Manor",
+    "bedrooms": 9,
+    "price": 3750000,
+    "description": "This manor house is one of the most distinguished homes to come to market in Spain. The layout offers nine bedrooms, a separate dining room and plenty of storage. A wood-burning stove makes the winters snug. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "es-005",
+    "credit": {
+      "author": "Basotxerri",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bera_-_Itzea_Etxea_-BT-_01.jpg"
+    }
+  },
+  {
+    "id": 159,
+    "address": "67 Fern Mews, Kenmare",
+    "city": "Kenmare",
+    "country": "Ireland",
+    "type": "Cottage",
+    "bedrooms": 1,
+    "price": 290000,
+    "description": "A charming cottage with bags of character, tucked away on the edge of Kenmare. Downstairs is open and sociable; upstairs you'll find one bedroom. It's a rare opportunity to settle in one of the most charming places in Ireland.",
+    "photo": "ie-014",
+    "credit": {
+      "author": "Berthold Werner",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ireland_Molly_Gallivan%27s_Cottage_BW_2025-09-13_10-58-59.jpg"
+    }
+  },
+  {
+    "id": 160,
+    "address": "8 Meadow Mews, Dinant",
+    "city": "Dinant",
+    "country": "Belgium",
+    "type": "House",
+    "bedrooms": 4,
+    "price": 520000,
+    "description": "A well-kept family house on a quiet residential street in Dinant. It has four bedrooms, original wooden floors and lots of natural light throughout. The garden catches the evening sun. The centre of Dinant is an easy stroll away.",
+    "photo": "be-025",
+    "credit": {
+      "author": "DimiTalen",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Woning_Haegens,_Stationsstraat_11,_Zele,_2026.jpg"
+    }
+  },
+  {
+    "id": 161,
+    "address": "30 Fern Court, Treviso",
+    "city": "Treviso",
+    "country": "Italy",
+    "type": "Villa",
+    "bedrooms": 3,
+    "price": 1850000,
+    "description": "This villa combines turn-of-the-century elegance with a thoughtful modern renovation. Downstairs is open and sociable; upstairs you'll find three bedrooms. A cellar offers excellent extra storage. Walking trails and open countryside start just beyond the front door.",
+    "photo": "it-028",
+    "credit": {
+      "author": "Wolfgang Moroder",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Villa-Grohmann.jpg"
+    }
+  },
+  {
+    "id": 162,
+    "address": "61 Hollyhock Court, Arthur's Pass",
+    "city": "Arthur's Pass",
+    "country": "New Zealand",
+    "type": "Cabin",
+    "bedrooms": 1,
+    "price": 195000,
+    "description": "Rustic, remote and wonderfully quiet, this cabin is a retreat like no other. There are one bedroom, a recently updated bathroom and a kitchen with room for a big table. Thick walls keep it cool in summer and warm in winter. Arthur's Pass is known for its friendly community and beautiful surroundings.",
+    "photo": "nz-009",
+    "credit": {
+      "author": "Michal Klajban",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Edwards_Hut,_Arthur%27s_Pass_National_Park,_New_Zealand_10.jpg"
+    }
+  },
+  {
+    "id": 163,
+    "address": "23 Orchard Rise, Kalamata",
+    "city": "Kalamata",
+    "country": "Greece",
+    "type": "Villa",
+    "bedrooms": 6,
+    "price": 1450000,
+    "description": "A distinguished villa in one of the most sought-after neighbourhoods of Kalamata. It has six bedrooms, original wooden floors and lots of natural light throughout. The attic offers potential for further rooms, subject to permits. Shops, schools and transport links are all close by.",
+    "photo": "gr-003",
+    "credit": {
+      "author": "MrPanyGoff",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:House_-_Corfu.jpg"
+    }
+  },
+  {
+    "id": 164,
+    "address": "70 Wren Hill, Nafplio",
+    "city": "Nafplio",
+    "country": "Greece",
+    "type": "Villa",
+    "bedrooms": 4,
+    "price": 1000000,
+    "description": "A distinguished villa in one of the most sought-after neighbourhoods of Nafplio. It has four bedrooms, original wooden floors and lots of natural light throughout. Parking is available nearby. Nafplio is known for its friendly community and beautiful surroundings.",
+    "photo": "gr-015",
+    "credit": {
+      "author": "C messier",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%CE%9A%CF%8C%CE%BA%CE%BA%CE%B9%CE%BD%CE%BF_%CE%A3%CF%80%CE%AF%CF%84%CE%B9,_%CE%A7%CE%B1%CE%BB%CE%BA%CE%AF%CE%B4%CE%B1_1139.jpg"
+    }
+  },
+  {
+    "id": 165,
+    "address": "112 Hazel Gardens, Sydney",
+    "city": "Sydney",
+    "country": "Australia",
+    "type": "Cottage",
+    "bedrooms": 2,
+    "price": 420000,
+    "description": "A charming cottage with bags of character, tucked away on the edge of Sydney. Inside there are two bedrooms, a welcoming living room and a well-equipped kitchen. A small garden and terrace provide space to relax outdoors. Shops, schools and transport links are all close by.",
+    "photo": "au-010",
+    "credit": {
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sydney_(AU),_Hornby_Keeper%27s_Cottage_--_2019_--_2303.jpg"
+    }
+  },
+  {
+    "id": 166,
+    "address": "103 Copper Green, Colmar",
+    "city": "Colmar",
+    "country": "France",
+    "type": "Townhouse",
+    "bedrooms": 4,
+    "price": 890000,
+    "description": "Tall windows, high ceilings and a striking street frontage define this townhouse. With four bedrooms and flexible living space, it suits families and home workers alike. The garden catches the evening sun. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "fr-013",
+    "credit": {
+      "author": "JLPC",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Jarnac_16_Maison_Mitterrand_fa%C3%A7ade_2014.jpg"
+    }
+  },
+  {
+    "id": 167,
+    "address": "16 Larch Crescent, Funchal",
+    "city": "Funchal",
+    "country": "Portugal",
+    "type": "Cottage",
+    "bedrooms": 1,
+    "price": 270000,
+    "description": "Low ceilings, thick walls and a warm welcome: a cottage straight out of a storybook. The layout offers one bedroom, a separate dining room and plenty of storage. The garden catches the evening sun. The centre of Funchal is an easy stroll away.",
+    "photo": "pt-026",
+    "credit": {
+      "author": "H. Zell",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Traditional_farmhouse_-_Santana_04.jpg"
+    }
+  },
+  {
+    "id": 168,
+    "address": "111 Tamarind Green, Toronto",
+    "city": "Toronto",
+    "country": "Canada",
+    "type": "Farmhouse",
+    "bedrooms": 5,
+    "price": 585000,
+    "description": "A rare rural property whose farmhouse has been at the centre of local life for generations. Inside there are five bedrooms, a welcoming living room and a well-equipped kitchen. Walking trails and open countryside start just beyond the front door.",
+    "photo": "ca-020",
+    "credit": {
+      "author": "Bernard Gagnon",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Maison_Quintal-Quesnel,_Boucherville.jpg"
+    }
+  },
+  {
+    "id": 169,
+    "address": "10 Willow Rise, Nelson",
+    "city": "Nelson",
+    "country": "New Zealand",
+    "type": "Cottage",
+    "bedrooms": 1,
+    "price": 240000,
+    "description": "A charming cottage with bags of character, tucked away on the edge of Nelson. The layout offers one bedroom, a separate dining room and plenty of storage. A wood-burning stove makes the winters snug. Nelson is known for its friendly community and beautiful surroundings.",
+    "photo": "nz-004",
+    "credit": {
+      "author": "Michal Klajban",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cob_cottage,_Amberley,_New_Zealand.jpg"
+    }
+  },
+  {
+    "id": 170,
+    "address": "1 Foxglove Hollow, Leiden",
+    "city": "Leiden",
+    "country": "The Netherlands",
+    "type": "House",
+    "bedrooms": 4,
+    "price": 930000,
+    "description": "A well-kept family house on a quiet residential street in Leiden. It has four bedrooms, original wooden floors and lots of natural light throughout. Recent work includes new windows and an upgraded heating system. It's a rare opportunity to settle in one of the most charming places in The Netherlands.",
+    "photo": "nl-010",
+    "credit": {
+      "author": "Renée Kools",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Breda_Wilhelminapark_19_2024-08-22.jpg"
+    }
+  },
+  {
+    "id": 171,
+    "address": "28 Maple Hollow, Honfleur",
+    "city": "Honfleur",
+    "country": "France",
+    "type": "Townhouse",
+    "bedrooms": 2,
+    "price": 790000,
+    "description": "A beautifully preserved townhouse with plenty of space spread over several floors. Inside there are two bedrooms, a welcoming living room and a well-equipped kitchen. Honfleur is known for its friendly community and beautiful surroundings.",
+    "photo": "fr-000",
+    "credit": {
+      "author": "Tournasol7",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:96_Grand_Rue_in_Turckheim_(1).jpg"
+    }
+  },
+  {
+    "id": 172,
+    "address": "9 Fern Path, Zakopane",
+    "city": "Zakopane",
+    "country": "Poland",
+    "type": "Villa",
+    "bedrooms": 6,
+    "price": 1200000,
+    "description": "A grand villa with ornate detailing, elegant reception rooms and a sense of occasion. With six bedrooms and flexible living space, it suits families and home workers alike. Recent work includes new windows and an upgraded heating system. Zakopane is known for its friendly community and beautiful surroundings.",
+    "photo": "pl-000",
+    "credit": {
+      "author": "Jacek Halicki",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2015_Villa_Elise_w_Stroniu_%C5%9Al%C4%85skim_01.JPG"
+    }
+  },
+  {
+    "id": 173,
+    "address": "103 Hollyhock Hill, Napa",
+    "city": "Napa",
+    "country": "United States",
+    "type": "House",
+    "bedrooms": 3,
+    "price": 1100000,
+    "description": "This handsome detached house has been lovingly cared for by the same family for decades. There are three bedrooms, a recently updated bathroom and a kitchen with room for a big table. It's a rare opportunity to settle in one of the most charming places in United States.",
+    "photo": "us-005",
+    "credit": {
+      "author": "Frank Schulenburg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Comstock_House,_Santa_Rosa_(2012).jpg"
+    }
+  },
+  {
+    "id": 174,
+    "address": "38 Juniper Path, Bruges",
+    "city": "Bruges",
+    "country": "Belgium",
+    "type": "Villa",
+    "bedrooms": 6,
+    "price": 1750000,
+    "description": "This villa combines turn-of-the-century elegance with a thoughtful modern renovation. The layout offers six bedrooms, a separate dining room and plenty of storage. It is offered with no onward chain. It's a rare opportunity to settle in one of the most charming places in Belgium.",
+    "photo": "be-023",
+    "credit": {
+      "author": "Velvet",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tournai_chateau_lassus.jpg"
+    }
+  },
+  {
+    "id": 175,
+    "address": "20 Starling Court, Tübingen",
+    "city": "Tübingen",
+    "country": "Germany",
+    "type": "Townhouse",
+    "bedrooms": 3,
+    "price": 655000,
+    "description": "This townhouse puts cafés, markets and the old town right on your doorstep. There are three bedrooms, a recently updated bathroom and a kitchen with room for a big table. The garden catches the evening sun. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "de-008",
+    "credit": {
+      "author": "Steffen Schmitz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Krefeld,_Uerdingen,_Bruchstra%C3%9Fe_18,_2018-02_CN-01.jpg"
+    }
+  },
+  {
+    "id": 176,
+    "address": "115 Elderberry Terrace, Ghent",
+    "city": "Ghent",
+    "country": "Belgium",
+    "type": "House",
+    "bedrooms": 3,
+    "price": 630000,
+    "description": "A characterful house with generous proportions, a short walk from the centre of Ghent. With three bedrooms and flexible living space, it suits families and home workers alike. It is offered with no onward chain. The centre of Ghent is an easy stroll away.",
+    "photo": "be-013",
+    "credit": {
+      "author": "Trougnouf (Benoit Brummer)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cottagegetinte_villa_uit_het_interbellum_(DSC_5479).jpg"
+    }
+  },
+  {
+    "id": 177,
+    "address": "118 Lark Way, Östersund",
+    "city": "Östersund",
+    "country": "Sweden",
+    "type": "Farmhouse",
+    "bedrooms": 5,
+    "price": 770000,
+    "description": "Solid, spacious and steeped in history, this farmhouse is the heart of a rural idyll. Accommodation comprises five bedrooms, a light-filled sitting room and a practical utility area. A wood-burning stove makes the winters snug. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "se-023",
+    "credit": {
+      "author": "Arild Vågen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ol-Ers_July_2014.jpg"
+    }
+  },
+  {
+    "id": 178,
+    "address": "74 Wren Path, Pasadena",
+    "city": "Pasadena",
+    "country": "United States",
+    "type": "House",
+    "bedrooms": 4,
+    "price": 870000,
+    "description": "Bright, solid and full of period details, this house is ready to move straight into. Inside there are four bedrooms, a welcoming living room and a well-equipped kitchen. A wood-burning stove makes the winters snug. Walking trails and open countryside start just beyond the front door.",
+    "photo": "us-028",
+    "credit": {
+      "author": "Frank Schulenburg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Riley_Residential_Area,_Presidio_of_San_Francisco.jpg"
+    }
+  },
+  {
+    "id": 179,
+    "address": "30 Thistle Mews, Chania",
+    "city": "Chania",
+    "country": "Greece",
+    "type": "Townhouse",
+    "bedrooms": 3,
+    "price": 510000,
+    "description": "A beautifully preserved townhouse with plenty of space spread over several floors. The layout offers three bedrooms, a separate dining room and plenty of storage. The attic offers potential for further rooms, subject to permits. The centre of Chania is an easy stroll away.",
+    "photo": "gr-024",
+    "credit": {
+      "author": "C messier",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%CE%A0%CE%BB%CE%B1%CF%84%CE%B5%CE%AF%CE%B1_%CE%A7%CF%81%CF%85%CF%83%CE%B1%CF%86%CE%AF%CF%84%CE%B9%CF%83%CF%83%CE%B1%CF%82_0399.jpg"
+    }
+  },
+  {
+    "id": 180,
+    "address": "119 Wren Terrace, Freiburg",
+    "city": "Freiburg",
+    "country": "Germany",
+    "type": "Cottage",
+    "bedrooms": 1,
+    "price": 320000,
+    "description": "A cosy cottage that makes an ideal first home, weekend retreat or holiday let. It has one bedroom, original wooden floors and lots of natural light throughout. A cellar offers excellent extra storage. Walking trails and open countryside start just beyond the front door.",
+    "photo": "de-014",
+    "credit": {
+      "author": "Quartl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tagel%C3%B6hnerhaus_qtl1.jpg"
+    }
+  },
+  {
+    "id": 181,
+    "address": "4 Hazel Green, Bamberg",
+    "city": "Bamberg",
+    "country": "Germany",
+    "type": "Villa",
+    "bedrooms": 4,
+    "price": 1800000,
+    "description": "A distinguished villa in one of the most sought-after neighbourhoods of Bamberg. The layout offers four bedrooms, a separate dining room and plenty of storage. Bamberg is known for its friendly community and beautiful surroundings.",
+    "photo": "de-012",
+    "credit": {
+      "author": "Steffen Schmitz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Regensburg,_D.-Martin-Luther-Stra%C3%9Fe_17,_2017-06_CN-02.jpg"
+    }
+  },
+  {
+    "id": 182,
+    "address": "87 Juniper Yard, Turku",
+    "city": "Turku",
+    "country": "Finland",
+    "type": "House",
+    "bedrooms": 5,
+    "price": 595000,
+    "description": "A characterful house with generous proportions, a short walk from the centre of Turku. There are five bedrooms, a recently updated bathroom and a kitchen with room for a big table. It is offered with no onward chain. Walking trails and open countryside start just beyond the front door.",
+    "photo": "fi-007",
+    "credit": {
+      "author": "Arild Vågen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Doktorsvillan_May_2016_04.jpg"
+    }
+  },
+  {
+    "id": 183,
+    "address": "70 Copper Yard, Dingle",
+    "city": "Dingle",
+    "country": "Ireland",
+    "type": "Cottage",
+    "bedrooms": 2,
+    "price": 365000,
+    "description": "This restored cottage keeps its traditional look while adding modern comforts inside. Accommodation comprises two bedrooms, a light-filled sitting room and a practical utility area. Parking is available nearby. It's a rare opportunity to settle in one of the most charming places in Ireland.",
+    "photo": "ie-013",
+    "credit": {
+      "author": "Berthold Werner",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ireland_Molly_Gallivan%27s_Cottage_BW_2025-09-13_10-55-30.jpg"
+    }
+  },
+  {
+    "id": 184,
+    "address": "5 Bluebell Mews, Skagen",
+    "city": "Skagen",
+    "country": "Denmark",
+    "type": "House",
+    "bedrooms": 3,
+    "price": 885000,
+    "description": "Bright, solid and full of period details, this house is ready to move straight into. Accommodation comprises three bedrooms, a light-filled sitting room and a practical utility area. A cellar offers excellent extra storage. The centre of Skagen is an easy stroll away.",
+    "photo": "dk-002",
+    "credit": {
+      "author": "Villy Fink Isaksen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Dalgas_Avenue_42.jpg"
+    }
+  },
+  {
+    "id": 185,
+    "address": "100 Hollyhock Yard, Bordeaux",
+    "city": "Bordeaux",
+    "country": "France",
+    "type": "Villa",
+    "bedrooms": 3,
+    "price": 1375000,
+    "description": "Sweeping rooms and fine original features make this villa a truly special home. With three bedrooms and flexible living space, it suits families and home workers alike. Recent work includes new windows and an upgraded heating system. It's a rare opportunity to settle in one of the most charming places in France.",
+    "photo": "fr-016",
+    "credit": {
+      "author": "Myrabella",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Le_Vesinet_villa_Berthe_La_Hublotiere_Hector_Guimard.jpg"
+    }
+  },
+  {
+    "id": 186,
+    "address": "2 Elderberry Lane, Appenzell",
+    "city": "Appenzell",
+    "country": "Switzerland",
+    "type": "Farmhouse",
+    "bedrooms": 4,
+    "price": 925000,
+    "description": "A traditional farmhouse with open views across the surrounding countryside. With four bedrooms and flexible living space, it suits families and home workers alike. The centre of Appenzell is an easy stroll away.",
+    "photo": "ch-001",
+    "credit": {
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Aeckerlistrasse_17_in_Thayngen_SH_(2026).jpg"
+    }
+  },
+  {
+    "id": 187,
+    "address": "67 Starling Terrace, Stratford-upon-Avon",
+    "city": "Stratford-upon-Avon",
+    "country": "United Kingdom",
+    "type": "Cottage",
+    "bedrooms": 1,
+    "price": 480000,
+    "description": "Low ceilings, thick walls and a warm welcome: a cottage straight out of a storybook. There are one bedroom, a recently updated bathroom and a kitchen with room for a big table. A wood-burning stove makes the winters snug. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "gb-011",
+    "credit": {
+      "author": "DeFacto",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Brockhampton_Estate_-_manor_house.jpg"
+    }
+  },
+  {
+    "id": 188,
+    "address": "35 Thistle Way, St. Gallen",
+    "city": "St. Gallen",
+    "country": "Switzerland",
+    "type": "Manor",
+    "bedrooms": 6,
+    "price": 5625000,
+    "description": "A landmark manor with formal rooms for entertaining and extensive private grounds. Downstairs is open and sociable; upstairs you'll find six bedrooms. It is offered with no onward chain. The centre of St. Gallen is an easy stroll away.",
+    "photo": "ch-010",
+    "credit": {
+      "author": "Dominicus Johannes Bergsma",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bergtocht_van_Guarda_via_Ardez_en_Ftan_naar_Scuol._20-09-2019._(d.j.b)_03.jpg"
+    }
+  },
+  {
+    "id": 189,
+    "address": "27 Meadow Green, Córdoba",
+    "city": "Córdoba",
+    "country": "Argentina",
+    "type": "Townhouse",
+    "bedrooms": 2,
+    "price": 220000,
+    "description": "This townhouse puts cafés, markets and the old town right on your doorstep. There are two bedrooms, a recently updated bathroom and a kitchen with room for a big table. Recent work includes new windows and an upgraded heating system. Shops, schools and transport links are all close by.",
+    "photo": "ar-002",
+    "credit": {
+      "author": "Bernard Gagnon",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Casa_hist%C3%B3rica_Indalecio_G%C3%B3mez,_Molinos.jpg"
+    }
+  },
+  {
+    "id": 190,
+    "address": "107 Thistle Terrace, Guanajuato",
+    "city": "Guanajuato",
+    "country": "Mexico",
+    "type": "Townhouse",
+    "bedrooms": 2,
+    "price": 375000,
+    "description": "A rare chance to own a period townhouse on one of Guanajuato's most attractive streets. There are two bedrooms, a recently updated bathroom and a kitchen with room for a big table. A cellar offers excellent extra storage. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "mx-004",
+    "credit": {
+      "author": "Diego Delso",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Casa_en_Real_del_Monte,_Hidalgo,_M%C3%A9xico,_2013-10-10,_DD_01.JPG"
+    }
+  },
+  {
+    "id": 191,
+    "address": "45 Bramble Way, Paraty",
+    "city": "Paraty",
+    "country": "Brazil",
+    "type": "Farmhouse",
+    "bedrooms": 6,
+    "price": 305000,
+    "description": "A rare rural property whose farmhouse has been at the centre of local life for generations. Accommodation comprises six bedrooms, a light-filled sitting room and a practical utility area. Parking is available nearby. Paraty is known for its friendly community and beautiful surroundings.",
+    "photo": "br-015",
+    "credit": {
+      "author": "Ermell",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Guaruj%C3%A1_Strand_H%C3%BCtte-20080502-RM-162844.jpg"
+    }
+  },
+  {
+    "id": 192,
+    "address": "56 Wren Green, Rauma",
+    "city": "Rauma",
+    "country": "Finland",
+    "type": "Cabin",
+    "bedrooms": 1,
+    "price": 110000,
+    "description": "Off-grid charm: this cabin is a true escape into the wild landscape around Rauma. The layout offers one bedroom, a separate dining room and plenty of storage. The garden catches the evening sun. Rauma is known for its friendly community and beautiful surroundings.",
+    "photo": "fi-039",
+    "credit": {
+      "author": "kallerna",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:V%C3%A4rri%C3%B6_research_station_2010.jpg"
+    }
+  },
+  {
+    "id": 193,
+    "address": "16 Bramble Crescent, Quebec City",
+    "city": "Quebec City",
+    "country": "Canada",
+    "type": "House",
+    "bedrooms": 3,
+    "price": 865000,
+    "description": "Bright, solid and full of period details, this house is ready to move straight into. Inside there are three bedrooms, a welcoming living room and a well-equipped kitchen. A wood-burning stove makes the winters snug. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "ca-003",
+    "credit": {
+      "author": "Chris Woodrich",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:457_and_459_King_Street,_London,_Ontario,_2026-07-31.jpg"
+    }
+  },
+  {
+    "id": 194,
+    "address": "80 Foxglove Court, Leuven",
+    "city": "Leuven",
+    "country": "Belgium",
+    "type": "Cottage",
+    "bedrooms": 3,
+    "price": 350000,
+    "description": "This restored cottage keeps its traditional look while adding modern comforts inside. The layout offers three bedrooms, a separate dining room and plenty of storage. Period details such as the staircase and fireplaces have been carefully kept. Leuven is known for its friendly community and beautiful surroundings.",
+    "photo": "be-016",
+    "credit": {
+      "author": "Marc Ryckaert (MJJR)",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Flemish_House_R02.jpg"
+    }
+  },
+  {
+    "id": 195,
+    "address": "64 Moonstone Rise, Stockholm",
+    "city": "Stockholm",
+    "country": "Sweden",
+    "type": "Villa",
+    "bedrooms": 6,
+    "price": 2425000,
+    "description": "Sweeping rooms and fine original features make this villa a truly special home. Inside there are six bedrooms, a welcoming living room and a well-equipped kitchen. It is offered with no onward chain. Stockholm is known for its friendly community and beautiful surroundings.",
+    "photo": "se-007",
+    "credit": {
+      "author": "Arild Vågen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fanny_udde_December_2021_01.jpg"
+    }
+  },
+  {
+    "id": 196,
+    "address": "111 Willow Green, Mendoza",
+    "city": "Mendoza",
+    "country": "Argentina",
+    "type": "House",
+    "bedrooms": 4,
+    "price": 245000,
+    "description": "A characterful house with generous proportions, a short walk from the centre of Mendoza. It has four bedrooms, original wooden floors and lots of natural light throughout. The garden catches the evening sun. Shops, schools and transport links are all close by.",
+    "photo": "ar-000",
+    "credit": {
+      "author": "Ezarate",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:CametNorte-0058.jpg"
+    }
+  },
+  {
+    "id": 197,
+    "address": "97 Maple Green, Tampere",
+    "city": "Tampere",
+    "country": "Finland",
+    "type": "Manor",
+    "bedrooms": 7,
+    "price": 3300000,
+    "description": "A stately manor house with a long history and grand, light-filled rooms. Downstairs is open and sociable; upstairs you'll find seven bedrooms. The centre of Tampere is an easy stroll away.",
+    "photo": "fi-002",
+    "credit": {
+      "author": "Esquilo",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bj%C3%B6rkboda_herrg%C3%A5rd.jpg"
+    }
+  },
+  {
+    "id": 198,
+    "address": "98 Willow Lane, Kyoto",
+    "city": "Kyoto",
+    "country": "Japan",
+    "type": "Farmhouse",
+    "bedrooms": 5,
+    "price": 510000,
+    "description": "This farmhouse offers room to breathe, space to grow and peace and quiet near Kyoto. With five bedrooms and flexible living space, it suits families and home workers alike. Thick walls keep it cool in summer and warm in winter. Walking trails and open countryside start just beyond the front door.",
+    "photo": "jp-007",
+    "credit": {
+      "author": "Bernard Gagnon",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gassho-zukuri_farmhouse-01.jpg"
+    }
+  },
+  {
+    "id": 199,
+    "address": "1 Meadow Rise, Santiago de Compostela",
+    "city": "Santiago de Compostela",
+    "country": "Spain",
+    "type": "House",
+    "bedrooms": 4,
+    "price": 560000,
+    "description": "This handsome detached house has been lovingly cared for by the same family for decades. Inside there are four bedrooms, a welcoming living room and a well-equipped kitchen. Walking trails and open countryside start just beyond the front door.",
+    "photo": "es-016",
+    "credit": {
+      "author": "Basotxerri",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lanz_02.jpg"
+    }
+  },
+  {
+    "id": 200,
+    "address": "88 Lantern Rise, Groningen",
+    "city": "Groningen",
+    "country": "The Netherlands",
+    "type": "Cottage",
+    "bedrooms": 1,
+    "price": 295000,
+    "description": "Simple, peaceful and full of charm, this cottage sits in a quiet corner near Groningen. Accommodation comprises one bedroom, a light-filled sitting room and a practical utility area. Shops, schools and transport links are all close by.",
+    "photo": "nl-021",
+    "credit": {
+      "author": "Agnes Monkelbaan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Moddergat_(Noardeast-Frysl%C3%A2n),_17-09-2024._(actm.)_06.jpg"
+    }
+  },
+  {
+    "id": 201,
+    "address": "100 Quince Way, Ålesund",
+    "city": "Ålesund",
+    "country": "Norway",
+    "type": "Manor",
+    "bedrooms": 7,
+    "price": 5600000,
+    "description": "A stately manor house with a long history and grand, light-filled rooms. Inside there are seven bedrooms, a welcoming living room and a well-equipped kitchen. A cellar offers excellent extra storage. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "no-001",
+    "credit": {
+      "author": "Petter Ulleland",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Austad_g%C3%A5rd_mars_2018_(1).jpg"
+    }
+  },
+  {
+    "id": 202,
+    "address": "40 Marigold Way, Ludlow",
+    "city": "Ludlow",
+    "country": "United Kingdom",
+    "type": "Farmhouse",
+    "bedrooms": 5,
+    "price": 1100000,
+    "description": "A working farmhouse sympathetically updated for modern family life. Inside there are five bedrooms, a welcoming living room and a well-equipped kitchen. The centre of Ludlow is an easy stroll away.",
+    "photo": "gb-012",
+    "credit": {
+      "author": "DeFacto",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Brockhampton_Estate_-_manor_house_across_moat.jpg"
+    }
+  },
+  {
+    "id": 203,
+    "address": "80 Linden Way, Giethoorn",
+    "city": "Giethoorn",
+    "country": "The Netherlands",
+    "type": "Townhouse",
+    "bedrooms": 4,
+    "price": 915000,
+    "description": "An elegant townhouse in the historic heart of Giethoorn. With four bedrooms and flexible living space, it suits families and home workers alike. Period details such as the staircase and fireplaces have been carefully kept. It's a rare opportunity to settle in one of the most charming places in The Netherlands.",
+    "photo": "nl-014",
+    "credit": {
+      "author": "Slaunger",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Groenburgwal_Staalkade_seen_from_river_Amstell_2016-09-12-6581.jpg"
+    }
+  },
+  {
+    "id": 204,
+    "address": "108 Amber Row, Wrocław",
+    "city": "Wrocław",
+    "country": "Poland",
+    "type": "Farmhouse",
+    "bedrooms": 4,
+    "price": 410000,
+    "description": "A working farmhouse sympathetically updated for modern family life. Accommodation comprises four bedrooms, a light-filled sitting room and a practical utility area. Parking is available nearby. Shops, schools and transport links are all close by.",
+    "photo": "pl-009",
+    "credit": {
+      "author": "Jacek Halicki",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2018_Dom_przy_ul._S%C5%82one_102_w_Kudowie-Zdroju_2.jpg"
+    }
+  },
+  {
+    "id": 205,
+    "address": "81 Fern Rise, Porto",
+    "city": "Porto",
+    "country": "Portugal",
+    "type": "Villa",
+    "bedrooms": 4,
+    "price": 1175000,
+    "description": "Sweeping rooms and fine original features make this villa a truly special home. With four bedrooms and flexible living space, it suits families and home workers alike. The attic offers potential for further rooms, subject to permits. It's a rare opportunity to settle in one of the most charming places in Portugal.",
+    "photo": "pt-025",
+    "credit": {
+      "author": "Ввласенко",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tea_house_in_winter._Machiko,_Madeira,_Portugal.jpg"
+    }
+  },
+  {
+    "id": 206,
+    "address": "42 Maple Court, Verona",
+    "city": "Verona",
+    "country": "Italy",
+    "type": "House",
+    "bedrooms": 2,
+    "price": 585000,
+    "description": "A characterful house with generous proportions, a short walk from the centre of Verona. There are two bedrooms, a recently updated bathroom and a kitchen with room for a big table. Thick walls keep it cool in summer and warm in winter. Shops, schools and transport links are all close by.",
+    "photo": "it-027",
+    "credit": {
+      "author": "Daniel Case",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Via_Vittorio_Emmanuelle-Via_Garibaldi_intersection,_Crespi_d%27Adda,_from_northeast.jpg"
+    }
+  },
+  {
+    "id": 207,
+    "address": "65 Willow Hill, Coimbra",
+    "city": "Coimbra",
+    "country": "Portugal",
+    "type": "House",
+    "bedrooms": 4,
+    "price": 665000,
+    "description": "A characterful house with generous proportions, a short walk from the centre of Coimbra. It has four bedrooms, original wooden floors and lots of natural light throughout. A small garden and terrace provide space to relax outdoors. The centre of Coimbra is an easy stroll away.",
+    "photo": "pt-001",
+    "credit": {
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Casa_da_Azenha_in_Barcelos_(1).jpg"
+    }
+  },
+  {
+    "id": 208,
+    "address": "24 Bluebell Crescent, Visby",
+    "city": "Visby",
+    "country": "Sweden",
+    "type": "House",
+    "bedrooms": 3,
+    "price": 730000,
+    "description": "A characterful house with generous proportions, a short walk from the centre of Visby. Downstairs is open and sociable; upstairs you'll find three bedrooms. Thick walls keep it cool in summer and warm in winter. The centre of Visby is an easy stroll away.",
+    "photo": "se-015",
+    "credit": {
+      "author": "Arild Vågen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hedemora_mejeri_May_2015_01.jpg"
+    }
+  },
+  {
+    "id": 209,
+    "address": "45 Wren Way, Pamplona",
+    "city": "Pamplona",
+    "country": "Spain",
+    "type": "House",
+    "bedrooms": 4,
+    "price": 435000,
+    "description": "This handsome detached house has been lovingly cared for by the same family for decades. It has four bedrooms, original wooden floors and lots of natural light throughout. A small garden and terrace provide space to relax outdoors. Shops, schools and transport links are all close by.",
+    "photo": "es-029",
+    "credit": {
+      "author": "Basotxerri",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Vitoria_-_Al%C3%AD_-_Casa_de_pueblo_01.jpg"
+    }
+  },
+  {
+    "id": 210,
+    "address": "21 Quince Hill, Helsingør",
+    "city": "Helsingør",
+    "country": "Denmark",
+    "type": "Townhouse",
+    "bedrooms": 4,
+    "price": 960000,
+    "description": "A beautifully preserved townhouse with plenty of space spread over several floors. Accommodation comprises four bedrooms, a light-filled sitting room and a practical utility area. Period details such as the staircase and fireplaces have been carefully kept. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "dk-017",
+    "credit": {
+      "author": "Pudelek",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Roskilde,_Skolegade.JPG"
+    }
+  },
+  {
+    "id": 211,
+    "address": "79 Heron Crescent, Curitiba",
+    "city": "Curitiba",
+    "country": "Brazil",
+    "type": "House",
+    "bedrooms": 3,
+    "price": 270000,
+    "description": "This handsome detached house has been lovingly cared for by the same family for decades. With three bedrooms and flexible living space, it suits families and home workers alike. Period details such as the staircase and fireplaces have been carefully kept. The centre of Curitiba is an easy stroll away.",
+    "photo": "br-016",
+    "credit": {
+      "author": "Wilfredo Rodríguez (Wilfredor)",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:House_in_Sao_Jose_dos_Pinhais,_Parana.jpg"
+    }
+  },
+  {
+    "id": 212,
+    "address": "87 Tamarind Hill, Kalmar",
+    "city": "Kalmar",
+    "country": "Sweden",
+    "type": "Cottage",
+    "bedrooms": 2,
+    "price": 300000,
+    "description": "This restored cottage keeps its traditional look while adding modern comforts inside. Inside there are two bedrooms, a welcoming living room and a well-equipped kitchen. Period details such as the staircase and fireplaces have been carefully kept. Local markets, restaurants and cultural life are all within easy reach.",
+    "photo": "se-034",
+    "credit": {
+      "author": "ArildV",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tobo_2012b.jpg"
+    }
+  },
+  {
+    "id": 213,
+    "address": "56 Amber Close, Tromsø",
+    "city": "Tromsø",
+    "country": "Norway",
+    "type": "House",
+    "bedrooms": 4,
+    "price": 735000,
+    "description": "A characterful house with generous proportions, a short walk from the centre of Tromsø. Inside there are four bedrooms, a welcoming living room and a well-equipped kitchen. The centre of Tromsø is an easy stroll away.",
+    "photo": "no-018",
+    "credit": {
+      "author": "Petter Ulleland",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kj%C3%A6ret_boligeiendom.jpg"
+    }
+  },
+  {
+    "id": 214,
+    "address": "30 Orchard Crescent, Lillehammer",
+    "city": "Lillehammer",
+    "country": "Norway",
+    "type": "Townhouse",
+    "bedrooms": 4,
+    "price": 875000,
+    "description": "Tall windows, high ceilings and a striking street frontage define this townhouse. Downstairs is open and sociable; upstairs you'll find four bedrooms. A small garden and terrace provide space to relax outdoors. Walking trails and open countryside start just beyond the front door.",
+    "photo": "no-009",
+    "credit": {
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Edificio_en_la_calle_Nordre_Tollbodgate_3,_Troms%C3%B8,_Noruega,_2019-09-04,_DD_73.jpg"
+    }
+  },
+  {
+    "id": 215,
+    "address": "94 Sorrel Path, Annecy",
+    "city": "Annecy",
+    "country": "France",
+    "type": "Townhouse",
+    "bedrooms": 2,
+    "price": 695000,
+    "description": "This townhouse puts cafés, markets and the old town right on your doorstep. There are two bedrooms, a recently updated bathroom and a kitchen with room for a big table. The attic offers potential for further rooms, subject to permits. Annecy is known for its friendly community and beautiful surroundings.",
+    "photo": "fr-020",
+    "credit": {
+      "author": "Velvet",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lille_ferme_159_rue_d%27arras.jpg"
+    }
+  },
+  {
+    "id": 216,
+    "address": "52 Maple Way, Montreal",
+    "city": "Montreal",
+    "country": "Canada",
+    "type": "Cottage",
+    "bedrooms": 2,
+    "price": 375000,
+    "description": "Low ceilings, thick walls and a warm welcome: a cottage straight out of a storybook. Downstairs is open and sociable; upstairs you'll find two bedrooms. A wood-burning stove makes the winters snug. Montreal is known for its friendly community and beautiful surroundings.",
+    "photo": "ca-006",
+    "credit": {
+      "author": "Wilfredo Rodríguez (Wilfredor)",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Autumnal_Retreat_in_Old_Quebec-_A_Canvas_of_Fading_Reds_and_Vibrant_Oranges.jpg"
+    }
+  },
+  {
+    "id": 1,
+    "address": "12 Valley of Kings, Geneva",
+    "city": "Geneva",
+    "country": "Switzerland",
+    "type": "House",
+    "bedrooms": 3,
+    "price": 900000,
+    "description": "A superb detached Victorian property on one of the town's finest roads, within easy reach of the old town. The property has in excess of 6000 sq/ft of accommodation, a driveway and landscaped garden.",
+    "photo": "277667"
+  },
+  {
+    "id": 2,
+    "address": "89 Road of Forks, Bern",
+    "city": "Bern",
+    "country": "Switzerland",
+    "type": "House",
+    "bedrooms": 5,
+    "price": 500000,
+    "description": "This impressive family home, which dates back to approximately 1840, offers original period features throughout and is set back from the road with off street parking for up to six cars and an original Coach House, which has been incorporated into the main house to provide further accommodation. ",
+    "photo": "462358"
+  },
+  {
+    "id": 3,
+    "address": "Grote Hof 12, Amsterdam",
+    "city": "Amsterdam",
+    "country": "The Netherlands",
+    "type": "House",
+    "bedrooms": 4,
+    "price": 200500,
+    "description": "This house has been designed and built to an impeccable standard offering luxurious and elegant living. The accommodation is arranged over four floors comprising a large entrance hall, living room with tall sash windows, dining room, study and WC on the ground floor.",
+    "photo": "259600"
+  },
+  {
+    "id": 4,
+    "address": "Meel Kade 321, The Hague",
+    "city": "The Hague",
+    "country": "The Netherlands",
+    "type": "House",
+    "bedrooms": 4,
+    "price": 259500,
+    "description": "Discreetly situated a unique two storey period home enviably located on the corner of Krom Road and Recht Road offering seclusion and privacy. The house features a magnificent double height reception room with doors leading directly out onto a charming courtyard garden.",
+    "photo": "534182"
+  },
+  {
+    "id": 5,
+    "address": "Oude Gracht 32, Utrecht",
+    "city": "Utrecht",
+    "country": "The Netherlands",
+    "type": "House",
+    "bedrooms": 3,
+    "price": 400500,
+    "description": "This luxurious three bedroom flat is contemporary in style and benefits from the use of a gymnasium and a reserved underground parking space.",
+    "photo": "164558"
+  }
 ]

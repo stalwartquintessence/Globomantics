@@ -1,4 +1,5 @@
 import { screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import HomePage from "./home-page";
 import { houses } from "../test/fixtures";
 import { renderWithRouter } from "../test/renderWithRouter";
@@ -42,4 +43,41 @@ test("sets the tab title", () => {
     <HomePage allHouses={houses} featuredHouse={featured} status="ready" />
   );
   expect(document.title).toBe("Globomantics · Homes all over the world");
+});
+
+test("an active search hides the featured home and shows only matches", () => {
+  renderWithRouter(
+    <HomePage allHouses={houses} featuredHouse={featured} status="ready" />,
+    { url: "/?q=netherlands" }
+  );
+  expect(screen.queryByText("Featured home")).not.toBeInTheDocument();
+  expect(screen.getAllByRole("article")).toHaveLength(1);
+  expect(screen.getByRole("status")).toHaveTextContent("1 home match");
+});
+
+test("typing a search updates the results and the URL", async () => {
+  const user = userEvent.setup();
+  renderWithRouter(
+    <HomePage allHouses={houses} featuredHouse={featured} status="ready" />
+  );
+  await user.type(screen.getByLabelText("Search"), "bern");
+  expect(screen.getAllByRole("article")).toHaveLength(1);
+  expect(screen.getByRole("link", { name: "89 Road of Forks, Bern" })).toBeInTheDocument();
+  await user.selectOptions(screen.getByLabelText("Bedrooms"), "5");
+  expect(screen.getByRole("heading", { name: "No homes match" })).toBeInTheDocument();
+});
+
+test("changing two filters in quick succession keeps both", async () => {
+  const { act, fireEvent } = await import("@testing-library/react");
+  renderWithRouter(
+    <HomePage allHouses={houses} featuredHouse={featured} status="ready" />
+  );
+  // Both changes inside one act(), so React can't re-render in between:
+  // the second update must not overwrite the first.
+  act(() => {
+    fireEvent.change(screen.getByLabelText("Search"), { target: { value: "switzerland" } });
+    fireEvent.change(screen.getByLabelText("Price"), { target: { value: "500000-1000000" } });
+  });
+  expect(screen.getByLabelText("Search")).toHaveValue("switzerland");
+  expect(screen.getByLabelText("Price")).toHaveValue("500000-1000000");
 });
