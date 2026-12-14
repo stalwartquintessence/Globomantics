@@ -33,17 +33,14 @@ jobs:
         env:
           # "/Globomantics/" on github.io, "/" if a custom domain is set.
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+          # Full site URL, for canonical links, preview images and sitemap.xml.
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
           # EmailJS settings for the inquiry form. These are repository
           # *variables* (Settings -> Secrets and variables -> Actions ->
           # Variables), not secrets: they end up in the public JS bundle.
           VITE_EMAILJS_SERVICE_ID: ${{ vars.VITE_EMAILJS_SERVICE_ID }}
           VITE_EMAILJS_TEMPLATE_ID: ${{ vars.VITE_EMAILJS_TEMPLATE_ID }}
           VITE_EMAILJS_PUBLIC_KEY: ${{ vars.VITE_EMAILJS_PUBLIC_KEY }}
-      # GitHub Pages has no URL rewrites. Serving the app as the 404 page
-      # lets deep links such as /Globomantics/house/2 load the app, which
-      # then routes on the client.
-      - name: Add single-page-app fallback
-        run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
