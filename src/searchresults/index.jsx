@@ -30,12 +30,17 @@ const SearchResults = ({ allHouses, status = "ready" }) => {
     <div className="page stack-lg">
       <h1>Homes in {country}</h1>
       {status === "error" && <LoadError />}
-      {status === "loading" && <ListingGridSkeleton />}
+      {status === "loading" && (
+        <>
+          <ListingFilters houses={[]} resultCount={0} loading />
+          <ListingGridSkeleton announce={false} />
+        </>
+      )}
       {status === "ready" && (
         <>
           <ListingFilters houses={inCountry} resultCount={matches.length} />
           {matches.length ? (
-            <ListingGrid houses={matches} priorityCount={2} />
+            <ListingGrid houses={matches} priorityCount={2} headingLevel={2} />
           ) : (
             <NoMatches />
           )}
