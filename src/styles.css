@@ -303,7 +303,10 @@ a {
   letter-spacing: -0.03em;
 }
 
-/* Country chips: a horizontal row that scrolls on narrow screens. */
+/* Country chips: a horizontal row that scrolls sideways. The scrollbar
+   is hidden; edge fades (and arrow buttons for mouse users) show where
+   there is more. The component sets --more-start/--more-end classes from
+   an IntersectionObserver, so this works in every browser. */
 @property --fade-start {
   syntax: "<length>";
   inherits: false;
@@ -317,6 +320,7 @@ a {
 }
 
 .country-filter {
+  position: relative;
   min-inline-size: 0;
   max-inline-size: 100%;
 }
@@ -328,31 +332,75 @@ a {
   padding: var(--space-1) 2px;
   list-style: none;
   overflow-x: auto;
-  scrollbar-width: thin;
-  scroll-padding-inline: 2rem;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
 
-  /* Fade the edges only while there is more to scroll to. */
-  --fade-size: 2rem;
+  --fade-size: 2.5rem;
+  /* Focused chips stop clear of the fades. */
+  scroll-padding-inline: var(--fade-size);
   mask:
     linear-gradient(black, black) no-clip subtract,
     linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100%
       no-repeat no-clip,
     linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100%
       no-repeat no-clip;
-  animation: reveal-fade-start linear both, hide-fade-end linear both;
-  animation-timeline: scroll(self inline);
-  animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+  transition: --fade-start 0.2s, --fade-end 0.2s;
 }
 
-@keyframes reveal-fade-start {
-  to {
-    --fade-start: var(--fade-size);
+.country-filter ul::-webkit-scrollbar {
+  display: none;
+}
+
+.country-filter li {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.country-filter--more-start ul {
+  --fade-start: var(--fade-size);
+}
+
+.country-filter--more-end ul {
+  --fade-end: var(--fade-size);
+}
+
+/* Arrow buttons: only where there's a mouse to click them. */
+.country-filter__arrow {
+  position: absolute;
+  inset-block-start: 50%;
+  z-index: 1;
+  display: none;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-raised);
+  cursor: pointer;
+  translate: 0 -50%;
+  transition: scale 0.1s, box-shadow 0.15s;
+}
+
+.country-filter__arrow--start {
+  inset-inline-start: 0;
+}
+
+.country-filter__arrow--end {
+  inset-inline-end: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .country-filter__arrow:not([hidden]) {
+    display: grid;
   }
-}
 
-@keyframes hide-fade-end {
-  from {
-    --fade-end: var(--fade-size);
+  .country-filter__arrow:hover {
+    scale: 1.06;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.18);
   }
 }
 
@@ -650,9 +698,14 @@ a {
   .filters__field input,
   .filters__field select {
     min-block-size: var(--target-size);
-    padding: 0;
+    padding-block: 0;
+    padding-inline-start: 0;
     border: 0;
-    background: transparent;
+    background-color: transparent;
+  }
+
+  .filters__field input {
+    padding-inline-end: 0;
   }
 
   .filters__field input:focus-visible,
@@ -660,6 +713,129 @@ a {
     outline: 2px solid var(--focus);
     outline-offset: 4px;
     border-radius: 4px;
+  }
+}
+
+/* ---------- Dropdowns ----------
+   Every browser: no OS styling on the closed control, a custom chevron.
+   Browsers with customizable <select> (appearance: base-select) also get a
+   fully styled menu. It is still a native <select>, so keyboard use,
+   screen readers and form behaviour are the browser's own. */
+
+.filters__field select {
+  appearance: none;
+  padding-inline-end: 2rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23222' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 0.875rem;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+@media (width >= 48rem) {
+  .filters__field select {
+    background-position: right 0 center;
+    padding-inline-end: 1.5rem;
+  }
+}
+
+@supports (appearance: base-select) {
+  .filters__field select,
+  .filters__field select::picker(select) {
+    appearance: base-select;
+  }
+
+  .filters__field select {
+    display: flex;
+    align-items: center;
+    background-image: none;
+    padding-inline-end: var(--space-3);
+  }
+
+  @media (width >= 48rem) {
+    .filters__field select {
+      padding-inline-end: 0;
+    }
+  }
+
+  /* The chevron, which turns over while the menu is open. */
+  .filters__field select::picker-icon {
+    content: "";
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    margin-inline-start: auto;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    transition: rotate 0.2s ease;
+  }
+
+  .filters__field select:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  .filters__field select::picker(select) {
+    min-inline-size: max(anchor-size(inline), 12rem);
+    margin-block: var(--space-2);
+    padding: var(--space-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.16);
+    font: inherit;
+    color: var(--text);
+    /* Fade and drop in from the field. */
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 0.15s ease,
+      translate 0.15s ease,
+      display 0.15s allow-discrete,
+      overlay 0.15s allow-discrete;
+  }
+
+  .filters__field select:not(:open)::picker(select) {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+
+  @starting-style {
+    .filters__field select:open::picker(select) {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+  }
+
+  .filters__field option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-block-size: var(--target-size);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  .filters__field option:hover,
+  .filters__field option:focus-visible {
+    background: var(--surface-muted);
+  }
+
+  .filters__field option:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+
+  .filters__field option:checked {
+    font-weight: 600;
+  }
+
+  /* Checkmark on the right, in the brand colour. */
+  .filters__field option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    color: var(--brand-strong);
   }
 }
 
