@@ -1,11 +1,11 @@
-import logo from "./logo.png";
+import Logo from "../brand/Logo";
 
-const Header = (props) => (
+const Header = ({ subtitle }) => (
   <header className="row">
-    <div className="col-md-5">
-      <img src={logo} className="logo" alt="logo" />
+    <div className="col-md-5 py-3">
+      <Logo />
     </div>
-    <div className="col-md-7 mt-5 subtitle">{props.subtitle}</div>
+    <div className="col-md-7 mt-md-4 subtitle">{subtitle}</div>
   </header>
 );
 
