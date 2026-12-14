@@ -61,7 +61,11 @@ src/house/           house page and inquiry form
 src/test/            test fixtures and helpers
 ```
 
-House listings are read from `public/houses.json`; photos live in `public/images/<photo>.jpeg`. The favicon and app icons in `public/` are rendered from `src/brand/mark.svg`.
+House listings are read from `public/houses.json`. Each photo exists at two widths, `public/images/<photo>-512.webp` (cards) and `public/images/<photo>-1024.webp` (house page).
+
+### Sample data
+
+The 216 listings are **fictional**: the addresses, prices and descriptions are made up, and nothing is for sale (the site footer says so too). The photos come from [Wikimedia Commons](https://commons.wikimedia.org/) under free licenses (CC BY, CC BY-SA, CC0 and public domain). They are cropped to 3:2 and resized. Each listing's `credit` field holds the photographer, license and a link to the original file, and the house page shows that credit under the photo, as the licenses require. If you replace a photo, update its credit too. The favicon and app icons in `public/` are rendered from `src/brand/mark.svg`.
 
 ## License
 

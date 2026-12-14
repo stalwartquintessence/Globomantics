@@ -462,6 +462,7 @@ a {
 }
 
 .listing-location,
+.listing-summary,
 .listing-description {
   color: var(--text-muted);
 }
@@ -626,6 +627,17 @@ a {
   display: grid;
   gap: var(--space-6);
   align-items: start;
+}
+
+.house-figure {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.photo-credit {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
 }
 
 .house-photo {
@@ -797,6 +809,7 @@ a {
 
 .site-footer {
   padding-block: var(--space-6);
+  line-height: 1.6;
   border-block-start: 1px solid var(--border);
   background: var(--surface-muted);
   color: var(--text-muted);

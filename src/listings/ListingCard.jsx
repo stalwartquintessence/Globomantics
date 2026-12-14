@@ -3,7 +3,9 @@ import { formatPrice } from "../format";
 import {
   houseUrl,
   locationOf,
+  photoSrcSet,
   photoUrl,
+  summaryOf,
   PHOTO_HEIGHT,
   PHOTO_WIDTH,
 } from "../houses";
@@ -14,7 +16,9 @@ import {
 const ListingCard = ({ house, featured = false, priority = false }) => (
   <article className={featured ? "listing-card listing-card--featured" : "listing-card"}>
     <img
-      src={photoUrl(house)}
+      src={photoUrl(house, 512)}
+      srcSet={photoSrcSet(house)}
+      sizes={featured ? "(min-width: 76rem) 640px, 100vw" : "(min-width: 40rem) 320px, 100vw"}
       alt=""
       width={PHOTO_WIDTH}
       height={PHOTO_HEIGHT}
@@ -39,6 +43,7 @@ const ListingCard = ({ house, featured = false, priority = false }) => (
     )}
     <div>
       <p className="listing-location">{locationOf(house)}</p>
+      {summaryOf(house) && <p className="listing-summary">{summaryOf(house)}</p>}
       {featured && <p className="listing-description">{house.description}</p>}
       <p className="listing-price">{formatPrice(house.price)}</p>
     </div>
