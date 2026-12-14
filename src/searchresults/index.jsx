@@ -4,7 +4,7 @@ import ListingGrid, { ListingGridSkeleton } from "../listings/ListingGrid";
 import NoMatches from "../listings/NoMatches";
 import LoadError from "../main-page/load-error";
 import NotFound from "../main-page/not-found";
-import { applyFilters, readFilters, typesOf } from "../filters";
+import { applyFilters, readFilters } from "../filters";
 import { usePageTitle } from "../usePageTitle";
 
 const SearchResults = ({ allHouses, status = "ready" }) => {
@@ -33,7 +33,7 @@ const SearchResults = ({ allHouses, status = "ready" }) => {
       {status === "loading" && <ListingGridSkeleton />}
       {status === "ready" && (
         <>
-          <ListingFilters types={typesOf(inCountry)} resultCount={matches.length} />
+          <ListingFilters houses={inCountry} resultCount={matches.length} />
           {matches.length ? (
             <ListingGrid houses={matches} priorityCount={2} />
           ) : (
