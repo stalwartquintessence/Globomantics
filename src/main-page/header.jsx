@@ -1,11 +1,12 @@
-import logo from "./logo.png";
+import Logo from "../brand/Logo";
+import CountryFilter from "./country-filter";
 
-const Header = (props) => (
-  <header className="row">
-    <div className="col-md-5">
-      <img src={logo} className="logo" alt="logo" />
+const Header = ({ allHouses }) => (
+  <header className="site-header">
+    <div className="site-header__inner">
+      <Logo />
+      <CountryFilter allHouses={allHouses} />
     </div>
-    <div className="col-md-7 mt-5 subtitle">{props.subtitle}</div>
   </header>
 );
 

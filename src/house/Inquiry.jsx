@@ -7,14 +7,16 @@ const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
 const emptyContact = { name: "", email: "", remarks: "" };
 
-const Inquiry = ({ house }) => {
+const Inquiry = ({ house, labelledBy }) => {
   const [contactInfo, setContactInfo] = useState(emptyContact);
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
 
   const onChange = (e) => {
-    setContactInfo({ ...contactInfo, [e.target.id]: e.target.value });
+    setContactInfo({ ...contactInfo, [e.target.name]: e.target.value });
   };
 
+  // Name and email are `required`, so the browser blocks submission and
+  // points at the first empty field before this runs.
   const onSubmit = async (e) => {
     e.preventDefault();
     setStatus("sending");
@@ -31,62 +33,64 @@ const Inquiry = ({ house }) => {
   };
 
   return (
-    <form className="mt-2" onSubmit={onSubmit}>
+    <form className="inquiry-form" onSubmit={onSubmit} aria-labelledby={labelledBy}>
       {house && <input type="hidden" name="house" value={house.address} />}
-      <div className="form-group">
-        <label htmlFor="name"> Name </label>
+      <div className="field">
+        <label htmlFor="name">Name</label>
         <input
           id="name"
+          name="name"
           type="text"
-          placeholder="Name"
+          autoComplete="name"
+          enterKeyHint="next"
           value={contactInfo.name}
           onChange={onChange}
-          className="form-control"
-          name="name"
           required
         />
       </div>
-      <div className="form-group">
-        <label htmlFor="email"> Email </label>
+      <div className="field">
+        <label htmlFor="email">Email</label>
         <input
           id="email"
-          type="email"
-          value={contactInfo.email}
-          placeholder="Email"
-          className="form-control"
           name="email"
+          type="email"
+          autoComplete="email"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          enterKeyHint="next"
+          value={contactInfo.email}
           onChange={onChange}
           required
         />
       </div>
-      <div className="form-group">
-        <label htmlFor="remarks"> Remarks </label>
-        <input
+      <div className="field">
+        <label htmlFor="remarks">
+          Message <span className="field-optional">(optional)</span>
+        </label>
+        <textarea
           id="remarks"
-          type="text"
-          value={contactInfo.remarks}
-          className="form-control"
-          placeholder="Remarks"
           name="remarks"
+          rows={3}
+          value={contactInfo.remarks}
           onChange={onChange}
         />
       </div>
-      <input
+      <button
         type="submit"
-        className="btn btn-primary mt-2"
-        disabled={
-          !contactInfo.name || !contactInfo.email || status === "sending"
-        }
-        value={status === "sending" ? "Sending…" : "Submit"}
-      />
-      <div role="status" aria-live="polite" className="mt-2">
+        className="button button--block"
+        disabled={status === "sending"}
+      >
+        {status === "sending" ? "Sending…" : "Send inquiry"}
+      </button>
+      <div role="status" aria-live="polite" className="form-status">
         {status === "sent" && (
-          <span className="text-success">Thanks! We'll be in touch.</span>
+          <p className="form-status--success">Thanks! We'll be in touch.</p>
         )}
         {status === "error" && (
-          <span className="text-danger">
+          <p className="form-status--error">
             Sorry, your inquiry could not be sent. Please try again.
-          </span>
+          </p>
         )}
       </div>
     </form>

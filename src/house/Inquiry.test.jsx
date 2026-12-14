@@ -20,10 +20,11 @@ const house = houses[0];
 const fillIn = async (user, { name, email, remarks } = {}) => {
   if (name) await user.type(screen.getByLabelText(/name/i), name);
   if (email) await user.type(screen.getByLabelText(/email/i), email);
-  if (remarks) await user.type(screen.getByLabelText(/remarks/i), remarks);
+  if (remarks) await user.type(screen.getByLabelText(/message/i), remarks);
 };
 
-const submitButton = () => screen.getByRole("button", { name: /submit|sending/i });
+const submitButton = () =>
+  screen.getByRole("button", { name: /send inquiry|sending/i });
 
 // A promise the test resolves or rejects by hand, to observe the
 // "sending" state in between.
@@ -40,15 +41,31 @@ beforeEach(() => {
   emailjs.sendForm.mockReset();
 });
 
-test("submit stays disabled until both name and email are filled in", async () => {
+test("name and email are required; message is optional", () => {
+  render(<Inquiry house={house} />);
+  expect(screen.getByLabelText(/name/i)).toBeRequired();
+  expect(screen.getByLabelText(/email/i)).toBeRequired();
+  expect(screen.getByLabelText(/message/i)).not.toBeRequired();
+  // The button stays usable, so the browser can point at what's missing.
+  expect(submitButton()).toBeEnabled();
+});
+
+test("doesn't send while a required field is empty", async () => {
   const user = userEvent.setup();
   render(<Inquiry house={house} />);
 
-  expect(submitButton()).toBeDisabled();
   await fillIn(user, { name: "Ada Lovelace" });
-  expect(submitButton()).toBeDisabled();
-  await fillIn(user, { email: "ada@example.test" });
-  expect(submitButton()).toBeEnabled();
+  await user.click(submitButton());
+
+  expect(emailjs.sendForm).not.toHaveBeenCalled();
+  expect(screen.getByLabelText(/email/i)).toBeInvalid();
+});
+
+test("fields help browsers autofill and pick the right keyboard", () => {
+  render(<Inquiry house={house} />);
+  expect(screen.getByLabelText(/name/i)).toHaveAttribute("autocomplete", "name");
+  expect(screen.getByLabelText(/email/i)).toHaveAttribute("autocomplete", "email");
+  expect(screen.getByLabelText(/email/i)).toHaveAttribute("type", "email");
 });
 
 test("sends the form with the configured EmailJS settings and the house address", async () => {
@@ -93,7 +110,7 @@ test("shows progress, then a thank-you message, and clears the form", async () =
   await user.click(submitButton());
 
   // While the request is in flight the button can't be pressed again.
-  expect(submitButton()).toHaveValue("Sending…");
+  expect(submitButton()).toHaveTextContent("Sending…");
   expect(submitButton()).toBeDisabled();
 
   send.resolve({ status: 200, text: "OK" });
@@ -101,7 +118,7 @@ test("shows progress, then a thank-you message, and clears the form", async () =
   expect(await screen.findByText(/thanks! we'll be in touch/i)).toBeInTheDocument();
   expect(screen.getByLabelText(/name/i)).toHaveValue("");
   expect(screen.getByLabelText(/email/i)).toHaveValue("");
-  expect(submitButton()).toHaveValue("Submit");
+  expect(submitButton()).toHaveTextContent("Send inquiry");
 });
 
 test("shows an error and keeps what the visitor typed when sending fails", async () => {

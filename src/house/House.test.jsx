@@ -1,43 +1,58 @@
-import { render, screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import House from ".";
 import { houses } from "../test/fixtures";
+import { renderWithRouter } from "../test/renderWithRouter";
 
 vi.mock("@emailjs/browser", () => ({ default: { sendForm: vi.fn() } }));
 
 const house = houses[0];
+const renderHouse = () => renderWithRouter(<House house={house} />);
 
-test("shows the house details with a formatted price", () => {
-  render(<House house={house} />);
-  expect(screen.getByRole("heading", { name: house.address })).toBeInTheDocument();
-  expect(screen.getByText("$900,000")).toBeInTheDocument();
+test("shows the address, location, photo and description", () => {
+  renderHouse();
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(house.address);
+  expect(screen.getByText("Geneva, Switzerland")).toBeInTheDocument();
   expect(screen.getByAltText(`House at ${house.address}`)).toBeInTheDocument();
+  expect(screen.getByText(house.description)).toBeInTheDocument();
+  expect(document.title).toBe(`${house.address} · Globomantics`);
 });
 
-test("the mail button opens and closes the inquiry form", async () => {
-  const user = userEvent.setup();
-  render(<House house={house} />);
-
-  const toggle = screen.getByRole("button", { name: /ask about this house/i });
-  expect(toggle).toHaveAttribute("aria-expanded", "false");
-  expect(screen.queryByLabelText(/email/i)).not.toBeInTheDocument();
-
-  await user.click(toggle);
-  expect(toggle).toHaveAttribute("aria-expanded", "true");
-  expect(toggle).toHaveAccessibleName(/hide inquiry form/i);
-  expect(screen.getByLabelText(/email/i)).toBeInTheDocument();
-
-  await user.click(toggle);
-  expect(toggle).toHaveAttribute("aria-expanded", "false");
-  expect(screen.queryByLabelText(/email/i)).not.toBeInTheDocument();
+test("lists the key facts", () => {
+  renderHouse();
+  const facts = Object.fromEntries(
+    screen
+      .getAllByRole("term")
+      .map((dt) => [dt.textContent, dt.nextElementSibling.textContent])
+  );
+  expect(facts).toEqual({
+    "Asking price": "$900,000",
+    City: "Geneva",
+    Country: "Switzerland",
+  });
 });
 
-test("the mail button works from the keyboard", async () => {
-  const user = userEvent.setup();
-  render(<House house={house} />);
+test("links back to the homes in the same country", () => {
+  renderHouse();
+  const breadcrumb = screen.getByRole("navigation", { name: "Breadcrumb" });
+  expect(within(breadcrumb).getByRole("link")).toHaveAttribute(
+    "href",
+    "/searchresults/Switzerland"
+  );
+});
 
-  await user.tab();
-  expect(screen.getByRole("button", { name: /ask about this house/i })).toHaveFocus();
-  await user.keyboard("{Enter}");
-  expect(screen.getByLabelText(/email/i)).toBeInTheDocument();
+test("the contact card shows the price and a labelled inquiry form", () => {
+  renderHouse();
+  const card = screen.getByRole("complementary", { name: "Ask about this home" });
+  expect(within(card).getByText("$900,000")).toBeInTheDocument();
+  expect(
+    within(card).getByRole("form", { name: "Ask about this home" })
+  ).toBeInTheDocument();
+});
+
+test("the Contact agent button takes the visitor to the form", async () => {
+  const user = userEvent.setup();
+  renderHouse();
+  await user.click(screen.getByRole("button", { name: "Contact agent" }));
+  expect(screen.getByLabelText("Name")).toHaveFocus();
 });

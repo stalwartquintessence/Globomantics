@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import "./main-page.css";
 import Header from "./header";
-import FeaturedHouse from "./featured-house";
-import HouseFilter from "./house-filter";
+import Footer from "./footer";
+import HomePage from "./home-page";
+import NotFound from "./not-found";
+import RouteChange from "./route-change";
 import SearchResults from "../searchresults";
 import HouseFromQuery from "../house/HouseFromQuery";
 
@@ -13,6 +14,7 @@ const routerBasename = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
 function App() {
   const [allHouses, setAllHouses] = useState([]);
   const [featuredHouse, setFeaturedHouse] = useState();
+  const [status, setStatus] = useState("loading"); // loading | ready | error
 
   useEffect(() => {
     let cancelled = false;
@@ -27,8 +29,10 @@ function App() {
         if (houses.length) {
           setFeaturedHouse(houses[Math.floor(Math.random() * houses.length)]);
         }
+        setStatus("ready");
       } catch (err) {
         console.error("Could not load houses", err);
+        if (!cancelled) setStatus("error");
       }
     };
     fetchHouses();
@@ -39,21 +43,35 @@ function App() {
 
   return (
     <Router basename={routerBasename}>
-      <div className="container">
-        <Header subtitle="Providing houses all over the world" />
-        <HouseFilter allHouses={allHouses} />
+      <RouteChange />
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <Header allHouses={allHouses} />
+      <main id="main" tabIndex={-1}>
         <Routes>
-          <Route path="/" element={<FeaturedHouse house={featuredHouse} />} />
+          <Route
+            path="/"
+            element={
+              <HomePage
+                allHouses={allHouses}
+                featuredHouse={featuredHouse}
+                status={status}
+              />
+            }
+          />
           <Route
             path="/searchresults/:country"
-            element={<SearchResults allHouses={allHouses} />}
+            element={<SearchResults allHouses={allHouses} status={status} />}
           />
           <Route
             path="/house/:id"
-            element={<HouseFromQuery allHouses={allHouses} />}
+            element={<HouseFromQuery allHouses={allHouses} status={status} />}
           />
+          <Route path="*" element={<NotFound />} />
         </Routes>
-      </div>
+      </main>
+      <Footer />
     </Router>
   );
 }
