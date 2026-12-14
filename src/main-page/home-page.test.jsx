@@ -55,7 +55,7 @@ test("an active search hides the featured home and shows only matches", () => {
   expect(screen.getByRole("status")).toHaveTextContent("1 home match");
 });
 
-test("typing a search updates the results and the URL", async () => {
+test("typing a search updates the results", async () => {
   const user = userEvent.setup();
   renderWithRouter(
     <HomePage allHouses={houses} featuredHouse={featured} status="ready" />
@@ -63,21 +63,31 @@ test("typing a search updates the results and the URL", async () => {
   await user.type(screen.getByLabelText("Search"), "bern");
   expect(screen.getAllByRole("article")).toHaveLength(1);
   expect(screen.getByRole("link", { name: "89 Road of Forks, Bern" })).toBeInTheDocument();
-  await user.selectOptions(screen.getByLabelText("Bedrooms"), "5");
+});
+
+test("filters that rule everything out show the no-matches state", async () => {
+  const user = userEvent.setup();
+  renderWithRouter(
+    <HomePage allHouses={houses} featuredHouse={featured} status="ready" />
+  );
+  await user.click(screen.getByRole("button", { name: /^Bedrooms/ }));
+  await user.click(screen.getByRole("radio", { name: "5+ bedrooms" }));
   expect(screen.getByRole("heading", { name: "No homes match" })).toBeInTheDocument();
 });
 
 test("changing two filters in quick succession keeps both", async () => {
   const { act, fireEvent } = await import("@testing-library/react");
+  const user = userEvent.setup();
   renderWithRouter(
     <HomePage allHouses={houses} featuredHouse={featured} status="ready" />
   );
+  await user.click(screen.getByRole("button", { name: /^Bedrooms/ }));
   // Both changes inside one act(), so React can't re-render in between:
   // the second update must not overwrite the first.
   act(() => {
     fireEvent.change(screen.getByLabelText("Search"), { target: { value: "switzerland" } });
-    fireEvent.change(screen.getByLabelText("Price"), { target: { value: "500000-1000000" } });
+    fireEvent.click(screen.getByRole("radio", { name: "2+ bedrooms" }));
   });
   expect(screen.getByLabelText("Search")).toHaveValue("switzerland");
-  expect(screen.getByLabelText("Price")).toHaveValue("500000-1000000");
+  expect(screen.getByRole("radio", { name: "2+ bedrooms" })).toBeChecked();
 });

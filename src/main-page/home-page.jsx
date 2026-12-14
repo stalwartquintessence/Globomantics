@@ -2,7 +2,7 @@ import { useSearchParams } from "react-router-dom";
 import ListingCard from "../listings/ListingCard";
 import ListingFilters from "../listings/ListingFilters";
 import ListingGrid, { ListingGridSkeleton } from "../listings/ListingGrid";
-import { applyFilters, hasActiveFilters, readFilters, typesOf } from "../filters";
+import { applyFilters, hasActiveFilters, readFilters } from "../filters";
 import { countriesOf } from "../houses";
 import { usePageTitle } from "../usePageTitle";
 import LoadError from "./load-error";
@@ -31,7 +31,7 @@ const HomePage = ({ allHouses, featuredHouse, status }) => {
       {status === "loading" && <ListingGridSkeleton />}
       {status === "ready" && (
         <>
-          <ListingFilters types={typesOf(allHouses)} resultCount={matches.length} />
+          <ListingFilters houses={allHouses} resultCount={matches.length} />
           {filtering ? (
             <section aria-label="Search results" className="stack">
               {matches.length ? <ListingGrid houses={matches} priorityCount={2} /> : <NoMatches />}
