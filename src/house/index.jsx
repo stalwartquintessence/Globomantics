@@ -1,48 +1,86 @@
-import "./house.css";
-import { useState } from "react";
-import emailIcon from "./mail.png";
+import { Link } from "react-router-dom";
 import Inquiry from "./Inquiry";
 import { formatPrice } from "../format";
+import {
+  cityOf,
+  countryUrl,
+  locationOf,
+  photoUrl,
+  PHOTO_HEIGHT,
+  PHOTO_WIDTH,
+} from "../houses";
+import { usePageTitle } from "../usePageTitle";
 
 const House = ({ house }) => {
-  const [inquiryShown, setInquiryShown] = useState(false);
-  const inquiryClick = () => {
-    setInquiryShown(!inquiryShown);
-  };
+  usePageTitle(house.address);
+
+  // The phone layout has a bottom bar whose button jumps to the form;
+  // focusing the first field also scrolls it into view.
+  const goToInquiry = () => document.getElementById("name")?.focus();
 
   return (
-    <div>
-      <div className="row mt-2">
-        <h5 className="col-md-12"> {house.country} </h5>
-      </div>
-      <div className="row">
-        <h3 className="col-md-12"> {house.address} </h3>
-      </div>
-      <div className="row">
-        <div className="col-md-7">
-          <img
-            src={`${import.meta.env.BASE_URL}images/${house.photo}.jpeg`}
-            alt={`House at ${house.address}`}
-            className="img-fluid"
-          />
-        </div>
-        <div className="col-md-5">
-          <p className="price">{formatPrice(house.price)}</p>
-          <p> {house.description}</p>
-          <button
-            type="button"
-            className="btn btn-link p-0"
-            onClick={inquiryClick}
-            aria-expanded={inquiryShown}
-            aria-label={inquiryShown ? "Hide inquiry form" : "Ask about this house"}
-          >
-            <img src={emailIcon} height="50" alt="" />
-          </button>
+    <article className="page house-page">
+      <nav aria-label="Breadcrumb" className="breadcrumb">
+        <Link to={countryUrl(house.country)}>
+          <span aria-hidden="true">←</span> Homes in {house.country}
+        </Link>
+      </nav>
 
-          {inquiryShown && <Inquiry house={house} />}
+      <hgroup className="page-heading">
+        <h1>{house.address}</h1>
+        <p>{locationOf(house)}</p>
+      </hgroup>
+
+      <div className="house-layout">
+        <div className="house-main stack-lg">
+          <img
+            className="house-photo"
+            src={photoUrl(house)}
+            alt={`House at ${house.address}`}
+            width={PHOTO_WIDTH}
+            height={PHOTO_HEIGHT}
+            fetchPriority="high"
+          />
+          <section aria-labelledby="about-home" className="stack">
+            <h2 id="about-home">About this home</h2>
+            <p className="house-description">{house.description}</p>
+          </section>
+          <dl className="house-facts">
+            <div>
+              <dt>Asking price</dt>
+              <dd>{formatPrice(house.price)}</dd>
+            </div>
+            <div>
+              <dt>City</dt>
+              <dd>{cityOf(house)}</dd>
+            </div>
+            <div>
+              <dt>Country</dt>
+              <dd>{house.country}</dd>
+            </div>
+          </dl>
         </div>
+
+        <aside className="contact-card" aria-labelledby="contact-heading">
+          <p className="contact-price">{formatPrice(house.price)}</p>
+          <h2 id="contact-heading">Ask about this home</h2>
+          <p className="contact-hint">
+            Send a message and we'll get back to you by email.
+          </p>
+          <Inquiry house={house} labelledBy="contact-heading" />
+        </aside>
       </div>
-    </div>
+
+      <div className="mobile-contact-bar">
+        <p>
+          <strong>{formatPrice(house.price)}</strong>
+          <span>{cityOf(house)}</span>
+        </p>
+        <button type="button" className="button" onClick={goToInquiry}>
+          Contact agent
+        </button>
+      </div>
+    </article>
   );
 };
 
