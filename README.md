@@ -1,8 +1,8 @@
 # Globomantics
 
-A small React single-page app for browsing houses for sale around the world. Pick a country to see its listings, open a house for its details, and send an inquiry about it by email.
+A small React single-page app for browsing houses for sale around the world. Search and filter by price, bedrooms and property type, pick a country, and open a house for its photo, description and key facts.
 
-Built with [React](https://react.dev/) 19, [React Router](https://reactrouter.com/) 7 and [Vite](https://vite.dev/), with plain CSS (no UI framework). The inquiry form sends each inquiry to your Gmail through a Google Apps Script in your own account.
+Built with [React](https://react.dev/) 19, [React Router](https://reactrouter.com/) 7 and [Vite](https://vite.dev/), with plain CSS (no UI framework).
 
 ## Requirements
 
@@ -13,8 +13,7 @@ Built with [React](https://react.dev/) 19, [React Router](https://reactrouter.co
 
 ```bash
 npm ci
-cp .env.example .env.local   # then add your inquiry URL (optional)
-npm start                    # http://localhost:3000
+npm start   # http://localhost:3000
 ```
 
 ## Scripts
@@ -28,22 +27,11 @@ npm start                    # http://localhost:3000
 | `npm run test:watch` | Run the tests in watch mode |
 | `npm run lint` | Lint the source with ESLint |
 
-## Configuration
-
-The inquiry form emails each inquiry straight to your Gmail inbox, through a small Google Apps Script that runs in your own Google account. No other email service is involved, and your address never appears in the website. Setup takes about five minutes: see [`integrations/gmail-inquiries/README.md`](integrations/gmail-inquiries/README.md).
-
-| Variable | What it is |
-| --- | --- |
-| `VITE_INQUIRY_URL` | Your Apps Script web app URL (ends in `/exec`). Locally, set it in `.env.local`. For the live site, add it as a repository **variable** under Settings → Secrets and variables → Actions → Variables. |
-
-Without it the site still works, but sending an inquiry shows an error message.
-
 ## Deployment
 
 Every push to `main` is built and published to GitHub Pages by `.github/workflows/deploy.yml`, at <https://stalwartquintessence.github.io/Globomantics/>. You can also run it by hand from the Actions tab.
 
 - In the repository settings, **Pages → Build and deployment → Source** must be **GitHub Actions**.
-- For the inquiry form to work on the live site, add `VITE_INQUIRY_URL` as a repository **variable** (see Configuration), then re-run the deploy workflow.
 - Every house and country page is written out as its own HTML file at build time (`scripts/static-routes.js`). GitHub Pages then serves them with a normal 200 status and their own title, description and preview image. There's also a `sitemap.xml`, and `404.html` is used only for pages that really don't exist.
 - The site lives under `/Globomantics/`. The workflow passes that to the build as `BASE_PATH`. To try a production build under the same path locally, run `BASE_PATH=/Globomantics/ npm run build`.
 
@@ -56,7 +44,7 @@ src/brand/           logo component and the source SVG for the icons
 src/main-page/       app shell: routes, header, country chips, home page
 src/listings/        listing cards and grid
 src/searchresults/   homes in one country
-src/house/           house page and inquiry form
+src/house/           house page
 src/test/            test fixtures and helpers
 ```
 
