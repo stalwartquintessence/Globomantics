@@ -3,8 +3,6 @@ import HouseFromQuery from "./HouseFromQuery";
 import { houses } from "../test/fixtures";
 import { renderWithRouter } from "../test/renderWithRouter";
 
-vi.mock("@emailjs/browser", () => ({ default: { sendForm: vi.fn() } }));
-
 const renderAt = (url, props = {}) =>
   renderWithRouter(<HouseFromQuery allHouses={houses} {...props} />, {
     path: "/house/:id",

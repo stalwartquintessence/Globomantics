@@ -4,8 +4,6 @@ import House from ".";
 import { houses } from "../test/fixtures";
 import { renderWithRouter } from "../test/renderWithRouter";
 
-vi.mock("@emailjs/browser", () => ({ default: { sendForm: vi.fn() } }));
-
 const house = houses[0];
 const renderHouse = () => renderWithRouter(<House house={house} />);
 

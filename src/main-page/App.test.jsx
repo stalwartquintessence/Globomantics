@@ -3,8 +3,6 @@ import userEvent from "@testing-library/user-event";
 import App from ".";
 import { houses } from "../test/fixtures";
 
-vi.mock("@emailjs/browser", () => ({ default: { sendForm: vi.fn() } }));
-
 // The whole app, with houses.json served by a fake fetch.
 beforeEach(() => {
   window.history.pushState({}, "", "/");
