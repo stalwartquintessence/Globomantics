@@ -14,7 +14,7 @@ export const photoSrcSet = (house) =>
 // srcset. Cards: 3-4 per row on wide screens, 2 on tablets, 1 on phones.
 export const CARD_SIZES = "(min-width: 64rem) 300px, (min-width: 40rem) 45vw, 100vw";
 export const FEATURED_SIZES = "(min-width: 64rem) 640px, 100vw";
-export const HOUSE_SIZES = "(min-width: 60rem) 880px, 100vw";
+export const HOUSE_SIZES = "(min-width: 56rem) 760px, 100vw";
 
 export const cityOf = (house) =>
   house.city ?? house.address.split(",").at(-1).trim();

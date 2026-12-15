@@ -1,6 +1,6 @@
 # Globomantics
 
-A small React single-page app for browsing houses for sale around the world. Search and filter by price, bedrooms and property type, pick a country, and open a house for its photo, description and key facts.
+A small React single-page app for browsing houses for sale around the world. Search and filter by price, bedrooms and property type, pick a country, open a house for its photo, description and key facts, and send an inquiry. Inquiries land in a private inbox at `/admin`, stored in your own Supabase project.
 
 Built with [React](https://react.dev/) 19, [React Router](https://reactrouter.com/) 7 and [Vite](https://vite.dev/), with plain CSS (no UI framework).
 
@@ -13,7 +13,8 @@ Built with [React](https://react.dev/) 19, [React Router](https://reactrouter.co
 
 ```bash
 npm ci
-npm start   # http://localhost:3000
+cp .env.example .env.local   # optional: your Supabase URL and publishable key
+npm start                    # http://localhost:3000
 ```
 
 ## Scripts
@@ -26,6 +27,17 @@ npm start   # http://localhost:3000
 | `npm test` | Run the tests once (Vitest + Testing Library) |
 | `npm run test:watch` | Run the tests in watch mode |
 | `npm run lint` | Lint the source with ESLint |
+
+## Inquiries and admin inbox
+
+Inquiries are saved in your Supabase project through a single database function that validates them and filters out bots. You read them at **`/admin`** after signing in; only accounts you've made admins can see anything. Setup takes about 10 minutes: see [`supabase/README.md`](supabase/README.md).
+
+| Variable | What it is |
+| --- | --- |
+| `VITE_SUPABASE_URL` | Your project URL, `https://xxxx.supabase.co` |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | The publishable (or legacy anon) key. It's public by design. Never use the secret key. |
+
+Set both locally in `.env.local`, and for the live site as repository **variables** (Settings → Secrets and variables → Actions → Variables). Without them the site still works; sending an inquiry shows an error, and `/admin` says it isn't set up.
 
 ## Deployment
 
@@ -44,7 +56,9 @@ src/brand/           logo component and the source SVG for the icons
 src/main-page/       app shell: routes, header, country chips, home page
 src/listings/        listing cards and grid
 src/searchresults/   homes in one country
-src/house/           house page
+src/house/           house page and inquiry form
+src/admin/           the /admin inbox (loaded only on that page)
+supabase/            database setup (SQL), its tests and setup guide
 src/test/            test fixtures and helpers
 ```
 

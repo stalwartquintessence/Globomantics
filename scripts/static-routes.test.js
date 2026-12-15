@@ -47,6 +47,13 @@ test("each page gets its own title and description", () => {
   expect(house).not.toContain("Old description");
 });
 
+test("the admin page exists but is kept out of search results and the sitemap", () => {
+  const read = build("https://example.test/Globomantics");
+  expect(read("admin.html")).toContain('<meta name="robots" content="noindex" />');
+  expect(read("admin.html")).toContain('<script src="/app.js"></script>');
+  expect(read("sitemap.xml")).not.toContain("admin");
+});
+
 test("404.html is for missing pages only and is kept out of search results", () => {
   const read = build();
   expect(read("404.html")).toContain("<title>Page not found · Globomantics</title>");

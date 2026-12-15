@@ -19,10 +19,13 @@ const HouseFromQuery = ({ allHouses, status = "ready" }) => {
           <div className="skeleton skeleton--title" />
           <div className="skeleton skeleton--line skeleton--short" />
         </div>
-        <div aria-hidden="true" className="stack-lg">
-          <div className="skeleton house-photo" />
-          <div className="skeleton skeleton--line" />
-          <div className="skeleton skeleton--line" />
+        <div className="house-layout" aria-hidden="true">
+          <div className="house-main stack-lg">
+            <div className="skeleton house-photo" />
+            <div className="skeleton skeleton--line" />
+            <div className="skeleton skeleton--line" />
+          </div>
+          <div className="skeleton contact-card" />
         </div>
       </div>
     );

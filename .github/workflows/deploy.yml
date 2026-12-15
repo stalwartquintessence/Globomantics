@@ -35,6 +35,11 @@ jobs:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
           # Full site URL, for canonical links, preview images and sitemap.xml.
           SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # Your Supabase project, for inquiries and the /admin inbox. These
+          # are repository *variables*, not secrets: both are meant to be
+          # public, and the database's row-level security does the guarding.
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
