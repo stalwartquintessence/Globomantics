@@ -95,6 +95,15 @@ export default function staticRoutes() {
         }));
       }
 
+      // The admin inbox: a real page (no 404), but never in search results
+      // or the sitemap.
+      write("admin.html", render({
+        title: "Inquiries · Globomantics",
+        description: "Admin inbox.",
+        path: null,
+        noindex: true,
+      }));
+
       // Everything else: the app shows its own "Page not found".
       write("404.html", render({
         title: "Page not found · Globomantics",

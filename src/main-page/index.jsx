@@ -1,10 +1,13 @@
-import { useState, useEffect } from "react";
+import { lazy, Suspense, useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Header from "./header";
 import Footer from "./footer";
 import HomePage from "./home-page";
 import NotFound from "./not-found";
 import RouteChange from "./route-change";
+
+// The admin inbox (and the Supabase library it uses) only loads on /admin.
+const AdminPage = lazy(() => import("../admin/AdminPage"));
 import SearchResults from "../searchresults";
 import HouseFromQuery from "../house/HouseFromQuery";
 
@@ -67,6 +70,14 @@ function App() {
           <Route
             path="/house/:id"
             element={<HouseFromQuery allHouses={allHouses} status={status} />}
+          />
+          <Route
+            path="/admin"
+            element={
+              <Suspense fallback={<div className="page"><p role="status">Loading…</p></div>}>
+                <AdminPage />
+              </Suspense>
+            }
           />
           <Route path="*" element={<NotFound />} />
         </Routes>

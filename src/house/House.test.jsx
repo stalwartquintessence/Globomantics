@@ -1,4 +1,5 @@
 import { screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import House from ".";
 import { houses } from "../test/fixtures";
 import { renderWithRouter } from "../test/renderWithRouter";
@@ -23,6 +24,7 @@ test("lists the key facts", () => {
       .map((dt) => [dt.textContent, dt.nextElementSibling.textContent])
   );
   expect(facts).toEqual({
+    "Asking price": "$900,000",
     City: "Geneva",
     Country: "Switzerland",
   });
@@ -37,16 +39,18 @@ test("links back to the homes in the same country", () => {
   );
 });
 
-test("shows the asking price next to the address", () => {
+test("the contact card shows the price and a labelled inquiry form", () => {
   renderHouse();
-  const header = screen.getByRole("heading", { level: 1 }).closest("header");
-  expect(within(header).getByText("$900,000")).toBeInTheDocument();
+  const card = screen.getByRole("complementary", { name: "Ask about this home" });
+  expect(within(card).getByText("$900,000")).toBeInTheDocument();
+  expect(
+    within(card).getByRole("form", { name: "Ask about this home" })
+  ).toBeInTheDocument();
 });
 
-test("has no inquiry form or contact controls", () => {
+test("the Contact agent button takes the visitor to the form", async () => {
+  const user = userEvent.setup();
   renderHouse();
-  expect(screen.queryByRole("form")).not.toBeInTheDocument();
-  expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
-  expect(screen.queryByRole("button")).not.toBeInTheDocument();
-  expect(screen.queryByText(/contact agent|ask about this home/i)).not.toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Contact agent" }));
+  expect(screen.getByLabelText("Name")).toHaveFocus();
 });
