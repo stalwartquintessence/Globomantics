@@ -35,11 +35,6 @@ jobs:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
           # Full site URL, for canonical links, preview images and sitemap.xml.
           SITE_URL: ${{ steps.pages.outputs.base_url }}
-          # The Google Apps Script web app that emails inquiries to the
-          # owner's Gmail (integrations/gmail-inquiries). A repository
-          # *variable*, not a secret: the URL ends up in the public bundle,
-          # and it can only ever email the owner.
-          VITE_INQUIRY_URL: ${{ vars.VITE_INQUIRY_URL }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
