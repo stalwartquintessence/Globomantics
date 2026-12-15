@@ -35,12 +35,11 @@ jobs:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
           # Full site URL, for canonical links, preview images and sitemap.xml.
           SITE_URL: ${{ steps.pages.outputs.base_url }}
-          # EmailJS settings for the inquiry form. These are repository
-          # *variables* (Settings -> Secrets and variables -> Actions ->
-          # Variables), not secrets: they end up in the public JS bundle.
-          VITE_EMAILJS_SERVICE_ID: ${{ vars.VITE_EMAILJS_SERVICE_ID }}
-          VITE_EMAILJS_TEMPLATE_ID: ${{ vars.VITE_EMAILJS_TEMPLATE_ID }}
-          VITE_EMAILJS_PUBLIC_KEY: ${{ vars.VITE_EMAILJS_PUBLIC_KEY }}
+          # The Google Apps Script web app that emails inquiries to the
+          # owner's Gmail (integrations/gmail-inquiries). A repository
+          # *variable*, not a secret: the URL ends up in the public bundle,
+          # and it can only ever email the owner.
+          VITE_INQUIRY_URL: ${{ vars.VITE_INQUIRY_URL }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

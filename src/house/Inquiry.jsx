@@ -1,15 +1,22 @@
 import { useState } from "react";
-import emailjs from "@emailjs/browser";
 
-const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+// The Google Apps Script web app that emails inquiries to the site owner's
+// Gmail (see integrations/gmail-inquiries). Set at build time; the owner's
+// address is never part of the site.
+const INQUIRY_URL = import.meta.env.VITE_INQUIRY_URL;
 
-const emptyContact = { name: "", email: "", remarks: "" };
+const emptyContact = { name: "", email: "", message: "" };
+
+const ERRORS = {
+  invalid: "Please check your name and email address, then try again.",
+  busy: "We're getting a lot of inquiries right now. Please try again in a minute.",
+  default: "Sorry, your inquiry could not be sent. Please try again.",
+};
 
 const Inquiry = ({ house, labelledBy }) => {
   const [contactInfo, setContactInfo] = useState(emptyContact);
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [errorKey, setErrorKey] = useState("default");
 
   const onChange = (e) => {
     setContactInfo({ ...contactInfo, [e.target.name]: e.target.value });
@@ -21,13 +28,26 @@ const Inquiry = ({ house, labelledBy }) => {
     e.preventDefault();
     setStatus("sending");
     try {
-      await emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, e.target, {
-        publicKey: EMAILJS_PUBLIC_KEY,
+      if (!INQUIRY_URL) throw new Error("VITE_INQUIRY_URL is not set");
+      const fields = new FormData(e.target);
+      fields.set("page", window.location.href);
+      // URL-encoded form data is a "simple" request: no CORS preflight,
+      // which Apps Script web apps don't answer.
+      const response = await fetch(INQUIRY_URL, {
+        method: "POST",
+        body: new URLSearchParams(fields),
       });
+      const result = await response.json();
+      if (!result.ok) {
+        setErrorKey(ERRORS[result.error] ? result.error : "default");
+        setStatus("error");
+        return;
+      }
       setContactInfo(emptyContact);
       setStatus("sent");
     } catch (error) {
       console.error("Inquiry could not be sent", error);
+      setErrorKey("default");
       setStatus("error");
     }
   };
@@ -35,6 +55,12 @@ const Inquiry = ({ house, labelledBy }) => {
   return (
     <form className="inquiry-form" onSubmit={onSubmit} aria-labelledby={labelledBy}>
       {house && <input type="hidden" name="house" value={house.address} />}
+      {/* Honeypot: hidden from people and screen readers; bots fill it in
+          and the script ignores those submissions. */}
+      <div className="visually-hidden" aria-hidden="true">
+        <label htmlFor="website">Leave this field empty</label>
+        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
       <div className="field">
         <label htmlFor="name">Name</label>
         <input
@@ -65,14 +91,14 @@ const Inquiry = ({ house, labelledBy }) => {
         />
       </div>
       <div className="field">
-        <label htmlFor="remarks">
+        <label htmlFor="message">
           Message <span className="field-optional">(optional)</span>
         </label>
         <textarea
-          id="remarks"
-          name="remarks"
+          id="message"
+          name="message"
           rows={3}
-          value={contactInfo.remarks}
+          value={contactInfo.message}
           onChange={onChange}
         />
       </div>
@@ -88,9 +114,7 @@ const Inquiry = ({ house, labelledBy }) => {
           <p className="form-status--success">Thanks! We'll be in touch.</p>
         )}
         {status === "error" && (
-          <p className="form-status--error">
-            Sorry, your inquiry could not be sent. Please try again.
-          </p>
+          <p className="form-status--error">{ERRORS[errorKey]}</p>
         )}
       </div>
     </form>

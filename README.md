@@ -2,7 +2,7 @@
 
 A small React single-page app for browsing houses for sale around the world. Pick a country to see its listings, open a house for its details, and send an inquiry about it by email.
 
-Built with [React](https://react.dev/) 19, [React Router](https://reactrouter.com/) 7 and [Vite](https://vite.dev/), with plain CSS (no UI framework). The inquiry form sends email through [EmailJS](https://www.emailjs.com/).
+Built with [React](https://react.dev/) 19, [React Router](https://reactrouter.com/) 7 and [Vite](https://vite.dev/), with plain CSS (no UI framework). The inquiry form sends each inquiry to your Gmail through a Google Apps Script in your own account.
 
 ## Requirements
 
@@ -13,7 +13,7 @@ Built with [React](https://react.dev/) 19, [React Router](https://reactrouter.co
 
 ```bash
 npm ci
-cp .env.example .env.local   # then fill in your EmailJS settings
+cp .env.example .env.local   # then add your inquiry URL (optional)
 npm start                    # http://localhost:3000
 ```
 
@@ -30,22 +30,20 @@ npm start                    # http://localhost:3000
 
 ## Configuration
 
-The inquiry form needs an EmailJS account. Set these in `.env.local` (never commit real values):
+The inquiry form emails each inquiry straight to your Gmail inbox, through a small Google Apps Script that runs in your own Google account. No other email service is involved, and your address never appears in the website. Setup takes about five minutes: see [`integrations/gmail-inquiries/README.md`](integrations/gmail-inquiries/README.md).
 
-| Variable | Where to find it in EmailJS |
+| Variable | What it is |
 | --- | --- |
-| `VITE_EMAILJS_SERVICE_ID` | Email Services → your service ID |
-| `VITE_EMAILJS_TEMPLATE_ID` | Email Templates → your template ID |
-| `VITE_EMAILJS_PUBLIC_KEY` | Account → General → Public key |
+| `VITE_INQUIRY_URL` | Your Apps Script web app URL (ends in `/exec`). Locally, set it in `.env.local`. For the live site, add it as a repository **variable** under Settings → Secrets and variables → Actions → Variables. |
 
-The template receives the fields `name`, `email`, `remarks` and `house` (the property's address). Without these settings the site still works, but sending an inquiry shows an error message.
+Without it the site still works, but sending an inquiry shows an error message.
 
 ## Deployment
 
 Every push to `main` is built and published to GitHub Pages by `.github/workflows/deploy.yml`, at <https://stalwartquintessence.github.io/Globomantics/>. You can also run it by hand from the Actions tab.
 
 - In the repository settings, **Pages → Build and deployment → Source** must be **GitHub Actions**.
-- For the inquiry form to work on the live site, add the three `VITE_EMAILJS_*` values as repository **variables** (Settings → Secrets and variables → Actions → Variables). They are not secrets: EmailJS public keys end up in the browser bundle. In the EmailJS dashboard, limit your key to this site's domain.
+- For the inquiry form to work on the live site, add `VITE_INQUIRY_URL` as a repository **variable** (see Configuration), then re-run the deploy workflow.
 - Every house and country page is written out as its own HTML file at build time (`scripts/static-routes.js`). GitHub Pages then serves them with a normal 200 status and their own title, description and preview image. There's also a `sitemap.xml`, and `404.html` is used only for pages that really don't exist.
 - The site lives under `/Globomantics/`. The workflow passes that to the build as `BASE_PATH`. To try a production build under the same path locally, run `BASE_PATH=/Globomantics/ npm run build`.
 
