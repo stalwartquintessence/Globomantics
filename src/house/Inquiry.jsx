@@ -46,6 +46,7 @@ const Inquiry = ({ house, labelledBy }) => {
         setStatus("error");
         return;
       }
+      setContactInfo(emptyContact);
       setStatus("sent");
     } catch (error) {
       console.error("Inquiry could not be sent", error);
@@ -54,94 +55,96 @@ const Inquiry = ({ house, labelledBy }) => {
     }
   };
 
-  // Once sent, the thank-you message takes the form's place. It lives only
-  // in memory, so reloading the page brings back an empty form for another
-  // inquiry or to correct a mistake.
-  if (status === "sent") {
-    return (
-      <div
-        ref={thanksRef}
-        id="inquiry-thanks"
-        className="inquiry-thanks"
-        role="status"
-        tabIndex={-1}
-      >
-        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-          <circle cx="20" cy="20" r="20" fill="currentColor" />
-          <path d="m12 20.5 5.5 5.5L28 15" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        <p className="inquiry-thanks-title">Thanks! We&apos;ll be in touch.</p>
-      </div>
-    );
-  }
+  const sent = status === "sent";
 
+  // Once sent, the thank-you message covers the form. The form stays
+  // underneath, invisible and unusable, so the card keeps its height. None
+  // of this is saved, so reloading the page brings back an empty form for
+  // another inquiry or to correct a mistake.
   return (
-    <>
-      <p className="contact-hint">
-        Send a message and we&apos;ll get back to you by email.
-      </p>
-      <form className="inquiry-form" onSubmit={onSubmit} aria-labelledby={labelledBy}>
-        {/* Honeypot: hidden from people and screen readers; bots fill it in
-            and the database quietly drops those submissions. */}
-        <div className="visually-hidden" aria-hidden="true">
-          <label htmlFor="website">Leave this field empty</label>
-          <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
-        </div>
-        <div className="field">
-          <label htmlFor="name">Name</label>
-          <input
-            id="name"
-            name="name"
-            type="text"
-            autoComplete="name"
-            enterKeyHint="next"
-            value={contactInfo.name}
-            onChange={onChange}
-            required
-          />
-        </div>
-        <div className="field">
-          <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            autoCapitalize="none"
-            autoCorrect="off"
-            spellCheck={false}
-            enterKeyHint="next"
-            value={contactInfo.email}
-            onChange={onChange}
-            required
-          />
-        </div>
-        <div className="field">
-          <label htmlFor="message">
-            Message <span className="field-optional">(optional)</span>
-          </label>
-          <textarea
-            id="message"
-            name="message"
-            rows={3}
-            value={contactInfo.message}
-            onChange={onChange}
-          />
-        </div>
-        <button
-          type="submit"
-          className="button button--block"
-          disabled={status === "sending"}
+    <div className="inquiry">
+      <div className="inquiry-body" inert={sent} aria-hidden={sent || undefined}>
+        <p className="contact-hint">
+          Send a message and we&apos;ll get back to you by email.
+        </p>
+        <form className="inquiry-form" onSubmit={onSubmit} aria-labelledby={labelledBy}>
+          {/* Honeypot: hidden from people and screen readers; bots fill it in
+              and the database quietly drops those submissions. */}
+          <div className="visually-hidden" aria-hidden="true">
+            <label htmlFor="website">Leave this field empty</label>
+            <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+          </div>
+          <div className="field">
+            <label htmlFor="name">Name</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              autoComplete="name"
+              enterKeyHint="next"
+              value={contactInfo.name}
+              onChange={onChange}
+              required
+            />
+          </div>
+          <div className="field">
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              enterKeyHint="next"
+              value={contactInfo.email}
+              onChange={onChange}
+              required
+            />
+          </div>
+          <div className="field field--grow">
+            <label htmlFor="message">
+              Message <span className="field-optional">(optional)</span>
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows={3}
+              value={contactInfo.message}
+              onChange={onChange}
+            />
+          </div>
+          <button
+            type="submit"
+            className="button button--block"
+            disabled={status === "sending"}
+          >
+            {status === "sending" ? "Sending…" : "Send inquiry"}
+          </button>
+          <div role="status" aria-live="polite" className="form-status">
+            {status === "error" && (
+              <p className="form-status--error">{ERRORS[errorKey]}</p>
+            )}
+          </div>
+        </form>
+      </div>
+      {sent && (
+        <div
+          ref={thanksRef}
+          id="inquiry-thanks"
+          className="inquiry-thanks"
+          role="status"
+          tabIndex={-1}
         >
-          {status === "sending" ? "Sending…" : "Send inquiry"}
-        </button>
-        <div role="status" aria-live="polite" className="form-status">
-          {status === "error" && (
-            <p className="form-status--error">{ERRORS[errorKey]}</p>
-          )}
+          <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <circle cx="20" cy="20" r="20" fill="currentColor" />
+            <path d="m12 20.5 5.5 5.5L28 15" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <p className="inquiry-thanks-title">Thanks! We&apos;ll be in touch.</p>
         </div>
-      </form>
-    </>
+      )}
+    </div>
   );
 };
 

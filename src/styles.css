@@ -663,7 +663,7 @@ a {
 }
 
 .house-skeleton .contact-card {
-  min-block-size: 24rem;
+  min-block-size: 35.75rem;
 }
 
 .listing-card--featured > .skeleton-lines {
@@ -1625,7 +1625,8 @@ a {
 }
 
 .contact-card {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--space-3);
   padding: var(--space-5);
   border: 1px solid var(--border);
@@ -1643,15 +1644,53 @@ a {
   color: var(--text-muted);
 }
 
-/* Side-by-side layout with a sticky contact card on wide screens. */
-@media (width >= 56rem) {
+/*
+ * Wide screens: the photo and the contact card sit side by side in one
+ * row and are always the same height. The row takes whichever is taller:
+ * a taller photo stretches the card (its message box grows to fill it),
+ * and a taller card makes the photo fill its box by cropping, never by
+ * squashing. The figure spans a second row for the photo credit, shared
+ * through subgrid so the credit sits under the photo, not beside the card.
+ */
+@media (width >= 64rem) {
   .house-layout {
     grid-template-columns: minmax(0, 1fr) 22rem;
+    grid-template-rows: auto auto auto;
+    row-gap: var(--space-2);
+    align-items: stretch;
   }
 
-  .contact-card {
-    position: sticky;
-    inset-block-start: calc(var(--header-height) + var(--space-5));
+  .house-figure {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    grid-template-rows: subgrid;
+  }
+
+  .house-figure > .house-photo {
+    block-size: 100%;
+  }
+
+  .house-layout > .contact-card {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .house-layout > .house-main {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: start;
+    margin-block-start: var(--space-5);
+  }
+}
+
+/*
+ * Stacked layout: the card is the photo's width and at least the photo's
+ * 3:2 shape, so on tablets they match exactly. On phones the form needs
+ * more height than the photo has, so the card grows past it.
+ */
+@media (width < 64rem) {
+  .house-layout > .contact-card {
+    aspect-ratio: 3 / 2;
   }
 }
 
@@ -1660,7 +1699,7 @@ a {
   display: none;
 }
 
-@media (width < 56rem) {
+@media (width < 64rem) {
   .mobile-contact-bar {
     position: fixed;
     inset-inline: 0;
@@ -1699,8 +1738,16 @@ a {
 /* ---------- Form ---------- */
 
 .inquiry-form {
-  display: grid;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   gap: var(--space-4);
+}
+
+/* In a stretched card the message box takes the spare height. */
+.field--grow {
+  flex: 1;
+  grid-template-rows: auto 1fr;
 }
 
 .field {
@@ -1747,12 +1794,36 @@ a {
   display: none;
 }
 
-/* Takes the form's place once an inquiry is sent. */
+/*
+ * The form and, once sent, the thank-you message share one grid cell. The
+ * form stays underneath, invisible, so the card never changes size, and
+ * the message is centred over the space it took.
+ */
+.inquiry {
+  flex: 1;
+  display: grid;
+}
+
+.inquiry > * {
+  grid-area: 1 / 1;
+}
+
+.inquiry-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.inquiry-body[inert] {
+  visibility: hidden;
+}
+
 .inquiry-thanks {
   display: grid;
+  place-content: center;
   justify-items: center;
   gap: var(--space-3);
-  padding: var(--space-6) var(--space-4);
+  padding: var(--space-4);
   border-radius: var(--radius);
   background: var(--surface-muted);
   color: var(--success);

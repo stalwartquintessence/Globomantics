@@ -110,10 +110,15 @@ test("shows progress, then the thank-you message replaces the whole form", async
   reply.resolve({ ok: true, json: async () => ({ ok: true }) });
   const thanks = await screen.findByText("Thanks! We'll be in touch.");
   expect(thanks.closest("[role=status]")).toBeInTheDocument();
-  // No fields, button or hint are left behind next to the message.
+  // The form stays underneath to keep the card's height, but nobody can
+  // see, reach or use it: it is hidden, inert and out of the a11y tree.
   expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
   expect(screen.queryByRole("button")).not.toBeInTheDocument();
-  expect(screen.queryByText(/send a message/i)).not.toBeInTheDocument();
+  const hiddenForm = screen.getByText(/send a message/i).closest(".inquiry-body");
+  expect(hiddenForm).toHaveAttribute("inert");
+  expect(hiddenForm).toHaveAttribute("aria-hidden", "true");
+  // Nothing typed is left behind in it either.
+  expect(screen.getByLabelText(/name/i)).toHaveValue("");
 });
 
 test("moves focus to the thank-you message so it is read out", async () => {
