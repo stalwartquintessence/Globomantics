@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { submitInquiry } from "../supabase";
 
 const emptyContact = { name: "", email: "", message: "" };
@@ -13,6 +13,13 @@ const Inquiry = ({ house, labelledBy }) => {
   const [contactInfo, setContactInfo] = useState(emptyContact);
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   const [errorKey, setErrorKey] = useState("default");
+  const thanksRef = useRef(null);
+
+  // The send button disappears with the form, so move focus to the
+  // thank-you message; screen readers then read it out.
+  useEffect(() => {
+    if (status === "sent") thanksRef.current?.focus();
+  }, [status]);
 
   const onChange = (e) => {
     setContactInfo({ ...contactInfo, [e.target.name]: e.target.value });
@@ -39,7 +46,6 @@ const Inquiry = ({ house, labelledBy }) => {
         setStatus("error");
         return;
       }
-      setContactInfo(emptyContact);
       setStatus("sent");
     } catch (error) {
       console.error("Inquiry could not be sent", error);
@@ -48,71 +54,94 @@ const Inquiry = ({ house, labelledBy }) => {
     }
   };
 
-  return (
-    <form className="inquiry-form" onSubmit={onSubmit} aria-labelledby={labelledBy}>
-      {/* Honeypot: hidden from people and screen readers; bots fill it in
-          and the database quietly drops those submissions. */}
-      <div className="visually-hidden" aria-hidden="true">
-        <label htmlFor="website">Leave this field empty</label>
-        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
-      </div>
-      <div className="field">
-        <label htmlFor="name">Name</label>
-        <input
-          id="name"
-          name="name"
-          type="text"
-          autoComplete="name"
-          enterKeyHint="next"
-          value={contactInfo.name}
-          onChange={onChange}
-          required
-        />
-      </div>
-      <div className="field">
-        <label htmlFor="email">Email</label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          autoCapitalize="none"
-          autoCorrect="off"
-          spellCheck={false}
-          enterKeyHint="next"
-          value={contactInfo.email}
-          onChange={onChange}
-          required
-        />
-      </div>
-      <div className="field">
-        <label htmlFor="message">
-          Message <span className="field-optional">(optional)</span>
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          rows={3}
-          value={contactInfo.message}
-          onChange={onChange}
-        />
-      </div>
-      <button
-        type="submit"
-        className="button button--block"
-        disabled={status === "sending"}
+  // Once sent, the thank-you message takes the form's place. It lives only
+  // in memory, so reloading the page brings back an empty form for another
+  // inquiry or to correct a mistake.
+  if (status === "sent") {
+    return (
+      <div
+        ref={thanksRef}
+        id="inquiry-thanks"
+        className="inquiry-thanks"
+        role="status"
+        tabIndex={-1}
       >
-        {status === "sending" ? "Sending…" : "Send inquiry"}
-      </button>
-      <div role="status" aria-live="polite" className="form-status">
-        {status === "sent" && (
-          <p className="form-status--success">Thanks! We'll be in touch.</p>
-        )}
-        {status === "error" && (
-          <p className="form-status--error">{ERRORS[errorKey]}</p>
-        )}
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <circle cx="20" cy="20" r="20" fill="currentColor" />
+          <path d="m12 20.5 5.5 5.5L28 15" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <p className="inquiry-thanks-title">Thanks! We&apos;ll be in touch.</p>
       </div>
-    </form>
+    );
+  }
+
+  return (
+    <>
+      <p className="contact-hint">
+        Send a message and we&apos;ll get back to you by email.
+      </p>
+      <form className="inquiry-form" onSubmit={onSubmit} aria-labelledby={labelledBy}>
+        {/* Honeypot: hidden from people and screen readers; bots fill it in
+            and the database quietly drops those submissions. */}
+        <div className="visually-hidden" aria-hidden="true">
+          <label htmlFor="website">Leave this field empty</label>
+          <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+        </div>
+        <div className="field">
+          <label htmlFor="name">Name</label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            autoComplete="name"
+            enterKeyHint="next"
+            value={contactInfo.name}
+            onChange={onChange}
+            required
+          />
+        </div>
+        <div className="field">
+          <label htmlFor="email">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="next"
+            value={contactInfo.email}
+            onChange={onChange}
+            required
+          />
+        </div>
+        <div className="field">
+          <label htmlFor="message">
+            Message <span className="field-optional">(optional)</span>
+          </label>
+          <textarea
+            id="message"
+            name="message"
+            rows={3}
+            value={contactInfo.message}
+            onChange={onChange}
+          />
+        </div>
+        <button
+          type="submit"
+          className="button button--block"
+          disabled={status === "sending"}
+        >
+          {status === "sending" ? "Sending…" : "Send inquiry"}
+        </button>
+        <div role="status" aria-live="polite" className="form-status">
+          {status === "error" && (
+            <p className="form-status--error">{ERRORS[errorKey]}</p>
+          )}
+        </div>
+      </form>
+    </>
   );
 };
 

@@ -18,8 +18,10 @@ const House = ({ house }) => {
   usePageTitle(house.address);
 
   // The phone layout has a bottom bar whose button jumps to the form;
-  // focusing the first field also scrolls it into view.
-  const goToInquiry = () => document.getElementById("name")?.focus();
+  // focusing the first field also scrolls it into view. After sending,
+  // it goes to the thank-you message instead.
+  const goToInquiry = () =>
+    (document.getElementById("name") ?? document.getElementById("inquiry-thanks"))?.focus();
 
   return (
     <article className="page house-page">
@@ -84,9 +86,6 @@ const House = ({ house }) => {
         <aside className="contact-card" aria-labelledby="contact-heading">
           <p className="contact-price">{formatPrice(house.price)}</p>
           <h2 id="contact-heading">Ask about this home</h2>
-          <p className="contact-hint">
-            Send a message and we'll get back to you by email.
-          </p>
           <Inquiry house={house} labelledBy="contact-heading" />
         </aside>
       </div>
