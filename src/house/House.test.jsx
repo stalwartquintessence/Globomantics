@@ -4,6 +4,9 @@ import House from ".";
 import { houses } from "../test/fixtures";
 import { renderWithRouter } from "../test/renderWithRouter";
 
+// Sending always succeeds here; Inquiry.test.jsx covers the request itself.
+vi.mock("../supabase", () => ({ submitInquiry: vi.fn(async () => ({ ok: true })) }));
+
 const house = houses[0];
 const renderHouse = () => renderWithRouter(<House house={house} />);
 
@@ -53,4 +56,23 @@ test("the Contact agent button takes the visitor to the form", async () => {
   renderHouse();
   await user.click(screen.getByRole("button", { name: "Contact agent" }));
   expect(screen.getByLabelText("Name")).toHaveFocus();
+});
+
+test("after sending, the card keeps its heading and Contact agent goes to the thank-you", async () => {
+  const user = userEvent.setup();
+  renderHouse();
+  const card = screen.getByRole("complementary", { name: "Ask about this home" });
+  await user.type(within(card).getByLabelText("Name"), "Ada Lovelace");
+  await user.type(within(card).getByLabelText("Email"), "ada@example.test");
+  await user.click(within(card).getByRole("button", { name: "Send inquiry" }));
+
+  const thanks = (await within(card).findByText("Thanks! We'll be in touch.")).closest(
+    "[role=status]"
+  );
+  expect(within(card).getByText("$900,000")).toBeInTheDocument();
+  expect(within(card).queryByRole("form")).not.toBeInTheDocument();
+
+  thanks.blur();
+  await user.click(screen.getByRole("button", { name: "Contact agent" }));
+  expect(thanks).toHaveFocus();
 });

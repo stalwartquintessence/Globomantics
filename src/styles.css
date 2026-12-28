@@ -1747,8 +1747,30 @@ a {
   display: none;
 }
 
-.form-status--success {
+/* Takes the form's place once an inquiry is sent. */
+.inquiry-thanks {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--surface-muted);
   color: var(--success);
+  text-align: center;
+}
+
+.inquiry-thanks:focus {
+  outline: none;
+}
+
+.inquiry-thanks:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.inquiry-thanks-title {
+  color: var(--text);
+  font-size: 1.125rem;
   font-weight: 600;
 }
 

@@ -96,7 +96,7 @@ test("sends the inquiry to the database's submit_inquiry function", async () => 
   });
 });
 
-test("shows progress, then a thank-you message, and clears the form", async () => {
+test("shows progress, then the thank-you message replaces the whole form", async () => {
   const user = userEvent.setup();
   const reply = deferred();
   fetchMock.mockReturnValue(reply.promise);
@@ -108,9 +108,39 @@ test("shows progress, then a thank-you message, and clears the form", async () =
   expect(submitButton()).toBeDisabled();
 
   reply.resolve({ ok: true, json: async () => ({ ok: true }) });
-  expect(await screen.findByText(/thanks! we'll be in touch/i)).toBeInTheDocument();
+  const thanks = await screen.findByText("Thanks! We'll be in touch.");
+  expect(thanks.closest("[role=status]")).toBeInTheDocument();
+  // No fields, button or hint are left behind next to the message.
+  expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+  expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  expect(screen.queryByText(/send a message/i)).not.toBeInTheDocument();
+});
+
+test("moves focus to the thank-you message so it is read out", async () => {
+  const user = userEvent.setup();
+  replyWith({ ok: true });
+  render(<Inquiry house={house} />);
+  await fillIn(user, { name: "Ada Lovelace", email: "ada@example.test" });
+  await user.click(submitButton());
+  const thanks = await screen.findByText(/thanks! we'll be in touch/i);
+  expect(thanks.closest("[role=status]")).toHaveFocus();
+});
+
+test("reloading brings back an empty form", async () => {
+  const user = userEvent.setup();
+  replyWith({ ok: true });
+  const { unmount } = render(<Inquiry house={house} />);
+  await fillIn(user, { name: "Ada Lovelace", email: "ada@example.test" });
+  await user.click(submitButton());
+  await screen.findByText(/thanks!/i);
+
+  // A reload mounts the page afresh; nothing about the sent inquiry is kept.
+  unmount();
+  render(<Inquiry house={house} />);
+  expect(screen.queryByText(/thanks!/i)).not.toBeInTheDocument();
   expect(screen.getByLabelText(/name/i)).toHaveValue("");
   expect(screen.getByLabelText(/^email/i)).toHaveValue("");
+  expect(submitButton()).toBeEnabled();
 });
 
 test("explains what to fix when the endpoint rejects the details", async () => {
@@ -153,13 +183,13 @@ test("the honeypot field is hidden from people and screen readers", () => {
   expect(screen.queryByRole("textbox", { name: /leave this field empty/i })).not.toBeInTheDocument();
 });
 
-test("announces the result to screen readers", async () => {
+test("announces errors to screen readers", async () => {
   const user = userEvent.setup();
-  replyWith({ ok: true });
+  replyWith({ ok: false, error: "busy" });
   render(<Inquiry house={house} />);
-  await fillIn(user, { name: "Ada Lovelace", email: "ada@example.test" });
-  await user.click(submitButton());
   const status = screen.getByRole("status");
   expect(status).toHaveAttribute("aria-live", "polite");
-  expect(await screen.findByText(/thanks!/i)).toBeInTheDocument();
+  await fillIn(user, { name: "Ada Lovelace", email: "ada@example.test" });
+  await user.click(submitButton());
+  expect(status).toHaveTextContent(/try again in a minute/i);
 });
