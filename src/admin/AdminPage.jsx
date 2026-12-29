@@ -65,7 +65,7 @@ const AdminPage = () => {
     content = <Inbox supabase={supabase} email={session.user.email} onSignOut={signOut} />;
   }
 
-  return <div className="page admin-page">{content}</div>;
+  return <div className="admin-page">{content}</div>;
 };
 
 export default AdminPage;

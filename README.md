@@ -32,6 +32,8 @@ npm start                    # http://localhost:3000
 
 Inquiries are saved in your Supabase project through a single database function that validates them and filters out bots. You read them at **`/admin`** after signing in; only accounts you've made admins can see anything. Setup takes about 10 minutes: see [`supabase/README.md`](supabase/README.md).
 
+The inbox works like a mail app: folders (Inbox, Unread, Archived), a list grouped by date, and a reading pane, which takes the whole screen on phones. Archive, delete and mark-as-unread happen at once with an **Undo** bar; a deletion reaches the database only after that bar closes. Gmail's keyboard shortcuts work too (`j`/`k`, `e`, `#`, `r`, `/`); press `?` for the list.
+
 | Variable | What it is |
 | --- | --- |
 | `VITE_SUPABASE_URL` | Your project URL, `https://xxxx.supabase.co` |

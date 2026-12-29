@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { Mark } from "../brand/Logo";
 
 const SignIn = ({ supabase }) => {
   const [status, setStatus] = useState("idle"); // idle | signing-in | error
   const [message, setMessage] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -25,17 +27,28 @@ const SignIn = ({ supabase }) => {
 
   return (
     <div className="admin-signin">
+      <Mark size={40} />
       <h1 id="signin-title">Sign in to your inbox</h1>
-      <p className="admin-muted">Inquiries from the site are kept in your Supabase project.</p>
-      <form className="inquiry-form" onSubmit={onSubmit} aria-labelledby="signin-title">
+      <p className="admin-muted">Read and answer inquiries from the site.</p>
+      <form className="admin-signin__form" onSubmit={onSubmit} aria-labelledby="signin-title">
         <div className="field">
           <label htmlFor="admin-email">Email</label>
           <input id="admin-email" name="email" type="email" autoComplete="username" required />
         </div>
         <div className="field">
           <label htmlFor="admin-password">Password</label>
-          <input id="admin-password" name="password" type="password" autoComplete="current-password" required />
+          <input
+            id="admin-password"
+            name="password"
+            type={showPassword ? "text" : "password"}
+            autoComplete="current-password"
+            required
+          />
         </div>
+        <label className="admin-signin__show">
+          <input type="checkbox" checked={showPassword} onChange={(e) => setShowPassword(e.target.checked)} />
+          Show password
+        </label>
         <button type="submit" className="button button--block button--dark" disabled={status === "signing-in"}>
           {status === "signing-in" ? "Signing in…" : "Sign in"}
         </button>
