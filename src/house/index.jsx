@@ -21,7 +21,7 @@ const House = ({ house }) => {
   // focusing the first field also scrolls it into view. After sending,
   // it goes to the thank-you message instead.
   const goToInquiry = () =>
-    (document.getElementById("name") ?? document.getElementById("inquiry-thanks"))?.focus();
+    (document.getElementById("inquiry-thanks") ?? document.getElementById("name"))?.focus();
 
   return (
     <article className="page house-page">
@@ -37,20 +37,20 @@ const House = ({ house }) => {
       </hgroup>
 
       <div className="house-layout">
+        <figure className="house-figure">
+          <img
+            className="house-photo"
+            src={photoUrl(house)}
+            srcSet={photoSrcSet(house)}
+            sizes={HOUSE_SIZES}
+            alt={`${house.type ?? "House"} at ${house.address}`}
+            width={PHOTO_WIDTH}
+            height={PHOTO_HEIGHT}
+            fetchPriority="high"
+          />
+          {house.credit && <PhotoCredit credit={house.credit} />}
+        </figure>
         <div className="house-main stack-lg">
-          <figure className="house-figure">
-            <img
-              className="house-photo"
-              src={photoUrl(house)}
-              srcSet={photoSrcSet(house)}
-              sizes={HOUSE_SIZES}
-              alt={`${house.type ?? "House"} at ${house.address}`}
-              width={PHOTO_WIDTH}
-              height={PHOTO_HEIGHT}
-              fetchPriority="high"
-            />
-            {house.credit && <PhotoCredit credit={house.credit} />}
-          </figure>
           <section aria-labelledby="about-home" className="stack">
             <h2 id="about-home">About this home</h2>
             <p className="house-description">{house.description}</p>
